@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Innovation engine</title>
+<meta name="claude:search" content="Two AI robots work as a team, explained in words a child can read. The first makes and tests upgrades for having ideas. The second uses the best upgrade to invent things that make daily life easier. A person runs rounds, sees each one explained in a short animated story with a full written description, keeps or scraps it, and watches the upgrades charge up like batteries on a sky blue page, under a drawing of two small robots clasping hands. Also an idea generator or evolutionary method lab.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Outfit:wght@600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1726);--ink:light-dark(#10223a,#e9f3fa);--sky:light-dark(#4fb3e8,#123a57);--soft:light-dark(#e3f3fc,#12263a);--dim:light-dark(#4a5b70,#a9bccd);--line:light-dark(#c3d9e6,#2a4159);--hot:#ff7a1a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;overflow-wrap:break-word}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;font-weight:600;line-height:1.1;margin:0}
+h1{font-size:clamp(34px,6vw,50px)}h2{font-size:28px}h3{font-size:20px}p{margin:8px 0;max-width:68ch}ol,ul{margin:8px 0;padding-left:22px}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
+button,input,select{font:600 16px Inter,system-ui,sans-serif;min-height:46px;border-radius:8px;border:2px solid var(--ink);padding:8px 16px;background:transparent;color:var(--ink)}
+input,select{font-weight:400;width:100%;background:var(--bg)}button{cursor:pointer}
+.go{background:var(--hot);border-color:var(--hot);color:#10223a}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}.row{display:flex;flex-wrap:wrap;gap:10px}.dim{color:var(--dim);font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.top{background:var(--sky)}#duo{max-width:640px;margin:0 auto 24px}.top h2{margin-top:26px}#duo svg{display:block;width:100%;overflow:visible}#duo text{font:600 26px Outfit,system-ui,sans-serif}#duo p{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:center;margin:4px 0 0;max-width:none;font-size:15px;line-height:1.35}#duo b{display:block;font:600 clamp(30px,6vw,40px)/1.15 Outfit,system-ui,sans-serif}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 4.2s infinite}.b2 .eye{animation-delay:1.3s}@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
+/* The dap: wind up, swing, clap, two pumps with a lean in, let go. With motion off, the clasp simply stays. */
+#duo{--dap:3.8s}#duo.work{--dap:1.9s}.open{opacity:0}
+.s1,.s2,.open,.clasp,.pop,.bot .head{animation:var(--dap) infinite}
+.s1{animation-name:step1}.s2{animation-name:step2}.o1{transform-origin:268px 260px;animation-name:swing1}.o2{transform-origin:372px 260px;animation-name:swing2}.clasp{transform-origin:320px 262px;animation-name:clasp}.pop{transform-origin:320px 150px;animation-name:pop}
+.b1 .head{transform-origin:150px 236px;animation-name:lean1}.b2 .head{transform-origin:490px 236px;animation-name:lean2}
+/* The current: charges in Mista, reaches the hands exactly when they clasp (20%), then runs into Roboto. */
+.bolt{opacity:0;animation:var(--dap) linear infinite}.bolt path{stroke-dasharray:46 100;stroke-dashoffset:46;animation:var(--dap) linear infinite}
+.ba{animation-name:ona}.ba path{animation-name:runa}.bb{animation-name:onb}.bb path{animation-name:runb}.bc{animation-name:onc}.bc path{stroke-dasharray:30 100;animation-name:runc}
+@keyframes ona{0%,11.9%,18.1%,100%{opacity:0}12%,18%{opacity:1}}@keyframes runa{0%,12%{stroke-dashoffset:44}18%,100%{stroke-dashoffset:-100}}
+@keyframes onb{0%,15.9%,100%{opacity:0}16%,20%{opacity:1}20.1%{opacity:0}}@keyframes runb{0%,16%{stroke-dashoffset:44}20%,100%{stroke-dashoffset:-60}}
+@keyframes onc{0%,19.9%,31.1%,100%{opacity:0}20%,31%{opacity:1}}@keyframes runc{0%,20%{stroke-dashoffset:24}31%,100%{stroke-dashoffset:-100}}
+.bulb{animation:lamp var(--dap) linear infinite}@keyframes lamp{0%,14%,92%,100%{fill:#3ecb72}20%,86%{fill:#ffd84d}}
+.b2 .head>path:first-child{animation:fins var(--dap) linear infinite}@keyframes fins{0%,30%,76%,100%{fill:#ff7a1a}33%,68%{fill:#3ecb72}}
+.b2 .eye ellipse:first-child{animation:glow var(--dap) linear infinite}@keyframes glow{0%,30%,76%,100%{fill:#8fe3ff}33%,68%{fill:#6dffa3}}
+@keyframes step1{0%,100%{transform:translateX(-12px);animation-timing-function:ease-in}10%{transform:translateX(-18px);animation-timing-function:cubic-bezier(.5,0,1,.6)}20%,74%{transform:none}90%{transform:translateX(-12px)}}
+@keyframes step2{0%,100%{transform:translateX(12px);animation-timing-function:ease-in}10%{transform:translateX(18px);animation-timing-function:cubic-bezier(.5,0,1,.6)}20%,74%{transform:none}90%{transform:translateX(12px)}}
+@keyframes swing1{0%,100%{opacity:1;transform:rotate(-24deg)}10%{opacity:1;transform:rotate(-38deg);animation-timing-function:cubic-bezier(.5,0,1,.6)}19.9%{opacity:1;transform:none}20%,74%{opacity:0;transform:none}74.1%{opacity:1;transform:none}90%{opacity:1;transform:rotate(-24deg)}}
+@keyframes swing2{0%,100%{opacity:1;transform:rotate(24deg)}10%{opacity:1;transform:rotate(38deg);animation-timing-function:cubic-bezier(.5,0,1,.6)}19.9%{opacity:1;transform:none}20%,74%{opacity:0;transform:none}74.1%{opacity:1;transform:none}90%{opacity:1;transform:rotate(24deg)}}
+@keyframes clasp{0%,19.9%{opacity:0;transform:none}20%{opacity:1;transform:scale(1.12)}26%{opacity:1;transform:none}36%{opacity:1;transform:translateY(9px)}46%{opacity:1;transform:translateY(-7px)}56%{opacity:1;transform:translateY(9px)}66%{opacity:1;transform:translateY(-3px)}74%{opacity:1;transform:none}74.1%,100%{opacity:0;transform:none}}
+@keyframes pop{0%,19%{opacity:0;transform:scale(.5)}23%{opacity:1;transform:scale(1.15)}34%{opacity:1;transform:none}44%,100%{opacity:0;transform:scale(1.1)}}
+@keyframes lean1{0%,12%,100%{transform:rotate(-3deg)}20%{transform:rotate(3deg)}36%,56%{transform:rotate(5deg)}46%,66%{transform:rotate(1deg)}}
+@keyframes lean2{0%,12%,100%{transform:rotate(3deg)}20%{transform:rotate(-3deg)}36%,56%{transform:rotate(-5deg)}46%,66%{transform:rotate(-1deg)}}
+#chart{margin:12px 0 6px}.lane.mb{border:0;color:var(--ink);font-weight:600;border-radius:12px;padding:8px}.lane.mb:hover,.lane.mb:active{color:#10223a}
+.cell{position:relative;display:block;background:#10223a;border-radius:12px;padding:6px}.cell::after{content:"";position:absolute;background:#10223a;border-radius:4px}.cell i{display:block;border-radius:6px;background:#3ecb72}.cell.low i{background:var(--hot)}:root[data-theme=dark] .cell,:root[data-theme=dark] .cell::after{background:#071320}
+.champ.mb{grid-template-columns:minmax(0,1fr) 34px 84px;align-items:center;margin-bottom:10px}.champ .cell{height:68px}.champ .cell::after{right:-10px;top:20px;width:12px;height:28px}.champ .cell i{height:100%}.who{grid-column:1/-1;font-size:18px;margin-bottom:4px}.who small{font-size:14px;font-weight:400;white-space:nowrap}
+.wire{height:8px;margin:0 -8px 0 8px;background:repeating-linear-gradient(90deg,#3ecb72 0 10px,#10223a 10px 16px);background-size:16px 8px;animation:flow .7s linear infinite;border-block:2px solid #10223a}@keyframes flow{to{background-position-x:16px}}.champ svg{display:block;width:84px;overflow:visible}
+.cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}.cells .lane{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-size:14px;line-height:1.25;padding-top:16px}.cells .cell{width:52px;height:88px;display:flex;align-items:flex-end}.cells .cell::after{top:-8px;left:16px;width:20px;height:10px}.cells .cell i{width:100%}.cells small{display:block;font-size:13px;font-weight:400}
+#stages{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;font-size:13px;line-height:1.25}
+#stages li{border-top:5px solid color-mix(in srgb,var(--ink) 25%,transparent);padding-top:6px}#stages li.on{border-color:var(--hot);font-weight:600}
+#status{min-height:3.1em;margin:12px 0}.top .dim{color:var(--ink)}
+</style>
+<header class="band top"><div class="in">
+<div id="duo"><svg viewBox="22 14 596 352" role="img" aria-label="Two small robots with big heads, face to face, greeting each other with a dap handshake">
+<g class="s1"><g class="bot b1">
+<ellipse cx="154" cy="352" rx="78" ry="9" fill="#10223a" opacity=".22"/>
+<rect x="156" y="318" width="52" height="30" rx="14" fill="#b3282d" stroke="#10223a" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><rect x="78" y="240" width="38" height="66" rx="16" fill="#b3282d" stroke="#10223a" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><path d="M88 262H100M88 280H100" stroke="#10223a" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="116" y="318" width="58" height="32" rx="14" fill="#b3282d" stroke="#10223a" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M110 236H176Q206 254 204 286Q200 328 164 328H130Q102 326 102 284Z" fill="#e8433f" stroke="#10223a" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><path d="M106 296Q154 314 200 296Q194 324 164 324H130Q108 322 106 296Z" fill="#b3282d"/>
+<g class="head"><path d="M158 80V50" fill="none" stroke="#10223a" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><circle class="bulb" cx="158" cy="40" r="15" fill="#ffd84d" stroke="#10223a" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="50" y="78" width="200" height="158" rx="66" fill="#e8433f" stroke="#10223a" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><path d="M57 176Q150 214 243 176Q240 232 186 232H114Q60 232 57 176Z" fill="#b3282d"/><path d="M84 98Q98 90 120 90" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".75"/>
+<rect x="118" y="110" width="132" height="102" rx="44" fill="#10223a"/><g class="eye"><ellipse cx="156" cy="154" rx="19" ry="23" fill="#8fe3ff"/><ellipse cx="164.0" cy="155" rx="9.5" ry="13" fill="#10223a"/><circle cx="161.0" cy="149" r="4.5" fill="#fff"/></g><g class="eye"><ellipse cx="212" cy="154" rx="14" ry="23" fill="#8fe3ff"/><ellipse cx="217.9" cy="155" rx="7.0" ry="13" fill="#10223a"/><circle cx="214.9" cy="149" r="4.5" fill="#fff"/></g><ellipse cx="132" cy="182" rx="11" ry="6" fill="#ff8fa3"/><ellipse cx="228" cy="182" rx="11" ry="6" fill="#ff8fa3"/><path d="M174 182Q188 202 202 182Z" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="84" cy="164" r="22" fill="#b3282d" stroke="#10223a" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><circle cx="84" cy="164" r="8" fill="#10223a"/></g></g><path d="M154 272L268 260" fill="none" stroke="#10223a" stroke-width="43" stroke-linecap="round" stroke-linejoin="round"/><path d="M154 272L268 260" fill="none" stroke="#e8433f" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><circle cx="154" cy="272" r="30" fill="#e8433f" stroke="#10223a" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><circle cx="154" cy="272" r="19" fill="#10223a"/><text x="154" y="281" text-anchor="middle" font-size="26" fill="#fff">1</text><g class="bolt ba" fill="none" stroke-linejoin="round" stroke-linecap="round"><path pathLength="100" d="M158 272L165 277L180 263L195 275L213 257L229 271L242 256L257 267L266 260" stroke="#10223a" stroke-width="15.0"/><path pathLength="100" d="M158 272L165 277L180 263L195 275L213 257L229 271L242 256L257 267L266 260" stroke="#3ecb72" stroke-width="9.0"/><path pathLength="100" d="M158 272L165 277L180 263L195 275L213 257L229 271L242 256L257 267L266 260" stroke="#eafff1" stroke-width="3.2"/></g><g class="open o1"><path d="M268 260L301 200" fill="none" stroke="#10223a" stroke-width="43" stroke-linecap="round" stroke-linejoin="round"/><path d="M268 260L301 200" fill="none" stroke="#e8433f" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(303 196) rotate(-61)"><rect x="2" y="-29" width="26" height="13" rx="6.5" fill="#e8433f" stroke="#10223a" stroke-width="4.5" transform="rotate(-38 6 -20)"/><rect x="14" y="-21.0" width="25" height="11" rx="5.5" fill="#e8433f" stroke="#10223a" stroke-width="4.5"/><rect x="14" y="-10.5" width="29" height="11" rx="5.5" fill="#e8433f" stroke="#10223a" stroke-width="4.5"/><rect x="14" y="0.0" width="28" height="11" rx="5.5" fill="#e8433f" stroke="#10223a" stroke-width="4.5"/><rect x="14" y="10.5" width="23" height="11" rx="5.5" fill="#e8433f" stroke="#10223a" stroke-width="4.5"/><path d="M22 -20H4Q-8 -20 -8 -8V9Q-8 21 4 21H22Z" fill="#e8433f"/><path d="M22 -20H4Q-8 -20 -8 -8V9Q-8 21 4 21H22" fill="none" stroke="#10223a" stroke-width="5.5" stroke-linejoin="round"/></g><g class="bolt bb" fill="none" stroke-linejoin="round" stroke-linecap="round"><path pathLength="100" d="M268 260L279 259L273 233L294 226L288 206L312 199L308 188" stroke="#10223a" stroke-width="15.0"/><path pathLength="100" d="M268 260L279 259L273 233L294 226L288 206L312 199L308 188" stroke="#3ecb72" stroke-width="9.0"/><path pathLength="100" d="M268 260L279 259L273 233L294 226L288 206L312 199L308 188" stroke="#eafff1" stroke-width="3.2"/></g></g></g>
+<g class="s2"><path d="M462 268L372 260" fill="none" stroke="#10223a" stroke-width="43" stroke-linecap="round" stroke-linejoin="round"/><path d="M462 268L372 260" fill="none" stroke="#dfeaf1" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><g class="bot b2">
+<ellipse cx="486" cy="352" rx="78" ry="9" fill="#10223a" opacity=".22"/>
+<rect x="432" y="318" width="52" height="30" rx="14" fill="#b9d3e2" stroke="#10223a" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><rect x="524" y="240" width="38" height="66" rx="16" fill="#b9d3e2" stroke="#10223a" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><path d="M552 262H540M552 280H540" stroke="#10223a" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="466" y="318" width="58" height="32" rx="14" fill="#b9d3e2" stroke="#10223a" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M530 236H464Q434 254 436 286Q440 328 476 328H510Q538 326 538 284Z" fill="#ffffff" stroke="#10223a" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><path d="M534 296Q486 314 440 296Q446 324 476 324H510Q532 322 534 296Z" fill="#b9d3e2"/>
+<g class="head" id="rhead"><path d="M412 92L396 42L446 80ZM522 88L556 40L566 104Z" fill="#ff7a1a" stroke="#10223a" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="390" y="78" width="200" height="158" rx="66" fill="#ffffff" stroke="#10223a" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><path d="M397 176Q490 214 583 176Q580 232 526 232H454Q400 232 397 176Z" fill="#b9d3e2"/><path d="M424 98Q438 90 460 90" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".75"/>
+<rect x="390" y="110" width="132" height="102" rx="44" fill="#10223a"/><g class="eye"><ellipse cx="428" cy="156" rx="14" ry="23" fill="#8fe3ff"/><ellipse cx="422.1" cy="157" rx="7.0" ry="13" fill="#10223a"/><circle cx="419.1" cy="151" r="4.5" fill="#fff"/></g><g class="eye"><ellipse cx="484" cy="156" rx="19" ry="23" fill="#8fe3ff"/><ellipse cx="476.0" cy="157" rx="9.5" ry="13" fill="#10223a"/><circle cx="473.0" cy="151" r="4.5" fill="#fff"/></g><ellipse cx="412" cy="182" rx="11" ry="6" fill="#ff8fa3"/><ellipse cx="508" cy="182" rx="11" ry="6" fill="#ff8fa3"/><path d="M412 136L438 142M500 133L468 142" stroke="#10223a" stroke-width="14" stroke-linecap="round"/><path d="M434 186Q450 200 472 182" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+<circle cx="556" cy="164" r="22" fill="#b9d3e2" stroke="#10223a" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><circle cx="556" cy="164" r="8" fill="#10223a"/></g></g>
+<path d="M488 274L522 308L484 322" fill="none" stroke="#10223a" stroke-width="35" stroke-linecap="round" stroke-linejoin="round"/><path d="M488 274L522 308L484 322" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><circle cx="474" cy="322" r="15" fill="#b9d3e2" stroke="#10223a" stroke-width="7"/><circle cx="486" cy="272" r="30" fill="#fff" stroke="#10223a" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><circle cx="486" cy="272" r="19" fill="#10223a"/><text x="486" y="281" text-anchor="middle" font-size="26" fill="#fff">2</text><g class="open o2"><path d="M372 260L335 201" fill="none" stroke="#10223a" stroke-width="43" stroke-linecap="round" stroke-linejoin="round"/><path d="M372 260L335 201" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(333 198) rotate(-122)"><rect x="2" y="16" width="26" height="13" rx="6.5" fill="#fff" stroke="#10223a" stroke-width="4.5" transform="rotate(38 6 20)"/><rect x="14" y="-21.0" width="25" height="11" rx="5.5" fill="#fff" stroke="#10223a" stroke-width="4.5"/><rect x="14" y="-10.5" width="29" height="11" rx="5.5" fill="#fff" stroke="#10223a" stroke-width="4.5"/><rect x="14" y="0.0" width="28" height="11" rx="5.5" fill="#fff" stroke="#10223a" stroke-width="4.5"/><rect x="14" y="10.5" width="23" height="11" rx="5.5" fill="#fff" stroke="#10223a" stroke-width="4.5"/><path d="M22 -20H4Q-8 -20 -8 -8V9Q-8 21 4 21H22Z" fill="#fff"/><path d="M22 -20H4Q-8 -20 -8 -8V9Q-8 21 4 21H22" fill="none" stroke="#10223a" stroke-width="5.5" stroke-linejoin="round"/></g></g></g>
+<g class="pop" stroke="#ffd84d" stroke-width="9" stroke-linecap="round"><path d="M320 106V74M284 112L266 86M356 112L374 86"/></g>
+<g class="clasp"><path d="M372 260L333 198" fill="none" stroke="#10223a" stroke-width="43" stroke-linecap="round" stroke-linejoin="round"/><path d="M372 260L333 198" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path d="M268 260L303 196" fill="none" stroke="#10223a" stroke-width="43" stroke-linecap="round" stroke-linejoin="round"/><path d="M268 260L303 196" fill="none" stroke="#e8433f" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(316 180) scale(.8) translate(-316 -180) rotate(-32 312 184)"><path d="M300 141H336Q354 139 354 150Q354 157 349 159Q360 160 360 169Q360 177 351 178Q360 180 359 188Q358 195 349 196Q355 199 353 206Q350 214 336 214H300Q278 214 278 192V164Q278 141 300 141Z" fill="#e8433f" stroke="#10223a" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M334 147Q343 150 335 157M338 163Q349 169 339 175M338 181Q348 187 337 193M333 199Q342 203 334 209" fill="none" stroke="#b3282d" stroke-width="5" stroke-linecap="round"/>
+<rect x="274.5" y="128" width="16" height="33" rx="8" fill="#fff" stroke="#10223a" stroke-width="5" transform="rotate(34 282 143)"/><rect x="289.5" y="125" width="16" height="37" rx="8" fill="#fff" stroke="#10223a" stroke-width="5" transform="rotate(34 297 143)"/><rect x="304.5" y="125" width="16" height="37" rx="8" fill="#fff" stroke="#10223a" stroke-width="5" transform="rotate(34 312 143)"/><rect x="319.5" y="128" width="16" height="33" rx="8" fill="#fff" stroke="#10223a" stroke-width="5" transform="rotate(34 327 143)"/></g><path d="M345 198L336 183" fill="none" stroke="#10223a" stroke-width="20"/><circle cx="336" cy="183" r="10" fill="#10223a"/><path d="M349 206L336 183" fill="none" stroke="#fff" stroke-width="10.5" stroke-linecap="round"/></g><g class="bolt bc" fill="none" stroke-linejoin="round" stroke-linecap="round"><path pathLength="100" d="M312 184L317 194L336 189L336 209L353 215L348 236L368 239L363 259L382 252L392 269L408 257L419 272L437 261L446 276L463 262L476 278L478 261L492 249L486 240" stroke="#10223a" stroke-width="15.0"/><path pathLength="100" d="M312 184L317 194L336 189L336 209L353 215L348 236L368 239L363 259L382 252L392 269L408 257L419 272L437 261L446 276L463 262L476 278L478 261L492 249L486 240" stroke="#3ecb72" stroke-width="9.0"/><path pathLength="100" d="M312 184L317 194L336 189L336 209L353 215L348 236L368 239L363 259L382 252L392 269L408 257L419 272L437 261L446 276L463 262L476 278L478 261L492 249L486 240" stroke="#eafff1" stroke-width="3.2"/></g></svg>
+<p><span><b>Mista</b> upgrades creativity</span><span><b>Roboto</b> creates innovation</span></p></div>
+<h1>Innovation engine</h1>
+<p>Two robots, one team. The better Mista gets at thinking up ideas, the better Roboto’s inventions can be.</p>
+<h2>Power levels</h2>
+<p>An upgrade is a new way to think up ideas. Mista builds each one like a battery, and the strongest battery powers Roboto.</p>
+<div id="chart"></div>
+<p class="dim">The first four batteries started half full. Winning a contest charges a battery up. Losing drains it. Tap a battery to read about it.</p>
+<ol id="stages"><li>Mix</li><li>Try</li><li>Judge</li><li>Invent</li><li>Check</li><li>Cartoon</li></ol>
+<p id="status" role="status" aria-live="polite">Getting your ideas…</p>
+<div class="row"><button class="go" id="run" disabled>Start both robots</button><button id="stop" hidden>Stop</button><button id="one" disabled>Make a new upgrade</button><button id="snd" aria-pressed="true">Sound: on</button></div>
+<p class="dim">The robots play up to 8 rounds, then rest. Keep this page open while they work. Each round asks Claude about 7 questions, and that counts toward your Claude limit.</p>
+</div></header>
+
+<style>
+.use{background:var(--soft)}.ask{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;align-items:end;margin:14px 0}.ask label{font-weight:600;font-size:14px}
+</style>
+<section class="band use"><div class="in">
+<h2>Invent something for me</h2>
+<div class="ask"><label>Part of life<select id="area"></select></label><label>What bugs you? (you can skip this)<input id="gripe" maxlength="240" placeholder="My socks never match"></label><button class="go" id="inv" disabled>Invent something</button></div>
+</div></section>
+
+<style>
+.ph{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:end;margin-bottom:16px}.ph select{width:auto}
+.pr{border-top:2px solid var(--ink);padding:22px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px 40px}
+.pr h3{font-size:26px}.steps{display:flex;gap:4px;margin:4px 0 10px}.steps i{height:14px;flex:0 1 34px;background:var(--dim);border-radius:3px}.steps.af i{background:var(--hot)}
+.pr button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.pr>.full{grid-column:1/-1}.film{margin:6px 0;max-width:760px}.film svg{display:block;width:100%;background:#d3ecf9;border-radius:10px}.film text{font:600 14px Inter,system-ui,sans-serif}.cap{min-height:3.2em;font-weight:600;margin:10px 0}.ctl{display:flex;gap:8px;align-items:center}.ctl button{min-width:92px}.ctl .pip{min-width:44px;width:44px;padding:0;border:0;border-radius:0}.pip::before{content:"";display:block;height:6px;border-radius:3px;background:var(--line)}.pip[aria-current=true]::before{background:var(--hot)}
+#detail h4{margin:18px 0 0;font-size:19px}#detail details p,#detail details li{font-size:17px;line-height:1.6}summary{font-weight:600;cursor:pointer;min-height:46px;display:flex;align-items:center;gap:10px;border-top:1px solid var(--line)}summary::before{content:"+";font-size:24px;color:var(--hot)}[open]>summary::before{content:"\2212"}
+.more{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:4px 40px}.more h4{margin:12px 0 0;font-size:16px}.more p{margin:4px 0 8px}#empty{background:var(--soft);padding:24px;border-radius:10px;margin-top:16px}
+</style>
+<main class="band"><div class="in">
+<div class="ph"><h2>Inventions</h2><select id="show" aria-label="Which inventions to show"><option value="live">New and kept</option><option value="keep">Only the ones I kept</option><option value="scrap">Thrown away</option></select></div>
+<div id="prods"></div>
+</div></main>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:32px 56px}
+.mb{display:grid;grid-template-columns:minmax(0,1fr) auto;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 0;font-weight:400}.mb[aria-current=true]{font-weight:600;border-bottom:3px solid var(--hot)}
+.mv{margin:14px 0}.bar{height:10px;background:var(--line);border-radius:3px;margin:5px 0}.bar i{display:block;height:100%;background:var(--hot);border-radius:3px}
+</style>
+<section class="band use" id="lab"><div class="in two">
+<div id="detail"></div>
+<div><h2>Best upgrades</h2><div id="rank"></div></div>
+<div><h2>How Mista makes new upgrades</h2><p class="dim">Ways that make winning upgrades get used more. After every four upgrades, Mista thinks up a brand new way.</p><div id="moves"></div></div>
+<div><h2>What the robots learned</h2><p class="dim">The judge writes one after each contest. Mista reads them before it makes the next upgrade.</p><ul id="less"></ul></div>
+</div></section>
+<style>
+button{transition:transform .15s,background-color .15s,box-shadow .15s}.pip::before{transition:height .15s,background-color .15s}
+@media(hover:hover){button:not(:disabled,.pip,.mb):hover{transform:scale(1.07);background:#ffd9bd;color:#10223a;box-shadow:0 4px 12px #10223a40}button.go:not(:disabled):hover{background:#ff9a4d}.pr button[aria-pressed=true]:hover{background:var(--ink);color:var(--bg)}.pip:hover::before{height:14px;background:var(--hot)}.mb:hover{background:#ffd9bd;color:#10223a;transform:scale(1.02);padding-inline:10px}summary:hover{color:var(--hot);font-size:18px}}
+button:not(:disabled,.pip,.mb):active{transform:scale(1.07);box-shadow:0 0 0 4px #ff7a1a80}.mb:active{background:#ffd9bd;color:#10223a}.pip:active::before{height:14px;background:var(--hot)}
+</style>
+<footer class="band"><div class="in dim">Claude is the judge. It does not get told which upgrade made which idea, so it is fair. A high score means an idea beat another idea. It does not mean people will buy it. When you keep something or throw it away, the robots learn what you like.</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const pick=a=>a[Math.floor(Math.random()*a.length)],uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const AREAS=['Cooking and eating','Cleaning and tidying','Laundry and clothes','Shopping and errands','Money and bills','Health appointments','Getting around','Work and admin','Messages and people','Mornings and sleep','Home repairs','Family and pets','Learning and hobbies','Deciding things'];
+const TESTS=['putting away groceries','finding a lost item at home','planning a group dinner','returning an online order','packing for a weekend trip','keeping plants alive','splitting shared costs','moving house','filling in the same details on forms','cleaning a bathroom','choosing what to wear','remembering to follow up with people'];
+// Starting population for agent one.
+const m0=(id,name,idea,steps,born)=>({kind:'method',id,name,idea,steps,parents:[],move:'starter',rating:1000,wins:0,losses:0,gen:0,born,lesson:'',retired:false});
+const START=[
+m0('s1','Delete the step','Remove work before improving it.',['List every step a person does now.','Mark the steps that exist only because of another step.','Delete the biggest one and design what makes that possible.'],1),
+m0('s2','Borrow a fix','Find a field that already solved the same shape of problem.',['Describe the problem with no industry words.','Name three unrelated fields with that problem.','Transfer the most surprising solution and adapt it.'],2),
+m0('s3','Flip the assumption','Turn the most accepted fact upside down.',['List what everybody assumes is required.','Reverse the assumption nobody questions.','Build the smallest product for which the reversal is true.'],3),
+m0('s4','Extreme user','Design for the person with the least time or ability.',['Picture someone who can do almost nothing.','Design what would still work for them.','Keep it that easy and widen it to everyone.'],4)];
+const MOVES0={combine:{how:'Merge the strongest step of each parent into one new procedure',tries:0,wins:0},subtract:{how:'Remove steps until only the part that creates surprise remains',tries:0,wins:0},transplant:{how:'Import a discovery technique from a distant field such as biology, theatre or logistics',tries:0,wins:0},constrain:{how:'Add a severe constraint that forbids the obvious answers',tries:0,wins:0}};
+let S={},db=null,path='',ready=false,busy=false,ctl=null,sel='',sample,saving=Promise.resolve(),unsaved=false;const dirty=new Set();
+for(const m of START)S[m.id]=m;S.moves={kind:'moves',id:'moves',list:MOVES0};
+const all=k=>Object.values(S).filter(d=>d.kind===k),live=()=>all('method').filter(m=>!m.retired).sort((a,b)=>b.rating-a.rating),prods=()=>all('product').sort((a,b)=>b.born-a.born);
+const put=d=>{S[d.id]=d;dirty.add(d.id);flush();draw()};
+const flush=()=>{if(!db)return;saving=saving.then(async()=>{for(const id of [...dirty]){dirty.delete(id);try{await db.doc(path+'/'+id).set(JSON.parse(JSON.stringify(S[id])));unsaved=false}catch(e){dirty.add(id);unsaved=true;say('The last change did not save. The page will try again next time.');break}}})};
+const say=t=>$('status').textContent=t,stage=n=>[...$('stages').children].forEach((l,i)=>l.classList.toggle('on',i===n));
+
+// Every agent step is one fresh request to Claude.
+const ask=async(role,task,shape,ok)=>{
+ const v=await sample.json(role+'\n\n'+task+'\n\nEverything you write must be easy for an 8-year-old to read. Use short sentences, everyday words and things a child has seen. Explain any grown-up idea, such as a bill, in a few words. Avoid jargon, and never leave out a danger or a problem. Reply with only JSON in this shape: '+shape,{signal:ctl.signal,cache:false,modelTier:'default'});
+ if(!v||!ok(v))throw{code:'bad_shape'};return v};
+const KID={
+s1:{name:'Skip a Step',idea:'The best way to do a job is to not need it.',steps:['Write down every step.','Find steps that are only there because of another step.','Take away the biggest one. Then invent something that makes that work.']},
+s2:{name:'Borrow an Idea',idea:'Somebody else may have fixed a problem like yours.',steps:['Say your problem in very simple words.','Think of three other places with the same kind of problem.','Take the most surprising fix and use it for yours.']},
+s3:{name:'Turn It Upside Down',idea:'Take something everybody believes, and flip it.',steps:['Write down what everybody thinks you need.','Flip the one nobody ever asks about.','Make the smallest thing where the flipped idea is true.']},
+s4:{name:'Super Easy',idea:'Make it for someone who has no time at all.',steps:['Picture someone who can do almost nothing.','Make something that still works for them.','Keep it that easy, and share it with everyone.']}};
+const WAYS={combine:['Mix','Take the best part of two upgrades and put them together.'],subtract:['Take away','Remove steps until only the surprising part is left.'],transplant:['Borrow','Take an idea from somewhere very different, like nature or a theatre.'],constrain:['Add a hard rule','Make a rule that blocks all the easy answers.'],invert:['Flip','Turn the upgrade around and start from the other end.']};
+const AREA={'Work and admin':'Jobs and paperwork','Health appointments':'Doctor visits','Deciding things':'Making choices','Shopping and errands':'Shopping and little jobs'},lab=a=>AREA[a]||a;
+const K=d=>d?{...d,...(KID[d.id]||d.kid)}:d,nm=d=>K(d).name;
+const strs=(a,n=1)=>Array.isArray(a)&&a.length>=n&&a.every(x=>typeof x==='string'),num=x=>Math.max(1,Math.min(10,Number(x)||1));
+const steps=m=>m.name+': '+m.idea+'\n'+m.steps.map((s,i)=>(i+1)+'. '+s).join('\n');
+
+// AGENT ONE: evolves methods, and the moves it uses to evolve them.
+const evolve=async()=>{
+ const pool=live(),champ=pool[0],A=Math.random()<.7?champ:pick(pool.slice(0,4)),B=pick(pool.filter(m=>m.id!==A.id));
+ const n=all('method').length-START.length;
+ stage(0);
+ if(n&&n%4===0&&S.moves.at!==n){
+  say('Mista is thinking up a new way to make upgrades…');
+  const v=await ask('You improve the way innovation methods are improved.','Current moves and their record:\n'+Object.entries(S.moves.list).map(([k,o])=>`${k}: ${o.how} (${o.wins} wins in ${o.tries})`).join('\n')+'\nInvent one new move unlike all of these.','{"name":"one or two words","how":"one sentence"}',v=>v.name&&v.how);
+  const list={...S.moves.list,[String(v.name).toLowerCase().slice(0,30)]:{how:String(v.how),tries:0,wins:0}};
+  const ks=Object.keys(list);if(ks.length>8){const tried=ks.filter(k=>list[k].tries).sort((a,b)=>rate(list[a])-rate(list[b]));if(tried[0])delete list[tried[0]]}
+  put({...S.moves,list,at:n});
+ }
+ const L=S.moves.list,ks=Object.keys(L);let r=Math.random()*ks.reduce((t,k)=>t+rate(L[k]),0),mv=ks[0];for(const k of ks){mv=k;r-=rate(L[k]);if(r<=0)break}
+ say(`Mista is mixing “${nm(A)}” and “${nm(B)}” to make a new upgrade…`);
+ const kid=await ask('You are an agent that invents better methods for innovating.',`Parent A\n${steps(A)}\n\nParent B\n${steps(B)}\n\nApply this move: ${L[mv].how}.\nLessons from earlier tests:\n${lessons().slice(0,6).map(x=>'- '+x.lesson).join('\n')||'- none yet'}\nExisting names, do not repeat: ${pool.map(m=>m.name).join(', ')}\n\nCreate one new general method that would lead to more original, useful and buildable ideas on any problem. Each step must be an instruction someone can follow.`,'{"name":"2 to 4 words","idea":"one sentence","steps":["3 to 6 short steps"]}',v=>v.name&&v.idea&&strs(v.steps,2));
+ stage(1);const prob=pick(TESTS);say(`Contest time! “${kid.name}” against the winner, “${nm(champ)}”. The job is ${prob}…`);
+ const trial=m=>ask('You are an inventor who follows a method exactly.',`Method\n${steps(m)}\n\nUse it to invent one product that makes this take less effort: ${prob}. Do not mention the method.`,'{"idea":"the product in 2 or 3 sentences"}',v=>typeof v.idea==='string');
+ const [x,y]=await Promise.all([trial(kid),trial(champ)]);
+ stage(2);say('The judge is picking the better idea…');
+ const flip=Math.random()<.5,q='{"original":1-10,"useful":1-10,"buildable":1-10,"effort_saved":1-10}';
+ const j=await ask('You are a strict product judge. Most ideas deserve 4 to 6.',`Problem: ${prob}\nIdea A: ${flip?y.idea:x.idea}\nIdea B: ${flip?x.idea:y.idea}\nScore each. Then state one general lesson about how to generate ideas, based on why one was better.`,`{"a":${q},"b":${q},"winner":"A or B","lesson":"one sentence, naming neither idea by letter"}`,v=>v.a&&v.b&&v.lesson);
+ const sum=o=>num(o.original)+num(o.useful)+num(o.buildable)+num(o.effort_saved);
+ const ks2=sum(flip?j.b:j.a),cs=sum(flip?j.a:j.b),won=ks2===cs?(String(j.winner).trim().toUpperCase()==='A')!==flip:ks2>cs;
+ const base=(A.rating+B.rating)/2,exp=1/(1+10**((champ.rating-base)/400)),d=Math.round(48*((won?1:0)-exp));
+ const c=S[champ.id];
+ put({...c,rating:c.rating-d,wins:c.wins+(won?0:1),losses:c.losses+(won?1:0)});
+ const id=uid('m');
+ put({kind:'method',id,name:String(kid.name),idea:String(kid.idea),steps:kid.steps,parents:[A.id,B.id],move:mv,rating:Math.round(base+d),wins:won?1:0,losses:won?0:1,gen:Math.max(A.gen,B.gen)+1,born:Date.now(),lesson:String(j.lesson),score:[ks2,cs],test:prob,retired:false});
+ const o=S.moves.list[mv];put({...S.moves,list:{...S.moves.list,[mv]:{...o,tries:o.tries+1,wins:o.wins+(won?1:0)}}});
+ const now=live();if(now.length>12)put({...now[now.length-1],retired:true});
+ sel=id;draw();return `“${kid.name}” ${won?'beat':'lost to'} “${nm(champ)}”, ${ks2} points to ${cs}.`};
+const rate=o=>(o.wins+1)/(o.tries+2),lessons=()=>all('method').filter(m=>m.lesson).sort((a,b)=>b.born-a.born);
+
+// AGENT TWO: applies agent one's strongest method, and reports back how well it worked.
+const invent=async(area,gripe)=>{
+ const m=live()[0];
+ if(!area){const c=a=>prods().filter(p=>p.area===a).length,lo=Math.min(...AREAS.map(c));area=pick(AREAS.filter(a=>c(a)===lo))}
+ stage(3);say(`Roboto is inventing something for ${lab(area).toLowerCase()}…`);
+ const kept=prods().filter(p=>p.verdict==='keep').slice(0,5).map(p=>p.name+': '+p.pitch).join('\n'),bad=prods().filter(p=>p.verdict==='scrap').slice(0,5).map(p=>p.name+': '+p.pitch).join('\n');
+ const v=await ask('You are an agent that invents products which remove effort from everyday life.',`Follow this method step by step before answering\n${steps(m)}\n\nPart of life: ${area}\n${gripe?'The specific annoyance: '+gripe+'\n':''}Already invented, avoid anything similar: ${prods().slice(0,25).map(p=>p.name).join(', ')||'nothing'}\n${kept?'The person liked:\n'+kept+'\n':''}${bad?'The person rejected:\n'+bad+'\n':''}\nInvent one product a small team could really build. The best effort saved is a step nobody has to do. Setup and upkeep count as effort. Be honest about the catch.`,'{"name":"short name","pitch":"one sentence","before":["what a person does today, 3 to 8 short steps"],"after":["what they do with it, 0 to 4 short steps"],"how":"how it works, 2 or 3 sentences","first":"the smallest version to build this week, 1 or 2 sentences","catch":"the main weakness, one sentence"}',v=>v.name&&v.pitch&&strs(v.before,1)&&strs(v.after,0)&&v.how);
+ stage(4);say(`A checker is looking for problems in “${v.name}”…`);
+ const k=await ask('You are a sceptical critic of products. Most deserve 4 to 6. You did not make this one.',JSON.stringify(v),'{"original":1-10,"useful":1-10,"buildable":1-10,"effort_saved":1-10,"fix":"the one change that would help most, one sentence"}',v=>v.fix&&v.useful);
+ const s=[k.original,k.useful,k.buildable,k.effort_saved].map(num),avg=s.reduce((a,b)=>a+b)/4;
+ const pid=uid('p');put({kind:'product',id:pid,area,name:String(v.name),pitch:String(v.pitch),before:v.before,after:v.after,how:String(v.how),first:String(v.first||''),catch:String(v.catch||''),fix:String(k.fix),avg,method:m.id,methodName:m.name,verdict:'',born:Date.now()});
+ const cur=S[m.id];put({...cur,rating:Math.round(cur.rating+(avg-6)*6)});
+ try{await explain(pid)}catch(e){if(ctl.signal.aborted||(e&&(e.code==='rate_limited'||e.code==='not_granted')))throw e}
+ return `Roboto invented “${v.name}”!`};
+// Agent two's last step: a short animation and a long description. Scenes are short text commands that this page draws and moves.
+const explain=async id=>{
+ const p=S[id],up=p.kind==='method',q=K(p);stage(5);say(`${up?'Mista':'Roboto'} is making a cartoon about “${nm(p)}”…`);
+ const v=await ask('You explain things with short animations and clear words.',`${up?'A way of thinking up ideas: '+JSON.stringify({name:q.name,idea:q.idea,steps:q.steps}):'Product: '+JSON.stringify({name:p.name,pitch:p.pitch,before:p.before,after:p.after,how:p.how,first:p.first,catch:p.catch,fix:p.fix})}
+
+Make a series of 3 or 4 animated scenes that show, in order, ${up?'what it means. Tell it as one tiny story from real life that a child knows, and let the last scene show how the idea helps someone invent something':'how someone uses it'}. Each scene is a flat, bold picture 240 wide and 160 high, with y going down. Use 8 to 20 commands a scene, back to front, large shapes, objects that are easy to recognise, everything inside the picture at the end, nothing overlapping by accident. Keep the same object the same size and place across scenes. Commands:
+rect x y width height cornerRadius colour
+circle x y radius colour
+line x1 y1 x2 y2 thickness colour
+arrow x1 y1 x2 y2 colour
+poly colour x,y x,y x,y
+text x y size words (centred on x, at most 14 characters, size 12 to 22, at most 3 a scene, only on white, sky or empty background)
+Colours: ink, sky, hot, white, grey, green (grass), sand. The background is already pale blue. Use hot for ${up?'the most important thing':'the product'} and for arrows.
+Add motion after a command. A scene runs from time 0 to 10, and everything should have settled by 8:
+@from dx dy t0 t1 (starts offset by dx dy and arrives at its written place)
+@to dx dy t0 t1 (leaves its written place and ends offset by dx dy)
+@show t (appears) and @hide t (disappears)
+Parts of one object need identical motion, and parts of the same colour go next to each other. A dark outline is added for you. Move the things that explain the idea and keep the setting still. Start each scene the way the last one ended.
+
+Then describe it in detail for someone who has never heard of it, 2 to 4 sentences a section, with these headings: ${up?'What it means, A story to remember (5 or 6 sentences), Where to look, How the robots use it, Be careful':'What it is, A day with it, How it works, Getting it ready, Who will like it, What to test first'}. Do not invent facts, prices or results.`,'{"frames":[{"cap":"one short sentence","shapes":["rect 20 30 100 40 4 hot @from 0 -80 1 4"]}],"more":[{"h":"heading","t":"text"}]}',v=>Array.isArray(v.frames)&&v.frames.length>1&&v.frames.every(f=>f&&typeof f.cap==='string'&&strs(f.shapes,3))&&Array.isArray(v.more)&&v.more.length>2&&v.more.every(s=>s&&s.h&&s.t));
+ put({...S[id],view:{frames:v.frames.slice(0,4).map(f=>({cap:f.cap,shapes:f.shapes.slice(0,40)})),more:v.more.slice(0,8).map(s=>({h:String(s.h),t:String(s.t)}))}});
+ return `“${nm(p)}” has a cartoon now!`};
+const COL={ink:'#10223a',sky:'#4fb3e8',hot:'#ff7a1a',white:'#ffffff',grey:'#94a9ba',green:'#6cc47c',sand:'#e0bd86'},col=c=>COL[c]||COL.ink,n0=x=>Math.max(-60,Math.min(300,Number(x)||0));
+const shape=s=>{const[k,...a]=String(s).split('@')[0].trim().split(/\s+/),n=a.map(n0);
+ if(k==='rect')return `<rect x="${n[0]}" y="${n[1]}" width="${Math.max(0,n[2])}" height="${Math.max(0,n[3])}" rx="${Math.max(0,n[4])}" fill="${col(a[5])}"/>`;
+ if(k==='circle')return `<circle cx="${n[0]}" cy="${n[1]}" r="${Math.max(0,n[2])}" fill="${col(a[3])}"/>`;
+ if(k==='line')return `<line x1="${n[0]}" y1="${n[1]}" x2="${n[2]}" y2="${n[3]}" stroke-width="${Math.max(1,n[4])}" stroke="${col(a[5])}" stroke-linecap="round"/>`;
+ if(k==='arrow'){const t=Math.atan2(n[3]-n[1],n[2]-n[0]),q=d=>`${(n[2]-13*Math.cos(t+d)).toFixed(1)},${(n[3]-13*Math.sin(t+d)).toFixed(1)}`,bx=n[2]-9*Math.cos(t),by=n[3]-9*Math.sin(t);return `<line x1="${n[0]}" y1="${n[1]}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}" stroke-width="5" stroke="${col(a[4])}" stroke-linecap="round"/><polygon points="${n[2]},${n[3]} ${q(.6)} ${q(-.6)}" fill="${col(a[4])}"/>`}
+ if(k==='poly')return `<polygon points="${a.slice(1).map(p=>p.split(',').slice(0,2).map(n0).join(',')).join(' ')}" fill="${col(a[0])}"/>`;
+ if(k==='text')return `<text x="${n[0]}" y="${n[1]}" style="font-size:${Math.max(11,Math.min(24,n[2]))}px" text-anchor="middle" fill="${COL.ink}">${esc(a.slice(3).join(' ').slice(0,24))}</text>`;
+ return ''};
+const opened=new Set();
+// The player: one clock moves the shapes of every film that is on screen.
+const films={},LEN=4600,still=matchMedia('(prefers-reduced-motion:reduce)').matches,seen=new Set();
+// Neighbouring shapes with the same colour and motion are one object. Each object gets a dark outline behind it.
+const runs=list=>{const out=[];for(const s of list){const[k,...a]=String(s).split('@')[0].trim().split(/\s+/),m=String(s).split('@').slice(1).join('@').trim(),n=a.map(n0);
+ const c=k==='poly'?a[0]:k==='text'?'':a[{rect:5,circle:3,line:5,arrow:4}[k]];
+ const small=k==='rect'?Math.min(n[2],n[3])<9:k==='circle'?n[2]<4.5:k==='line'?n[4]<6:false,back=k==='rect'&&!m&&n[2]>=200&&n[3]>=30;
+ const plain=!c||c==='ink'||small||back,p=out[out.length-1];
+ if(p&&p.c===c&&p.m===m&&p.plain===plain&&c)p.s.push(s);else out.push({c,m,plain,s:[s]})}return out};
+const edge=s=>{const t=shape(s),k=String(s).trim().split(/\s+/)[0],I=COL.ink;
+ return k==='line'||k==='arrow'?t.replace(/stroke-width="([\d.]+)"/g,(_,w)=>`stroke-width="${+w+3}"`).replace(/stroke="#\w+"/g,`stroke="${I}"`).replace(/ fill="#\w+"/g,` fill="${I}" stroke="${I}" stroke-width="3" stroke-linejoin="round"`):t.replace(/ fill="#\w+"/,` fill="${I}" stroke="${I}" stroke-width="3" stroke-linejoin="round"`)};
+const film=id=>films[id]??={n:0,t:0,on:!still};
+const mods=s=>String(s).split('@').slice(1).map(m=>{const[k,...a]=m.trim().split(/\s+/);return[k,...a.map(n0)]});
+const pose=(ms,u)=>{let x=0,y=0,o=1;for(const[k,a,b,c,d]of ms){
+ if(k==='show')o*=Math.max(0,Math.min(1,(u-a)*2+.01));else if(k==='hide')o*=u<a?1:0;
+ else if(k==='from'||k==='to'){let e=Math.max(0,Math.min(1,(u-c)/Math.max(.01,d-c)));e=e*e*(3-2*e);if(k==='from')e=1-e;x+=a*e;y+=b*e}}return[x,y,o]};
+const pics=p=>p.view?.frames?`<figure class="film full" data-f="${esc(p.id)}"><svg viewBox="0 0 240 160" role="img"></svg><p class="cap"></p><div class="ctl"><button data-play="${esc(p.id)}"></button>${p.view.frames.map((f,i)=>`<button class="pip" data-go="${i}" data-of="${esc(p.id)}" aria-label="Scene ${i+1}"></button>`).join('')}</div></figure>`:`<div class="full"><button data-x="${esc(p.id)}" ${busy||!ready||!sample?'disabled':''}>Make a cartoon</button></div>`;
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target)),{threshold:.35});
+const load=el=>{const id=el.dataset.f,s=film(id),fr=S[id].view.frames,f=fr[s.n%fr.length],g=el.querySelector('svg');
+ g.setAttribute('aria-label',f.cap);const rs=runs(f.shapes);g.innerHTML=rs.map(x=>`<g>${x.plain?'':x.s.map(edge).join('')}${x.s.map(shape).join('')}</g>`).join('');el.ms=rs.map(x=>mods(x.s[0]));el.gs=[...g.children];
+ el.querySelector('.cap').textContent=f.cap;el.querySelectorAll('.pip').forEach((b,i)=>b.setAttribute('aria-current',i===s.n));el.querySelector('[data-play]').textContent=s.on?'Pause':'Play';paint(el,s)};
+const paint=(el,s)=>{const u=Math.min(10,s.t/LEN*11.5);el.ms.forEach((m,i)=>{if(!m.length)return;const[x,y,o]=pose(m,u);el.gs[i].setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)})`);el.gs[i].setAttribute('opacity',o.toFixed(2))})};
+const reel=()=>{io.disconnect();seen.clear();document.querySelectorAll('.film').forEach(el=>{if(still&&!film(el.dataset.f).t)film(el.dataset.f).t=LEN;load(el);io.observe(el)})};
+let last=0;const tick=now=>{const dt=Math.min(60,now-last);last=now;for(const el of seen){const s=film(el.dataset.f);if(!s.on||!el.isConnected)continue;s.t+=dt;if(s.t>=LEN){s.t=0;s.n=(s.n+1)%S[el.dataset.f].view.frames.length;load(el)}else paint(el,s)}requestAnimationFrame(tick)};requestAnimationFrame(tick);
+const words=p=>(p.kid?.more||p.view?.more)?`<details class="full" data-d="${esc(p.id)}" ${opened.has(p.id)?'open':''}><summary>Tell me more</summary><div class="more">${(p.kid?.more||p.view.more).map(s=>`<div><h4>${esc(s.h)}</h4><p>${esc(s.t)}</p></div>`).join('')}</div></details>`:'';
+
+const go=async(job,times)=>{
+ if(busy)return;busy=true;ctl=new AbortController();const sg=ctl.signal;draw();let msg='',bad=0;
+ for(let i=0;i<times&&!sg.aborted;i++){
+  try{msg=await job();bad=0}
+  catch(e){const c=e&&e.code;
+   if(sg.aborted)break;
+   if(c==='bad_shape'&&++bad<2){msg='One answer got mixed up, so the robots skipped that round.';continue}
+   msg=c==='not_granted'?'The robots need you to say yes before they can ask Claude. Press the button again.':c==='rate_limited'?'The robots have asked Claude too many questions for now. Your ideas are still here. Try again later.':'Oops, that round did not finish. Your other ideas are still here. Press the button to try again.';break}
+ }
+ if(sg.aborted)msg='Stopped. '+(msg||'The round that was not finished is gone.');
+ busy=false;stage(-1);draw();say(msg+(db&&!unsaved?'':' These ideas are not being saved.'))};
+
+const draw=()=>{
+ const off=busy||!ready||!sample;for(const i of['run','one','inv'])$(i).disabled=off;$('stop').hidden=!busy;$('duo').classList.toggle('work',busy);
+ const rk=live(),champ=rk[0];if(!S[sel])sel=champ.id;
+ $('rank').innerHTML=rk.map(m=>`<button class="mb" data-m="${esc(m.id)}" aria-current="${m.id===sel}"><span>${esc(nm(m))}</span><span>${m.rating} points</span></button>`).join('');
+ const m=K(S[sel]),par=m.parents.map(i=>S[i]&&nm(S[i])).filter(Boolean);
+ $('detail').innerHTML=`<h2>${esc(m.name)}</h2><p class="dim">${m.id===champ.id?'This upgrade is winning! ':m.retired?'This upgrade is resting now. ':''}${m.gen?'Mista made it from '+esc(par.map(n=>'“'+n+'”').join(' and '))+'.':'This is one of the first four upgrades.'} It won ${m.wins} and lost ${m.losses}.</p><p>${esc(m.idea)}</p>${pics(m)}<details data-d="${esc(m.id)}" ${opened.has(m.id)?'open':''}><summary>Tell me more</summary>${(m.view?.more||[]).map(s=>`<h4>${esc(s.h)}</h4><p>${esc(s.t)}</p>`).join('')}<h4>The steps</h4><ol>${m.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></details>`;
+ $('moves').innerHTML=Object.entries(S.moves.list).sort((a,b)=>rate(b[1])-rate(a[1])).map(([k,o])=>`<div class="mv"><b>${esc(WAYS[k]?.[0]||k[0].toUpperCase()+k.slice(1))}</b> <span class="dim">${o.tries?'won '+o.wins+' out of '+o.tries:'not tried yet'}</span><div class="bar"><i style="width:${o.tries?100*o.wins/o.tries:0}%"></i></div><span class="dim">${esc(WAYS[k]?.[1]||o.how)}</span></div>`).join('');
+ $('less').innerHTML=lessons().slice(0,8).map(x=>`<li>${esc(K(x).lesson||x.lesson)}</li>`).join('')||'<li>Nothing yet. Press “Make a new upgrade” to learn the first thing.</li>';
+ const f=$('show').value,ps=prods().filter(p=>f==='live'?p.verdict!=='scrap':p.verdict===f);
+ $('prods').innerHTML=ps.slice(0,60).map(K).map(p=>{const bar=(a,c)=>`<div class="steps ${c}">${a.map(()=>'<i></i>').join('')}</div>`;return `<article class="pr"><div class="full"><h3>${esc(p.name)}</h3><p>${esc(p.pitch)}</p></div>${pics(p)}<div><p class="dim">For ${esc(lab(p.area).toLowerCase())}. The checker gave it ${p.avg.toFixed(1)} out of 10. Made with the upgrade “${esc(S[p.method]?nm(S[p.method]):p.methodName)}”.</p><p>${esc(p.how)}</p><div class="row"><button data-v="keep" data-p="${esc(p.id)}" aria-pressed="${p.verdict==='keep'}">Keep</button><button data-v="scrap" data-p="${esc(p.id)}" aria-pressed="${p.verdict==='scrap'}">Throw away</button><button data-c="${esc(p.id)}">Copy</button></div></div><div><b>Now: ${p.before.length} ${p.before.length===1?'step':'steps'}</b>${bar(p.before,'')}<span class="dim">${p.before.map(esc).join(' → ')}</span><p><b>With it: ${p.after.length} ${p.after.length===1?'step':'steps'}</b></p>${bar(p.after,'af')}<span class="dim">${p.after.map(esc).join(' → ')||'Nothing to do'}</span><p><b>Try this first:</b> ${esc(p.first)}</p><p><b>The problem:</b> ${esc(p.catch)}</p><p><b>How to make it better:</b> ${esc(p.fix)}</p></div>${words(p)}</article>`}).join('')||`<div id="empty"><h3>${f==='live'?'No inventions yet':'Nothing here'}</h3><p>${f==='live'?'Press “Start both robots”, or tell Roboto what bugs you.':'When you pick some, they will show up here.'}</p></div>`;
+ reel();chart()};
+const chart=()=>{
+ // 1000 points is always half full. The top and bottom stretch so no battery runs past full or empty.
+ const rk=live(),top=rk.slice(0,6),full=Math.max(1100,rk[0].rating+10),low=Math.min(900,rk[rk.length-1].rating-10);
+ const pc=v=>Math.round(v>=1000?50+50*(v-1000)/(full-1000):50*(v-low)/(1000-low)),c=top[0],n=rk.length-top.length;
+ $('chart').innerHTML=`<button class="mb lane champ" data-m="${esc(c.id)}"><span class="who">${esc(nm(c))} <small>${c.rating} points</small></span><span class="cell"><i style="width:${pc(c.rating)}%"></i></span><span class="wire"></span><svg viewBox="382 24 230 220" aria-hidden="true"><use href="#rhead"/></svg></button><div class="cells">`+top.slice(1).map(m=>{const p=pc(m.rating);return `<button class="mb lane" data-m="${esc(m.id)}"><span class="cell ${p<30?'low':''}"><i style="height:${Math.max(6,p)}%"></i></span><span>${esc(nm(m))}<small>${m.rating} points</small></span></button>`}).join('')+'</div>'+(n>0?`<p class="dim">${n} more ${n===1?'is':'are'} in the list at the bottom.</p>`:'')};
+
+$('area').innerHTML='<option value="">Let the robot pick</option>'+AREAS.map(a=>`<option value="${esc(a)}">${esc(lab(a))}</option>`).join('');
+$('run').onclick=()=>go(async()=>{const a=await evolve();if(ctl.signal.aborted)return a;return a+' '+await invent('','')},8);
+$('one').onclick=()=>go(evolve,1);
+$('inv').onclick=()=>go(()=>invent($('area').value,$('gripe').value.trim()),1);
+$('stop').onclick=()=>{ctl.abort();say('Stopping…')};$('show').onchange=draw;
+document.addEventListener('click',async ev=>{
+ const t=ev.target.closest('[data-m],[data-v],[data-c],[data-x],[data-play],[data-go]');if(!t)return;const d=t.dataset;
+ if(d.m){sel=d.m;draw();if(t.classList.contains('lane')||innerWidth<760)$('lab').scrollIntoView({block:'start'})}
+ else if(d.play||d.of){const el=t.closest('.film'),s=film(el.dataset.f);if(d.of){s.n=+d.go;s.t=still&&!s.on?LEN:0}else{s.on=!s.on;if(s.on&&s.t>=LEN)s.t=0}load(el)}
+ else if(d.x)go(()=>explain(d.x),1);
+ else if(d.v){const p=S[d.p],n=p.verdict===d.v?'':d.v,pt={keep:20,scrap:-20,'':0},m=S[p.method];if(m)put({...m,rating:m.rating+pt[n]-pt[p.verdict]});put({...p,verdict:n})}
+ else{const p=S[d.c];try{await navigator.clipboard.writeText(`${p.name}\n${p.pitch}\n\nHow it works: ${p.how}\nToday: ${p.before.join(' > ')}\nWith it: ${p.after.join(' > ')||'nothing to do'}\nBuild first: ${p.first}\nThe catch: ${p.catch}\nImprove: ${p.fix}${(p.view?.more||[]).map(s=>'\n\n'+s.h+'\n'+s.t).join('')}`);t.textContent='Copied'}catch{t.textContent='Copy was blocked'}}
+});
+document.addEventListener('toggle',e=>{const i=e.target.dataset?.d;if(i)e.target.open?opened.add(i):opened.delete(i)},true);
+const hello=()=>{if(!busy)say(!sample?'The robots cannot talk to Claude here. Open this page in Claude and sign in.':!db?'Ready! But new ideas cannot be saved right now.':prods().length?`Welcome back! You have ${prods().length} inventions and ${all('method').length} upgrades.`:'Ready! There are four upgrades to beat.')};
+const start=async d=>{
+ if(d?.S)S=d.S;if(d?.dirty)d.dirty.forEach(i=>dirty.add(i));if(d?.g)$('gripe').value=d.g;if(d?.a)$('area').value=d.a;draw();
+ const use=n=>window.claude?.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
+ const load=(async()=>{const[b,u]=await Promise.all([use('db'),use('user')]);if(!b||!u)return;const id=await u.id();if(!id)return;const p='data/users/'+id,s=await b.collection(p).get();
+  s.docs.forEach(x=>{const v=x.data();if(v?.id&&v.kind&&!dirty.has(v.id))S[v.id]=v});path=p;db=b;flush();if(ready){draw();hello()}})().catch(()=>{});
+ use('sample').then(async s=>{sample=s;if(ready){draw();hello()}else{await 0}});
+ await Promise.race([load,new Promise(r=>setTimeout(r,10000))]);
+ ready=true;draw();hello()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,dirty:[...dirty],g:$('gripe').value,a:$('area').value}));
+draw();hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+<script>
+{
+// Button sounds: a soft note on hover (or on press for touch). Browsers stay silent until the first click or key press.
+const b=document.getElementById('snd');let on=true,ac=null,was='';
+try{on=localStorage.getItem('sound')!=='off'}catch{}
+const show=()=>{b.textContent='Sound: '+(on?'on':'off');b.setAttribute('aria-pressed',on)};
+const wake=()=>{if(!on)return;try{ac??=new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume()}catch{}};
+const note=(hz,at=0,v=.07)=>{const t=ac.currentTime+at,o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(hz,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+.16);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.18)};
+// Each kind of button has its own note, so you can tell them apart by ear.
+const play=e=>{if(!on||!ac||ac.state!=='running')return;const d=e.dataset;
+ if(e.classList.contains('go')){note(523);note(784,.07)}
+ else if(d.v==='keep'){note(659);note(880,.07)}
+ else if(d.v==='scrap'){note(440);note(330,.07)}
+ else if(d.go)note(587+66*(+d.go));
+ else if(d.m)note(494);
+ else note(659)};
+const hit=e=>e.target.closest?.('button:not(:disabled),summary'),key=e=>e.id||JSON.stringify(e.dataset)+e.textContent.slice(0,20);
+document.addEventListener('pointerover',e=>{if(e.pointerType==='touch')return;const t=hit(e),k=t?key(t):'';if(k===was)return;was=k;if(t)play(t)});
+document.addEventListener('pointerdown',e=>{wake();if(e.pointerType==='touch'){const t=hit(e);if(t&&ac)setTimeout(()=>play(t),20)}});
+document.addEventListener('pointerup',wake);document.addEventListener('keydown',wake);
+b.addEventListener('click',()=>{on=!on;try{localStorage.setItem('sound',on?'on':'off')}catch{}show();if(on){wake();setTimeout(()=>play(b),40)}});
+show();
+}
+</script></body></html>
