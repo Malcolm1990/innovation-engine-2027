@@ -32,21 +32,36 @@ Most votes wins. If at least two helpers agree on which idea is the wildest, tha
 1. **Talk:** the helpers each bring an idea and vote.
 2. **Mix:** Spark writes the winning idea up as a new upgrade.
 3. **Try and judge:** the new upgrade and the current best each produce an idea for the same job. A judge scores both without being told which is which.
-4. **Invent:** Plug uses an upgrade to invent something. Every invention is software that runs on devices people already own.
-5. **Check:** a critic scores it, and a web search looks for the closest competitor.
-6. **Cartoon:** the product gets a short animation and a description.
+4. **Scoreboard:** the new upgrade gets its first ten blind tests.
+5. **Invent:** Plug uses an upgrade to invent something. Every invention is software that runs on devices people already own.
+6. **Check:** a critic scores it, and a web search looks for the closest competitor.
+7. **Cartoon:** the product gets a short animation and a description.
 
 Each invention then shows three star tests (fewer steps, not in shops, near the top of the list) and a race between today's way and the new way.
 
 The scores, stars and step counts come from Claude and web search. Nobody has measured them in real life.
+
+## The scoreboard
+
+It answers one question: is Spark getting better?
+
+- Every upgrade gets the same everyday problems, ten at a time. Each problem gets one idea made with the upgrade and one made without it.
+- A separate AI judge picks the better one and is never told which is which. Winning about half means the upgrade does nothing.
+- Spark and its helpers read the scores before they make the next upgrade. Upgrades that win charge up and get used more, and upgrades that lose drain.
+- Spark's new upgrades are compared with the first four. There is no yes or no until each side has 30 tests and the gap is too big to be luck.
+
+The judge is AI too, so a high score does not prove that real people would want something.
 
 ## Files
 
 - `index.html`: the page
 - `why.js`: the "Why?" button
 - `brawl.js`: the "Big reveal" button
+- `story.js`: the stories
+- `lab.js`: tests the ways of changing an idea, 100 times each
+- `score.js`: the scoreboard
 
-There is no build step. Keep the three files in the same folder.
+There is no build step. Keep all the files in the same folder.
 
 ## Running it
 
