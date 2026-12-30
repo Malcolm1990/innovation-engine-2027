@@ -8,7 +8,7 @@
 - **Plug** creates from Spark's upgrades. Every invention is his idea. He couldn't do it without Spark.
 - **Play** takes Plug's inventions to market. He finds a buyer, a price and a cheap test, and makes a shop page.
 
-The three are equal partners. Nothing runs until somebody asks for it.
+The three are equal partners. On the page, nothing runs until somebody asks for it. A separate [daily task](instagram/README.md) also makes new inventions every morning.
 
 ## Spark's little helpers
 
@@ -58,6 +58,8 @@ Then you ask real people and type in how many would pay. Play says go, keep aski
 
 **The playbook** is how Play gets better. Each way to sell keeps the real answers it got. When there are new answers, his next plan comes with a new way that builds on what worked. Spark and Plug read the go and stop results too.
 
+Every price comes with its reasons: why it is fair, what it costs to run, and what the closest thing costs. Each plan also shows two other ways to get paid, a royalty or money now for a share later. They are options, not the advice.
+
 Prices and costs are Claude's guesses. Lumen does not sell anything or take money.
 
 ## The scoreboard
@@ -81,7 +83,9 @@ The judge is AI too, so a high score does not prove that real people would want 
 - `score.js`: the scoreboard
 - `views.js`: Spark's and Plug's views of the older inventions
 
-There is no build step. Keep all the files in the same folder.
+- `instagram/`: the daily inventions, and the pictures for Instagram
+
+There is no build step. Keep the page's files in the same folder.
 
 ## Running it
 
