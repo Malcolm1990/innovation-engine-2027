@@ -2,10 +2,13 @@
 
 *Where ideas light up.*
 
-**We invent things that save you time and effort.** Tell Lumen what bugs you, and two spirits, Spark and Plug, invent something that takes the steps away. It started out as "Innovation engine".
+**We invent things that save you time and effort.** Tell Lumen what bugs you. Three spirits, Spark, Plug and Play, invent something that takes the steps away and get it ready for market. It started out as "Innovation engine".
 
 - **Spark** innovates innovation. It mixes, tests and ranks "upgrades", which are new ways to think up ideas.
 - **Plug** creates from Spark's upgrades. Every invention is his idea. He couldn't do it without Spark.
+- **Play** takes Plug's inventions to market. He finds a buyer, a price and a cheap test, and makes a shop page.
+
+The three are equal partners. Nothing runs until somebody asks for it.
 
 ## Spark's little helpers
 
@@ -33,13 +36,29 @@ Most votes wins. If at least two helpers agree on which idea is the wildest, tha
 2. **Mix:** Spark writes the winning idea up as a new upgrade.
 3. **Try and judge:** the new upgrade and the current best each produce an idea for the same job. A judge scores both without being told which is which.
 4. **Scoreboard:** the new upgrade gets its first ten blind tests.
-5. **Invent:** Plug uses an upgrade to invent something. Every invention is software that runs on devices people already own.
-6. **Check:** a critic scores it, and a web search looks for the closest competitor.
+5. **Invent:** Plug invents something with that same new upgrade. Every invention is software that runs on devices people already own.
+6. **Check:** a critic scores it, and a web search looks for the closest competitor. Plug gets up to five tries. If every idea is too close to something that exists, he throws them all away and says so.
 7. **Cartoon:** the product gets a short animation and a description.
 
-Each invention then shows three star tests (fewer steps, not in shops, near the top of the list) and a race between today's way and the new way.
+Each invention opens with Spark's view, Plug's view and why it's different. Inventions that are too close to a real product are kept in a side list and are not shown off.
+
+Each invention also shows three star tests (fewer steps, not in shops, near the top of the list) and a race between today's way and the new way.
 
 The scores, stars and step counts come from Claude and web search. Nobody has measured them in real life.
+
+## Play: from invention to business
+
+Press "Give it to Play" on an invention. In one request to Claude, he:
+
+1. picks a way to sell from his playbook, or invents a new one
+2. argues about the price with Breezy (the buyer), Plug (the costs) and Copy Cop (what others charge)
+3. writes the plan: the buyer, the price, where to find the first ten, a test, the biggest risk, and a shop page to copy
+
+Then you ask real people and type in how many would pay. Play says go, keep asking, or stop. The test sets that number before anybody is asked.
+
+**The playbook** is how Play gets better. Each way to sell keeps the real answers it got. When there are new answers, his next plan comes with a new way that builds on what worked. Spark and Plug read the go and stop results too.
+
+Prices and costs are Claude's guesses. Lumen does not sell anything or take money.
 
 ## The scoreboard
 
@@ -60,6 +79,7 @@ The judge is AI too, so a high score does not prove that real people would want 
 - `story.js`: the stories
 - `lab.js`: tests the ways of changing an idea, 100 times each
 - `score.js`: the scoreboard
+- `views.js`: Spark's and Plug's views of the older inventions
 
 There is no build step. Keep all the files in the same folder.
 
