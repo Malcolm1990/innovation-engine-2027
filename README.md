@@ -84,7 +84,7 @@ The judge is AI too, so a high score does not prove that real people would want 
 - `views.js`: Spark's and Plug's views of the older inventions
 
 - `instagram/`: the daily inventions, and the pictures for Instagram
-- `tap/`: Lumen Tap, the one-button version. Press the bulb, get an idea
+- `tap/`: Lumen Tap, the one-button version. Press the bulb, get an idea. It has its own sounds, and a small animation of how each idea differs from the closest real product
 
 There is no build step. Keep the page's files in the same folder.
 

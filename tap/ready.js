@@ -99,7 +99,34 @@ window.READY=[
 },
 "born": 1798651918205,
 "status": "new",
-"early": true
+"early": true,
+"duel": {
+"them": [
+"rect 0 128 240 32 0 sand",
+"rect 26 40 48 44 5 white",
+"text 50 68 18 Sat @hide 1.4",
+"text 50 68 18 Sun @show 1.6",
+"rect 96 40 48 44 5 white",
+"text 120 68 18 Sat",
+"rect 166 40 48 44 5 white",
+"text 190 68 18 Sat",
+"text 120 112 20 ? @show 2.4",
+"text 190 112 20 ? @show 2.8"
+],
+"ours": [
+"rect 0 128 240 32 0 sand",
+"rect 26 40 48 44 5 white",
+"text 50 68 18 Sat @hide 1.0",
+"text 50 68 18 Sun @show 1.2",
+"rect 96 40 48 44 5 white",
+"text 120 68 18 Sat @hide 1.9",
+"text 120 68 18 Sun @show 2.1",
+"rect 166 40 48 44 5 white",
+"text 190 68 18 Sat @hide 2.8",
+"text 190 68 18 Sun @show 3.0",
+"circle 190 104 11 hot @from -140 0 0.6 2.8"
+]
+}
 },
 {
 "id": "pdaily20261230b",
@@ -197,7 +224,24 @@ window.READY=[
 },
 "born": 1798651918206,
 "status": "new",
-"early": true
+"early": true,
+"duel": {
+"them": [
+"rect 0 128 240 32 0 sand",
+"poly grey 92,46 112,46 112,84 130,96 124,108 92,96 @from -46 0 0.6 2",
+"poly grey 168,46 148,46 148,84 130,96 136,108 168,96 @from 46 0 0.6 2",
+"text 130 32 18 Pair! @show 2.3"
+],
+"ours": [
+"rect 0 128 240 32 0 sand",
+"poly sky 78,52 94,44 110,52 126,44 142,52 134,72 124,66 124,108 96,108 96,66 86,72 @from 0 60 0.3 1.2",
+"rect 168 30 50 90 8 ink",
+"rect 173 38 40 72 4 white",
+"rect 173 38 40 72 4 hot @show 1.6",
+"text 110 30 20 Sam’s! @show 2.1",
+"arrow 162 74 146 74 hot @show 1.6"
+]
+}
 },
 {
 "id": "pdaily20261230c",
@@ -298,7 +342,30 @@ window.READY=[
 },
 "born": 1798651918207,
 "status": "new",
-"early": true
+"early": true,
+"duel": {
+"them": [
+"rect 0 128 240 32 0 sand",
+"rect 40 84 70 34 8 white",
+"rect 40 80 35 38 8 ink",
+"text 75 66 18 Burnt @show 0.8",
+"rect 160 30 50 90 8 ink @from 90 0 1.4 2.4",
+"rect 165 38 40 72 4 white @from 90 0 1.4 2.4",
+"text 185 78 20 ? @show 2.8"
+],
+"ours": [
+"rect 0 128 240 32 0 sand",
+"rect 26 66 34 34 6 sand",
+"rect 66 66 34 34 6 ink",
+"circle 83 83 24 hot @show 0.8",
+"circle 83 83 18 ink @show 0.8",
+"text 63 50 16 Hot spot @show 1.2",
+"arrow 112 84 142 84 hot @show 1.8",
+"rect 156 72 62 36 8 white @show 2.3",
+"rect 156 72 62 12 6 green @show 2.3",
+"text 187 58 18 Good! @show 2.8"
+]
+}
 },
 {
 "id": "pdaily20261230d",
@@ -400,7 +467,31 @@ window.READY=[
 },
 "born": 1798651918208,
 "status": "new",
-"early": true
+"early": true,
+"duel": {
+"them": [
+"rect 0 128 240 32 0 sand",
+"rect 30 44 76 28 5 white",
+"text 68 63 16 QX-81 @show 0.6",
+"arrow 114 58 142 58 grey @show 1.2",
+"rect 152 28 60 90 5 white",
+"line 162 46 202 46 5 grey @show 1.6",
+"line 162 62 202 62 5 grey @show 1.9",
+"line 162 78 202 78 5 grey @show 2.2",
+"line 162 94 202 94 5 grey @show 2.5"
+],
+"ours": [
+"rect 0 128 240 32 0 sand",
+"rect 26 40 76 50 5 white @from -90 0 0.2 1.2",
+"text 64 60 16 QX-81 @from -90 0 0.2 1.2",
+"text 64 80 14 May 4 @from -90 0 0.2 1.2",
+"rect 138 40 76 50 5 white @from 90 0 0.6 1.6",
+"circle 176 60 12 green @from 90 0 0.6 1.6",
+"text 176 85 14 Zoo day @from 90 0 0.6 1.6",
+"line 102 65 138 65 7 hot @show 2.0",
+"text 120 116 18 That was you! @show 2.6"
+]
+}
 },
 {
 "id": "pdaily20261230e",
@@ -504,7 +595,28 @@ window.READY=[
 },
 "born": 1798651918209,
 "status": "new",
-"early": true
+"early": true,
+"duel": {
+"them": [
+"rect 0 128 240 32 0 sand",
+"rect 40 24 160 92 6 white",
+"line 56 100 180 40 4 grey",
+"circle 80 88 8 ink @from 0 -80 0.4 1.1",
+"circle 122 68 8 ink @from 0 -80 1.2 1.9",
+"circle 164 48 8 ink @from 0 -80 2.0 2.7"
+],
+"ours": [
+"rect 0 128 240 32 0 sand",
+"who breezy 40 96 44",
+"rect 60 26 96 34 10 white @show 0.4",
+"text 108 48 15 Left at oak @show 0.4",
+"rect 196 86 10 42 2 ink",
+"circle 201 70 24 green",
+"line 80 120 150 120 7 hot @show 1.4",
+"line 150 120 172 100 7 hot @show 2.0",
+"arrow 160 110 180 92 hot @show 2.5"
+]
+}
 },
 {
 "id": "pdaily20261230f",
@@ -608,6 +720,34 @@ window.READY=[
 },
 "born": 1798651918210,
 "status": "new",
-"early": true
+"early": true,
+"duel": {
+"them": [
+"rect 0 128 240 32 0 sand",
+"rect 70 62 24 34 5 grey",
+"rect 73 55 18 8 2 ink",
+"text 82 44 18 Jar",
+"arrow 106 78 138 78 grey @show 0.8",
+"circle 172 78 26 white @show 1.3",
+"text 172 84 18 7/10 @show 1.6"
+],
+"ours": [
+"rect 0 128 240 32 0 sand",
+"rect 20 98 200 6 2 ink",
+"circle 124 76 32 hot @from -90 0 0.5 2.4",
+"circle 124 76 26 white @from -90 0 0.5 2.4",
+"rect 32 62 24 34 5 grey",
+"rect 35 55 18 8 2 ink",
+"rect 72 62 24 34 5 sky",
+"rect 75 55 18 8 2 ink",
+"rect 112 62 24 34 5 green",
+"rect 115 55 18 8 2 ink",
+"rect 152 62 24 34 5 grey",
+"rect 155 55 18 8 2 ink",
+"rect 192 62 24 34 5 sky",
+"rect 195 55 18 8 2 ink",
+"text 124 34 18 This one! @show 2.7"
+]
+}
 }
 ];

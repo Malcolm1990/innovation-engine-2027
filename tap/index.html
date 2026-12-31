@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Lumen Tap</title>
-<meta name="claude:search" content="Lumen Tap is a one-button idea machine. You press a big light bulb, and Spark, Plug and Copy Cop invent a new piece of software, check it against real products and show it as four little pictures. Then you press Another idea, or Post it to save it as a pick. About one idea in four starts as a clue you can guess, and every answer wins. Bright sky blue and cream, with cartoon spirits. Also known as an idea generator or invention button.">
+<meta name="claude:search" content="Lumen Tap is a one-button idea machine. You press a big light bulb, and Spark, Plug and Copy Cop invent a new piece of software, check it against real products show it as four little pictures and play a small animation of how it differs. Then you press Another idea, or Post it to save it as a pick. It has sound cues and spoken lines you can turn off. About one idea in four starts as a clue you can guess, and every answer wins. Bright sky blue and cream, with cartoon spirits. Also known as an idea generator or invention button.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;600&display=swap">
 <style>
@@ -31,18 +31,28 @@ header svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4
 #bulb:active{transform:translateY(10px);box-shadow:0 4px 0 #10223a}
 #bulb svg{width:56%;overflow:visible}
 #bulb .ray{animation:glow 1.8s ease-in-out infinite alternate}
+#round{position:relative;display:grid;place-items:center;margin:26px 0 30px}
+#round>i{position:absolute;inset:0;border-radius:50%;border:6px solid var(--sun);animation:ring 2.6s ease-out infinite}#round>i+i{animation-delay:1.3s}
+@keyframes ring{from{transform:scale(1);opacity:.9}to{transform:scale(1.4);opacity:0}}
+#bulb{position:relative;animation:breathe 2.6s ease-in-out infinite;transition:scale .28s cubic-bezier(.2,1.7,.4,1),transform .12s,box-shadow .12s}
+@keyframes breathe{50%{scale:1.06}}
+#bulb.call{animation:call 1.2s ease-in-out}
+@keyframes call{30%{scale:1.16}50%{scale:1.04}72%{scale:1.13}100%{scale:1}}
+#bulb.big{animation:none;scale:1.14}#bulb.down{animation:none;scale:.92}
+#bulb.big .ray,#bulb.call .ray{animation-duration:.45s}
+#grow{position:fixed;z-index:6;border-radius:50%;background:var(--sun);border:7px solid var(--ink);pointer-events:none;display:grid;place-items:center}#grow svg{width:56%;overflow:visible}
 @keyframes glow{from{opacity:.25}to{opacity:1}}
 .pair{display:flex;align-items:end;gap:min(30vw,220px);margin-top:4px}.pair svg{width:84px;height:84px;overflow:visible}
 </style>
 <main>
 <header><strong>Lumen Tap</strong>
-<button id="sound" aria-label="Voice is on. Turn it off" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500V14.500H8L13 19V5L8 9.500Z"/><path class="on" d="M16.500 9Q18.500 12 16.500 15M19 6.500Q22.500 12 19 17.500"/></svg></button>
+<button id="sound" aria-label="Sound is on. Turn it off" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500V14.500H8L13 19V5L8 9.500Z"/><path class="on" d="M16.500 9Q18.500 12 16.500 15M19 6.500Q22.500 12 19 17.500"/></svg></button>
 <button id="shelf" aria-label="My ideas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6H20M4 12H20M4 18H14"/></svg></button>
 </header>
 
 <section id="home">
 <h1>Press for a new idea</h1>
-<button id="bulb" aria-label="Give me a new idea"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="ray" stroke="#fff" stroke-width="7" stroke-linecap="round"><path d="M50 -14V-4M4 6L11 13M96 6L89 13M-14 44H-4M104 44H114"/></g><path d="M35 70Q35 60 27 52A31 31 0 1 1 73 52Q65 60 65 70Z" fill="#fff6dc" stroke="#10223a" stroke-width="6" stroke-linejoin="round"/><path d="M42 68V50L50 41L58 50V68" fill="none" stroke="#ff7a1a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 78H64M40 88H60" stroke="#10223a" stroke-width="7" stroke-linecap="round"/></svg></button>
+<div id="round"><i></i><i></i><button id="bulb" aria-label="Give me a new idea"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="ray" stroke="#fff" stroke-width="7" stroke-linecap="round"><path d="M50 -14V-4M4 6L11 13M96 6L89 13M-14 44H-4M104 44H114"/></g><path d="M35 70Q35 60 27 52A31 31 0 1 1 73 52Q65 60 65 70Z" fill="#fff6dc" stroke="#10223a" stroke-width="6" stroke-linejoin="round"/><path d="M42 68V50L50 41L58 50V68" fill="none" stroke="#ff7a1a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 78H64M40 88H60" stroke="#10223a" stroke-width="7" stroke-linecap="round"/></svg></button></div>
 <p id="note" role="status"></p>
 <div class="pair" aria-hidden="true"><svg id="h1"></svg><svg id="h2"></svg></div>
 </section>
@@ -99,8 +109,20 @@ header svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4
 summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}summary::before{content:"+";font:600 26px Outfit,sans-serif;margin-right:10px}details[open] summary::before{content:"\2212"}
 details h3{font:600 17px Outfit,system-ui,sans-serif;margin:12px 0 2px}
 .bar{position:sticky;bottom:0;margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px;background:var(--cream);padding:12px 0 max(12px,env(safe-area-inset-bottom))}
-.bar button{min-height:68px;font-size:21px}#again{background:var(--sun)}#post{background:var(--hot)}#post.set{background:#fff}
+.bar button{min-height:68px;font-size:clamp(18px,5vw,21px);padding-inline:8px;white-space:nowrap}#again{background:var(--sun)}#post{background:var(--hot)}#post.set{background:#fff}
+.bar button{transition:scale .24s cubic-bezier(.2,1.7,.4,1),box-shadow .2s}.bar button.big{scale:1.06;box-shadow:0 7px 0 var(--ink);z-index:1}.bar button.down{scale:.95;box-shadow:none}
+.bar button:disabled{cursor:default}
 #state{font-weight:600}
+.duel{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0;cursor:pointer;transition:grid-template-columns .5s ease}
+.duel[data-on=them]{grid-template-columns:2.4fr 1fr}.duel[data-on=ours]{grid-template-columns:1fr 2.4fr}
+.duel figure{margin:0;border:4px solid var(--ink);border-radius:18px;overflow:hidden;background:#fff;transition:opacity .4s,box-shadow .4s;align-self:center}
+.duel svg{display:block;width:100%;background:#dfe5ea}.duel .ours svg{background:#fff6dc}
+.duel figcaption{border-top:4px solid var(--ink);padding:6px 8px;font:600 15px/1.2 Outfit,system-ui,sans-serif;text-align:center}
+.duel .ours figcaption{background:var(--sun)}
+.duel[data-on=them] .ours figcaption,.duel[data-on=ours] .them figcaption{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.duel[data-on=them] .ours,.duel[data-on=ours] .them{opacity:.4}.duel[data-on=both] .ours{box-shadow:0 0 0 6px #ffd84d}
+#say span{border-radius:6px;transition:background .25s}#say span.on{background:var(--sun);box-shadow:0 0 0 4px var(--sun)}
+#play{margin-top:12px;width:100%}
 </style>
 <section id="idea" hidden>
 <p id="cheer" role="status" hidden></p>
@@ -152,8 +174,34 @@ const shape=s=>{const[k,...a]=String(s).split('@')[0].trim().split(/\s+/),n=a.ma
  return ''};
 const face=(svg,html)=>{svg.innerHTML=html;try{const b=svg.getBBox();if(b.width)svg.setAttribute('viewBox',`${b.x-4} ${b.y-4} ${b.width+8} ${b.height+8}`)}catch{}};
 
-const show=at=>{document.body.dataset.at=at;for(const s of['home','work','clue','idea'])$(s).hidden=s!==at;scrollTo(0,0)};
-const step=(n,state,text)=>{const li=$('w'+n);li.className=state;$('lamps').children[n-1].className=state==='done'?'lit':'';if(text!=null)li.querySelector('p').textContent=text};
+// Sound cues, made in the browser. The voice button turns them off too.
+let ac=null,beat=0,touched=false;window.cues=[];
+const wake=()=>{try{ac??=new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume().catch(()=>{})}catch{}};
+for(const e of['pointerdown','keydown'])addEventListener(e,()=>{touched=true;wake()},true);
+const tone=(f,at,len,vol=.16,type='sine',to=f)=>{const t=ac.currentTime+at,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(to!==f)o.frequency.exponentialRampToValueAtTime(to,t+len);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len+.03)};
+const CUE={
+ press:()=>{tone(196,0,.12,.2,'triangle',392);tone(784,.07,.14,.1)},
+ // The bulb's own sounds: pitch goes up as it grows and down as it shrinks.
+ call:()=>{tone(392,.05,.4,.07,'sine',587);tone(440,.6,.45,.06,'sine',659)},
+ again:()=>tone(392,0,.26,.12,'triangle',784),post:()=>{tone(330,0,.2,.12,'triangle',494);tone(659,.12,.26,.09)},
+ swell:()=>tone(262,0,.3,.12,'triangle',523),shrink:()=>tone(440,0,.18,.05,'triangle',294),
+ down:()=>tone(247,0,.16,.16,'triangle',147),
+ burst:()=>{tone(165,0,.6,.18,'triangle',1175);tone(330,.08,.55,.07,'sine',2093);[784,1046,1318].forEach((f,i)=>tone(f,.46+i*.05,.5,.08))},
+ lamp1:()=>{tone(523,0,.35);tone(1046,0,.25,.05)},lamp2:()=>{tone(659,0,.35);tone(1318,0,.25,.05)},lamp3:()=>{tone(784,0,.4);tone(1568,0,.3,.05)},
+ tick:()=>tone(330,0,.09,.035,'triangle'),
+ out:()=>tone(330,0,.32,.14,'triangle',165),
+ clue:()=>[440,554,659,831].forEach((f,i)=>tone(f,i*.13,.4,.1)),
+ ta:()=>{[523,659,784,1046].forEach((f,i)=>tone(f,i*.09,.4,.14,'triangle'));[1046,1318,1568].forEach(f=>tone(f,.4,.8,.07))},
+ found:()=>{[523,659,784,1046,1318,1568].forEach((f,i)=>tone(f,i*.08,.4,.14,'triangle'));[1046,1318,1568,2093].forEach(f=>tone(f,.52,1,.06))},
+ flip:()=>tone(620,0,.07,.09,'triangle',880),
+ pick:()=>{tone(784,0,.2,.14);tone(1175,.12,.45,.14)},undo:()=>tone(587,0,.22,.12,'triangle',392),
+ tap:()=>tone(520,0,.06,.09,'triangle')};
+const cue=n=>{if(!voice||!touched)return;window.cues.push(n);if(window.cues.length>200)window.cues.shift();try{wake();if(ac)CUE[n]()}catch{}};
+const beats=on=>{clearInterval(beat);if(on)beat=setInterval(()=>{if(!document.hidden)cue('tick')},1600)};
+const chat=(t,v)=>{if(tts&&voice)tts.speak(t,v).catch(e=>{if(e?.code==='not_granted')tts=null})};
+
+const show=at=>{beats(at==='work');document.body.dataset.at=at;for(const s of['home','work','clue','idea'])$(s).hidden=s!==at;scrollTo(0,0)};
+const step=(n,state,text)=>{const li=$('w'+n);if(state==='done'&&li.className!=='done')cue('lamp'+n);li.className=state;$('lamps').children[n-1].className=state==='done'?'lit':'';if(text!=null)li.querySelector('p').textContent=text};
 const say=t=>{$('note').textContent=t};
 
 const RULES='Write for an 8-year-old: short sentences, everyday words, no brand names, no invented facts or numbers.';
@@ -169,39 +217,53 @@ Answer only with JSON:
 {"name":"one to three words","pitch":"one or two sentences: what it is and what it does","save":"one sentence: the effort it takes away","spark":"one or two sentences in Spark's voice: what the way of thinking helped to see","plug":"one or two sentences in Plug's voice: what I made from it","how":"two or three sentences on how it works","catch":"one or two honest sentences on its weak point or danger","tags":["three to five hashtag words, no #"],"clue":"a playful question that starts with What if and hints at the invention without giving it away, at most 12 words","right":"what the invention does, at most 8 words, starting with It","wrong":["two other fun things it could have been, same style and length"]}`;
 const checkPrompt=p=>`Search the web for the real product that is closest to this invention. Be a strict detective.\n\n${JSON.stringify({name:p.name,pitch:p.pitch,how:p.how})}\n\nOnly name a product and address you really found in the search. "same" is 0 to 10: 10 means it already does the same job in the same way. ${RULES.replace('no brand names, ','')}\nAnswer only with JSON: {"found":true,"name":"the product","url":"https://...","same":4,"diff":"one or two sentences: what that product does, and what is different about ours"} or {"found":false} if nothing close turned up.`;
 const drawPrompt=p=>`Draw this invention as a comic of exactly 4 pictures: the annoying moment, what you do, how it helps, the happy end.\n\n${JSON.stringify({name:p.name,pitch:p.pitch,how:p.how,catch:p.catch})}\n\nEach picture is 240 wide and 160 high, made of 6 to 16 shapes. Later shapes are on top. Start each with a ground: "rect 0 128 240 32 0 sand". Shape words:
-rect x y w h radius colour | circle x y r colour | line x1 y1 x2 y2 thickness colour | arrow x1 y1 x2 y2 colour | poly colour x,y x,y x,y | text x y size words (at most 14 letters) | who helper x y size
+rect x y w h radius colour | circle x y r colour | line x1 y1 x2 y2 thickness colour | arrow x1 y1 x2 y2 colour | poly colour x,y x,y x,y | text x y size words (x is the middle of the words; at most 12 letters, or they won't fit on a phone screen; put a word on a thing only if it fits there, else above it) | who helper x y size (x y is the middle of the helper, so keep x between 32 and 208)
 Colours: ink, sky, hot, white, grey, green, sand. hot is for the invention. The background is pale blue. A phone is "rect 60 30 50 90 8 ink" with "rect 65 38 40 72 4 white" on it.
 Helpers, one or two in each picture, size 40 to 50, near the side and never on top of something: dreamer wonders, builder makes, breezy is the customer, cop finds and checks, contrarian shows the opposite, guardian only for safety or permission.
 Make each thing big and easy to recognise. Nothing may overlap by accident, and everything stays inside the picture. The words under a picture are one sentence of at most 60 characters. ${RULES}
 Answer only with JSON: {"frames":[{"cap":"one sentence","shapes":["rect 0 128 240 32 0 sand","..."]}]}`;
 
+const duelPrompt=(p,v)=>`Draw two small moving pictures that show the difference between a real product and our new invention.
+
+Real product: ${v.name}. Our invention: ${p.name}: ${p.pitch}
+The difference: ${v.diff}
+
+"them" shows what the real product does. "ours" shows the one thing ours does that the other does not. Each picture is 240 wide and 160 high, made of 6 to 14 shapes, later ones on top. Start each with "rect 0 128 240 32 0 sand". Shape words:
+rect x y w h radius colour | circle x y r colour | line x1 y1 x2 y2 thickness colour | arrow x1 y1 x2 y2 colour | poly colour x,y x,y x,y | text x y size words (x is the middle; at most 12 letters; size 14 to 22) | who helper x y size
+Colours: ink, sky, hot, white, grey, green, sand. Use hot only in "ours". A phone is "rect 60 30 50 90 8 ink" with "rect 65 38 40 72 4 white" on it.
+Helpers (dreamer, builder, breezy, cop, contrarian): at most one a picture, size 40 to 48, x between 32 and 208.
+Movement, written after a shape, times in seconds from 0 to 4: "@from dx dy t0 t1" slides in from an offset, "@to dx dy t0 t1" slides away by an offset, "@show t" appears, "@hide t" disappears. Give 2 to 5 shapes a movement, so the picture tells what happens. Example: "circle 120 60 12 hot @from -80 0 0.5 2".
+Nothing may overlap by accident. No brand names in the pictures. ${RULES}
+Answer only with JSON: {"them":["rect 0 128 240 32 0 sand","..."],"ours":["rect 0 128 240 32 0 sand","..."]}`;
+const cleanDuel=v=>{const f=k=>Array.isArray(v?.[k])&&v[k].length>2?neat(v[k].slice(0,20).map(x=>str(x,160)),false,true):null,a=f('them'),b=f('ours');return a&&b?{them:a,ours:b}:null};
+const drawDuel=(p,v,signal)=>sample.json(duelPrompt(p,v),{signal,cache:false}).then(cleanDuel).catch(()=>null);
 const okIdea=v=>v&&['name','pitch','save','spark','plug','how','catch'].every(k=>typeof v[k]==='string'&&v[k].trim());
 const cleanFrames=v=>{const f=(v?.frames||[]).filter(x=>x&&typeof x.cap==='string'&&Array.isArray(x.shapes)&&x.shapes.length>2).slice(0,4).map(x=>({cap:str(x.cap,90),shapes:x.shapes.slice(0,24).map(s=>str(s,160))}));return f.length===4?f:null};
 const callJson=async(prompt,opts,ok)=>{for(let i=0;;i++){const v=await sample.json(prompt,opts);if(ok(v))return v;if(i)throw{code:'bad_answer'}}};
 
 const WHYNOT={not_granted:'For brand new ideas, Lumen Tap needs your OK to ask Claude.',rate_limited:'Claude needs a few minutes of rest.',bad_answer:'The new one came out scrambled.'};
-const invent=async()=>{
- if(job)return;hush();
+const invent=async big=>{
+ if(job)return;hush();if(!big)cue('press');
  if(sample===undefined){say('Waking up.');for(let i=0;i<12&&sample===undefined;i++)await new Promise(r=>setTimeout(r,300));say('');if(job)return}
  if(!sample){early('');return}
  const my=job=new AbortController(),signal=my.signal;say('');show('work');for(const n of[1,2,3])step(n,'','');
  try{
   let p=null,rival=null,up;const names=new Set(all.map(d=>d.name.toLowerCase())),seen=[...K.made,...all.slice(0,40).map(d=>`${d.name}: ${str(d.pitch,90)}`)];
   for(let t=0;t<3;t++){
-   up=any(K.upgrades);const area=any(AREAS);step(1,'done',`“${up.name}”, for ${area.toLowerCase()}`);step(2,'now',t?'Trying a different idea.':'Thinking hard.');step(3,'','');
+   up=any(K.upgrades);const area=any(AREAS);step(1,'done',`“${up.name}”, for ${area.toLowerCase()}`);chat(t?'Here is another way to think.':`I pick ${up.name}.`,SPARK);step(2,'now',t?'Trying a different idea.':'Thinking hard.');step(3,'','');
    const v=await callJson(inventPrompt(up,area,seen.map(s=>'- '+s).join('\n')),{signal,cache:false},okIdea);
    p={name:str(v.name,40),pitch:str(v.pitch,300),save:str(v.save,220),spark:str(v.spark,300),plug:str(v.plug,300),how:str(v.how,500),catch:str(v.catch,300),tags:(Array.isArray(v.tags)?v.tags:[]).map(x=>String(x).replace(/[^\p{L}\p{N}]/gu,'')).filter(Boolean).slice(0,5),area,method:up.name,clue:str(v.clue,120),right:str(v.right,70),wrong:(Array.isArray(v.wrong)?v.wrong:[]).map(x=>str(x,70)).filter(Boolean).slice(0,2)};
    if(names.has(p.name.toLowerCase())){seen.push(p.name);p=null;continue}
-   step(2,'done',p.name);step(3,'now',web?'Looking through real products.':'Checking.');
+   step(2,'done',p.name);chat(`I made ${p.name}.`,PLUG);step(3,'now',web?'Looking through real products.':'Checking.');
    rival=null;
    if(web){try{const r=await sample.json(checkPrompt(p),{signal,cache:false,webSearch:true});rival=r&&r.found&&r.name?{found:true,name:str(r.name,60),url:/^https:\/\//.test(r.url||'')?str(r.url,400):'',same:Number(r.same)||0,diff:str(r.diff,400)}:r&&r.found===false?{found:false}:null}catch(e){if(signal.aborted||e?.code==='rate_limited')throw e}}
-   if(rival?.found&&rival.same>=8){step(3,'done',`Too close to ${rival.name}. Out it goes!`);seen.push(`${p.name}: ${str(p.pitch,90)}`);p=null;continue}
+   if(rival?.found&&rival.same>=8){step(3,'now',`Too close to ${rival.name}. Out it goes!`);cue('out');chat('Stop! That one already exists.',COP);seen.push(`${p.name}: ${str(p.pitch,90)}`);p=null;continue}
    break}
   if(!p)throw{code:'all_taken'};
   step(3,'done',rival?.found?`Closest is ${rival.name}, and it is different.`:rival?'Found nothing like it.':'Could not check this time.');
-  step(2,'now','Drawing it.');
-  const frames=cleanFrames(await callJson(drawPrompt(p),{signal,cache:false},v=>!!cleanFrames(v)));
-  const d={...p,id:'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),rival,view:{frames},born:Date.now(),status:'new'};
+  if(rival)chat(rival.found?'I checked. Ours is different.':'I checked. Nothing like it.',COP);step(2,'now','Drawing it.');
+  const[drawn,duel]=await Promise.all([callJson(drawPrompt(p),{signal,cache:false},v=>!!cleanFrames(v)),rival?.found?drawDuel(p,rival,signal):null]),frames=cleanFrames(drawn);if(signal.aborted)throw{code:'stopped'};
+  const d={...p,id:'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),rival,duel,neat:1,view:{frames:frames.map(f=>({...f,shapes:neat(f.shapes,false)}))},born:Date.now(),status:'new'};
   all.unshift(d);save(d);reveal(d,'')
  }catch(e){if(job===my){job=null;if(signal.aborted)show('home');else early(e?.code==='all_taken'?'Three new ideas already existed, so they got thrown out.':WHYNOT[e?.code]||'Making a new one didn’t work this time.')}}
  finally{if(job===my)job=null}};
@@ -213,58 +275,126 @@ const early=why=>{const R=window.READY||[],fresh=R.filter(d=>!all.some(x=>x.id==
 let turn=0;try{turn=+localStorage.getItem('lt-turn')||0}catch{}
 let waiting=null;
 const reveal=(d,note)=>{turn++;try{localStorage.setItem('lt-turn',turn)}catch{}
- if(turn%4===2&&d.clue&&d.right&&d.wrong?.length===2){waiting={d,note};$('riddle').textContent=d.clue;const a=[d.right,...d.wrong];a.sort(()=>Math.random()-.5);$('picks').innerHTML=a.map(x=>`<button data-r="${x===d.right?1:''}">${esc(x)}</button>`).join('');show('clue');$('riddle').focus({preventScroll:true});if(tts&&voice)tts.speak(d.clue,SPARK).catch(()=>{});return}
- lights();open(d,true,note)};
-$('picks').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!waiting)return;const{d}=waiting;waiting=null;hush();lights();open(d,true,b.dataset.r?'You discovered it!':'That could be an invention too! Here is what Plug made.')});
+ if(turn%4===2&&d.clue&&d.right&&d.wrong?.length===2){waiting={d,note};$('riddle').textContent=d.clue;const a=[d.right,...d.wrong];a.sort(()=>Math.random()-.5);$('picks').innerHTML=a.map(x=>`<button data-r="${x===d.right?1:''}">${esc(x)}</button>`).join('');show('clue');$('riddle').focus({preventScroll:true});hush();cue('clue');const me=reading;setTimeout(()=>{if(me===reading)chat(d.clue,SPARK)},700);return}
+ cue('ta');lights();open(d,true,note)};
+$('picks').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!waiting)return;const{d}=waiting;waiting=null;hush();cue(b.dataset.r?'found':'ta');lights();open(d,true,b.dataset.r?'You discovered it!':'That could be an invention too! Here is what Plug made.')});
 let fxT=0;
 const lights=()=>{const f=$('fx');clearTimeout(fxT);if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;f.innerHTML='<b></b>'+Array.from({length:16},(_,i)=>{const t=i/16*6.283,r=30+i%3*9;return `<i style="--x:${(Math.cos(t)*r).toFixed(1)}vmax;--y:${(Math.sin(t)*r).toFixed(1)}vmax;background:${['#ff7a1a','#ffd84d','#4fb3e8','#fff'][i%4]}"></i>`}).join('');f.hidden=false;fxT=setTimeout(()=>{f.hidden=true;f.innerHTML=''},1500)};
 // Lumen's drawings can move. Here each shape rests where its movement ends.
 const settle=s=>{const c=String(s).split('@').slice(1).map(x=>x.trim().split(/\s+/));if(c.some(q=>q[0]==='hide'))return '';let x=0,y=0;for(const q of c)if(q[0]==='to'){x+=num(q[1]);y+=num(q[2])}return x||y?`<g transform="translate(${x} ${y})">${shape(s)}</g>`:shape(s)};
+
+// Lines up the words in a picture: centred on what they label, inside the frame, and on a white label when they'd cross an edge.
+// starts=true reads x as where the words begin, which is how the first ideas were drawn.
+const neat=(shapes,starts,moves)=>{const out=[],solid=[];let last=null;
+ const label=b=>[`rect ${(b.L-5).toFixed(1)} ${(b.T-3).toFixed(1)} ${(b.R-b.L+10).toFixed(1)} ${(b.B-b.T+6).toFixed(1)} 6 ink`,`rect ${(b.L-3.5).toFixed(1)} ${(b.T-1.5).toFixed(1)} ${(b.R-b.L+7).toFixed(1)} ${(b.B-b.T+3).toFixed(1)} 5 white`];
+ for(const raw of shapes){const s=String(raw).split('@')[0].trim(),a=s.split(/\s+/),k=a[0],i=String(raw).indexOf('@'),mv=moves&&i>0?' '+String(raw).slice(i):'';
+  if(k==='rect'){const[x,y,w,h]=a.slice(1,5).map(num);if(w<200)solid.push({x,y,w,h,c:a[6]});out.push(s+mv)}
+  else if(k==='circle'){const[x,y,q]=a.slice(1,4).map(num);solid.push({x:x-q,y:y-q,w:2*q,h:2*q,c:a[4],round:true});out.push(s+mv)}
+  else if(k==='who'){const z=Math.max(24,Math.min(60,num(a[4])||36)),m=z*.62,x=Math.max(m,Math.min(240-m,num(a[2]))),y=Math.max(z*.6,Math.min(158-z*.5,num(a[3])));out.push(`who ${a[1]} ${x} ${y} ${z}`+mv)}
+  else if(k==='text'){const words=a.slice(4).join(' ').slice(0,24);let z=Math.max(11,Math.min(24,num(a[3])||12));if(words.length*z*.58>228)z=Math.max(11,228/(words.length*.58));
+   const w=words.length*z*.58;let x=num(a[1])+(starts?w/2:0),y=Math.max(z,Math.min(154,num(a[2])));
+   const mid=y-z*.35,home=solid.filter(b=>x>=b.x-2&&x<=b.x+b.w+2&&mid>=b.y&&mid<=b.y+b.h).pop();
+   if(home){x=home.x+home.w/2;if(home.round&&w<home.w)y=home.y+home.h/2+z*.35}
+   // A second line right under the first one belongs to it: same middle, same label.
+   const line=last&&last.raw===a[1]&&y>last.y&&y-last.y<z*1.7?last:null;if(line)x=line.x;
+   x=Math.max(w/2+5,Math.min(235-w/2,x));
+   const L=x-w/2,T=y-z*.85,B=y+z*.25,touch=solid.filter(b=>L<b.x+b.w&&L+w>b.x&&T<b.y+b.h&&B>b.y),top=touch[touch.length-1];
+   const cross=!!top&&(top.c==='ink'||L<top.x||L+w>top.x+top.w||T<top.y||B>top.y+top.h),b=line?{L:Math.min(line.b.L,L),R:Math.max(line.b.R,L+w),T:line.b.T,B}:{L,R:L+w,T,B};
+   const has=cross||!!line?.has,at=line?line.at:out.length;
+   if(has){if(line?.has)out.splice(at,2);out.splice(at,0,...label(b).map(q=>q+mv))}
+   out.push(`text ${x.toFixed(1)} ${y.toFixed(1)} ${z.toFixed(1)} ${words}`+mv);last={raw:a[1],x,y,b,has,at};continue}
+  else out.push(s+mv);last=null}
+ return out};
+const tidy=d=>d.early||d.neat?d:{...d,neat:1,view:{...d.view,frames:d.view.frames.map(f=>({...f,shapes:neat(f.shapes,true)}))}};
 
 const save=d=>base&&db?db.doc(base+'/'+d.id).set(d).then(()=>true).catch(()=>false):Promise.resolve(false);
 const STATE={new:'',picked:'Picked, and waiting. Nothing is on Instagram yet.',scheduled:'On its way to Instagram.',posted:'It’s live on Instagram.',failed:'Posting did not work. You can pick it again.'};
 const caption=d=>[d.name+'. '+d.pitch,d.save,`Spark saw: ${d.spark}\nPlug made: ${d.plug}`,'This is an idea. You can’t buy it yet.','Lumen. Where ideas light up.',d.tags.map(t=>'#'+t).join(' ')].filter(Boolean).join('\n\n');
 const paint=()=>{const d=cur;if(!d)return;const st=d.status||'new';$('state').textContent=(STATE[st]||'')+(st==='scheduled'&&d.due?` ${d.due}`:'');$('state').hidden=!$('state').textContent;$('post').hidden=!mineToPost;$('again').parentNode.style.gridTemplateColumns=mineToPost?'':'1fr';
  $('post').textContent=st==='picked'?'Undo':st==='scheduled'?'On its way':st==='posted'?'Posted':'Post it';$('post').disabled=st==='scheduled'||st==='posted';$('post').className=st==='new'||st==='failed'?'':'set'};
+// The face-off. Their side plays while the voice tells what they do, then our side lights up.
+const sides=d=>{const r=d.rival,has=(t,w)=>w&&t.toLowerCase().includes(String(w).toLowerCase());let on='them';return(String(r.diff).match(/[^.!?]+[.!?]+["'”’)]*|[^.!?]+$/g)||[]).map(t=>t.trim()).filter(Boolean).map(t=>{on=/\bours?\b/i.test(t)||has(t,d.name)?'ours':has(t,r.name)?'them':on;return{t,on}})};
+const plain={them:['rect 0 128 240 32 0 sand','rect 95 24 50 90 8 grey','rect 100 32 40 72 4 white','line 108 48 132 48 5 grey @show 0.6','line 108 62 132 62 5 grey @show 1.2','line 108 76 124 76 5 grey @show 1.8'],ours:null};
+const still=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const stage=(k,d,play)=>{const svg=document.querySelector(`#duel .${k} svg`);if(!svg)return;const S=d.duel?.[k]||plain[k]||d.view.frames[Math.min(2,d.view.frames.length-1)].shapes;
+ if(!play||still()){svg.innerHTML=S.map(settle).join('');return}
+ svg.innerHTML=S.map(x=>`<g>${shape(x)}</g>`).join('');
+ [...svg.children].forEach((g,i)=>{const t=x=>Math.max(0,Math.min(6,Number(x)||0))*1000;for(const c of String(S[i]).split('@').slice(1)){const q=c.trim().split(/\s+/),k=q[0];try{
+  if(k==='from'||k==='to'){const a=t(q[3]),b=Math.max(a+200,t(q[4])),off=`translate(${num(q[1])}px,${num(q[2])}px)`,o='translate(0px,0px)';g.animate([{transform:k==='from'?off:o},{transform:k==='from'?o:off}],{delay:a,duration:b-a,easing:'ease-in-out',fill:'both',composite:'add'})}
+  if(k==='show')g.animate([{opacity:0},{opacity:1}],{delay:t(q[1]),duration:250,fill:'both'});
+  if(k==='hide')g.animate([{opacity:1},{opacity:0}],{delay:t(q[1]),duration:250,fill:'forwards'})}catch{}}})};
+const tell=async(d,me)=>{const box=$('duel'),L=sides(d);if(!box||!L.length)return;
+ box.scrollIntoView({block:'center',behavior:still()?'auto':'smooth'});const spans=[...$('say').children];let on='';
+ const end=()=>{spans.forEach(x=>x.className='');if(box.isConnected)box.dataset.on='both'};
+ for(let i=0;i<L.length;i++){if(me!==reading||!box.isConnected){end();return}
+  if(L[i].on!==on){on=L[i].on;box.dataset.on=on;stage(on,d,true);cue(on==='ours'?'lamp3':'flip');await new Promise(r=>setTimeout(r,450));if(me!==reading){end();return}}
+  spans.forEach((x,n)=>x.className=n===i?'on':'');
+  const slow=new Promise(r=>setTimeout(r,Math.max(2200,L[i].t.length*62)));
+  if(tts&&voice){try{await tts.speak(L[i].t,on==='ours'?PLUG:COP)}catch(e){if(me===reading)await slow}}else await slow}
+ end();if(me===reading)cue('lamp2')};
+const playDuel=async()=>{const d=cur;if(!d?.rival?.found)return;hush();const me=reading,b=$('play');
+ if(!d.duel&&sample&&!d.tried){d.tried=1;b.disabled=true;b.textContent='Drawing it…';const u=await drawDuel(d,d.rival);b.disabled=false;b.textContent='Show me the difference';if(u){d.duel=u;const x={...d};delete x.tried;save(x)}if(me!==reading||cur!==d)return}
+ tell(d,me)};
+$('why').addEventListener('click',e=>{if(e.target.closest('#play,#duel'))playDuel()});
+
 const open=(d,fresh,note)=>{cur=d;$('cheer').textContent=note||'';$('cheer').hidden=!note;$('name').textContent=d.name;$('pitch').textContent=d.pitch;
  $('film').innerHTML=d.view.frames.map(f=>`<figure><svg viewBox="0 0 240 160" role="img" aria-label="${esc(f.cap)}">${f.shapes.map(settle).join('')}</svg><figcaption>${esc(f.cap)}</figcaption></figure>`).join('');$('dots').innerHTML=d.view.frames.map(()=>'<i></i>').join('');
- const r=d.rival;$('why').innerHTML=r?.found?`<b>Why it’s different</b><p>${esc(r.diff)}</p>${r.url?`<a href="${esc(r.url)}" target="_blank" rel="noopener">See ${esc(r.name)}</a>`:`<p>Closest: ${esc(r.name)}</p>`}`:r?'<b>Nothing like it turned up</b><p>Copy Cop searched and found no product that does this. He can miss things.</p>':'<b>Not checked yet</b><p>Copy Cop could not search this time, so something like it may already exist.</p>';
+ const r=d.rival;$('why').innerHTML=r?.found?`<b>Why it’s different</b><div class="duel" id="duel"><figure class="them"><svg viewBox="0 0 240 160" aria-hidden="true"></svg><figcaption>${esc(r.name)}</figcaption></figure><figure class="ours"><svg viewBox="0 0 240 160" aria-hidden="true"></svg><figcaption>${esc(d.name)}</figcaption></figure></div><p id="say">${sides(d).map(x=>`<span>${esc(x.t)}</span>`).join(' ')}</p><button id="play">Show me the difference</button>${r.url?`<a href="${esc(r.url)}" target="_blank" rel="noopener">See ${esc(r.name)}</a>`:`<p>Closest: ${esc(r.name)}</p>`}`:r?'<b>Nothing like it turned up</b><p>Copy Cop searched and found no product that does this. He can miss things.</p>':'<b>Not checked yet</b><p>Copy Cop could not search this time, so something like it may already exist.</p>';
  $('more').innerHTML=[['Spark’s view',d.spark],['Plug’s view',d.plug],['How it works',d.how],['The effort it saves',d.save],['Watch out',d.catch],['Spark’s upgrade',d.method]].map(([h,t])=>`<h3>${h}</h3><p>${esc(t)}</p>`).join('');
+ if(r?.found)for(const k of['them','ours'])stage(k,d,false);
  paint();show('idea');$('film').scrollLeft=0;dot();$('name').focus({preventScroll:true});if(fresh)read()};
 
 const film=$('film'),at=()=>Math.round(film.scrollLeft/Math.max(1,film.clientWidth)),dot=()=>{const n=at();[...$('dots').children].forEach((i,k)=>i.classList.toggle('on',k===n))},go=n=>film.scrollTo({left:n*film.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 film.addEventListener('scroll',dot,{passive:true});
-film.addEventListener('click',()=>{hush();go((at()+1)%film.children.length)});
-film.addEventListener('keydown',e=>{const n=film.children.length,k={ArrowRight:1,Enter:1,' ':1,ArrowLeft:n-1}[e.key];if(k){e.preventDefault();hush();go((at()+k)%n)}});
+film.addEventListener('click',()=>{hush();cue('flip');go((at()+1)%film.children.length)});
+film.addEventListener('keydown',e=>{const n=film.children.length,k={ArrowRight:1,Enter:1,' ':1,ArrowLeft:n-1}[e.key];if(k){e.preventDefault();hush();cue('flip');go((at()+k)%n)}});
 
 let reading=0;
 const hush=()=>{reading++;try{tts?.stop()}catch{}};
-const read=async()=>{if(!tts||!voice||!cur)return;const d=cur,me=++reading,lines=[[`${d.name}. ${d.pitch}`,-1],...d.view.frames.map((f,i)=>[f.cap,i]),[d.rival?.found?`Why is it different? ${d.rival.diff}`:'',-1]].filter(x=>x[0]);
- for(const[t,n]of lines){if(me!==reading)return;if(n>=0)go(n);try{await tts.speak(t,n<0?PLUG:SPARK)}catch(e){if(e?.code==='not_granted'){tts=null;$('sound').hidden=true}return}}};
+const read=async()=>{if(!tts||!voice||!cur)return;const d=cur;hush();const me=reading;await new Promise(r=>setTimeout(r,1100));if(me!==reading)return;const lines=[[`${d.name}. ${d.pitch}`,-1],...d.view.frames.map((f,i)=>[f.cap,i]),].filter(x=>x[0]);
+ for(const[t,n]of lines){if(me!==reading)return;if(n>=0)go(n);try{await tts.speak(t,n<0?PLUG:SPARK)}catch(e){if(e?.code==='not_granted'){tts=null}return}}
+ if(me===reading&&d.rival?.found)tell(d,me)};
 // The same voices they have in Lumen.
-const PLUG={voice:'buttery',rate:.88,language:'en-GB'},SPARK={voice:'glassy',rate:1.12,language:'en-GB'};
+const PLUG={voice:'buttery',rate:.88,language:'en-GB'},SPARK={voice:'glassy',rate:1.12,language:'en-GB'},COP={voice:'buttery',rate:1.08,language:'en-GB'};
 
-const drawSound=()=>{$('sound').setAttribute('aria-pressed',voice);$('sound').setAttribute('aria-label',voice?'Voice is on. Turn it off':'Voice is off. Turn it on');$('sound').querySelector('.on').setAttribute('d',voice?'M16.5 9Q18.5 12 16.5 15M19 6.5Q22.5 12 19 17.5':'M16.5 9.5L21.5 14.5M21.5 9.5L16.5 14.5')};
-$('sound').addEventListener('click',()=>{voice=!voice;try{localStorage.setItem('lt-voice',voice?'on':'off')}catch{}drawSound();if(!voice)hush();else if(!$('idea').hidden)read()});
-$('bulb').addEventListener('click',invent);$('again').addEventListener('click',invent);
-$('stop').addEventListener('click',()=>{const j=job;j?.abort();job=null;cur?open(cur):show('home')});
-$('post').addEventListener('click',async()=>{if(!cur)return;hush();if(cur.status==='picked'){await mark('new');return}$('cap').textContent=caption(cur);$('ask').showModal()});
+const drawSound=()=>{$('sound').setAttribute('aria-pressed',voice);$('sound').setAttribute('aria-label',voice?'Sound is on. Turn it off':'Sound is off. Turn it on');$('sound').querySelector('.on').setAttribute('d',voice?'M16.5 9Q18.5 12 16.5 15M19 6.5Q22.5 12 19 17.5':'M16.5 9.5L21.5 14.5M21.5 9.5L16.5 14.5')};
+$('sound').addEventListener('click',()=>{voice=!voice;try{localStorage.setItem('lt-voice',voice?'on':'off')}catch{}drawSound();if(!voice)hush();else cue('tap');if(voice&&!$('idea').hidden)read()});
+// The bulb breathes, swells when you reach for it, squeezes when you press, then bursts open to fill the screen.
+const bulb=$('bulb'),is=(c,on)=>bulb.classList.toggle(c,on);let calls=0;
+const swell=()=>{if(bulb.classList.contains('big'))return;is('call',false);is('big',true);cue('swell')},rest=()=>{is('down',false);if(!bulb.classList.contains('big'))return;is('big',false);cue('shrink')};
+bulb.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')swell()});bulb.addEventListener('pointerleave',rest);bulb.addEventListener('pointercancel',rest);
+bulb.addEventListener('focus',()=>{if(bulb.matches(':focus-visible'))swell()});bulb.addEventListener('blur',rest);
+bulb.addEventListener('pointerdown',()=>{is('call',false);is('down',true);cue('down')});addEventListener('pointerup',()=>is('down',false));
+bulb.addEventListener('animationend',e=>{if(e.animationName==='call')is('call',false)});
+setInterval(()=>{if($('home').hidden||document.hidden||document.querySelector('dialog[open]')||bulb.matches('.big,.down')||calls>=6)return;calls++;is('call',true);cue('call')},7000);
+const burst=()=>{calls=0;is('big',false);is('down',false);cue('burst');if(still())return;const q=bulb.getBoundingClientRect(),g=document.createElement('div'),x=q.left+q.width/2,y=q.top+q.height/2,far=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))*2/q.width+.3;
+ g.id='grow';g.setAttribute('aria-hidden','true');g.style.cssText=`left:${q.left}px;top:${q.top}px;width:${q.width}px;height:${q.height}px`;g.append(bulb.firstElementChild.cloneNode(true));document.body.append(g);
+ g.animate([{transform:'scale(1)',opacity:1},{transform:`scale(${far})`,opacity:1,offset:.6,easing:'ease-out'},{transform:`scale(${far})`,opacity:0}],{duration:850,easing:'cubic-bezier(.5,0,.8,.4)',fill:'forwards'}).finished.catch(()=>{}).then(()=>g.remove())};
+let opening=false;
+bulb.addEventListener('click',()=>{if(job||opening)return;opening=true;hush();burst();setTimeout(()=>{opening=false;invent(true)},still()?0:520)});// The two big buttons swell when you reach for them, each with its own note, and squeeze when pressed.
+for(const n of['again','post']){const b=$(n),grow=()=>{if(b.disabled||b.classList.contains('big'))return;b.classList.add('big');cue(n)},rest=()=>{if(b.classList.contains('big')&&!b.disabled)cue('shrink');b.classList.remove('big','down')};
+ b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')grow()});b.addEventListener('pointerleave',rest);b.addEventListener('pointercancel',rest);
+ b.addEventListener('focus',()=>{if(b.matches(':focus-visible'))grow()});b.addEventListener('blur',rest);
+ b.addEventListener('pointerdown',()=>{if(!b.disabled){b.classList.add('down');cue('down')}});addEventListener('pointerup',()=>b.classList.remove('down'))}
+$('again').addEventListener('click',()=>{$('again').classList.remove('big','down');invent(false)});
+$('stop').addEventListener('click',()=>{const j=job;j?.abort();job=null;hush();cue('undo');cur?open(cur):show('home')});
+$('post').addEventListener('click',async()=>{if(!cur)return;hush();if(cur.status==='picked'){cue('undo');await mark('new');return}cue('tap');$('cap').textContent=caption(cur);$('ask').showModal()});
 // The tap on Yes is the only thing that marks an idea for posting. The words are saved exactly as shown.
 const mark=async s=>{const old=cur,d={...cur,status:s};if(s==='picked'){d.caption=caption(d);d.pickedAt=Date.now()}else{delete d.caption;delete d.pickedAt}cur=d;paint();const ok=await save(d);if(ok)all=all.map(x=>x.id===d.id?d:x);else{if(cur===d){cur=old;paint()}$('state').hidden=false;$('state').textContent='That did not save. Try again.'}};
-$('yes').addEventListener('click',()=>{$('ask').close();mark('picked')});$('no').addEventListener('click',()=>$('ask').close());
+$('yes').addEventListener('click',()=>{$('ask').close();cue('pick');mark('picked')});$('no').addEventListener('click',()=>{cue('tap');$('ask').close()});
 const list=()=>{$('list').innerHTML=all.length?all.map((d,i)=>`<button data-i="${i}">${esc(d.name)}<span>${esc(STATE[d.status]||d.pitch)}</span></button>`).join(''):'<p>No ideas yet. Close this and press the bulb.</p>'};
-$('shelf').addEventListener('click',()=>{hush();list();$('mine').showModal()});$('shut').addEventListener('click',()=>$('mine').close());
-$('list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=all[+b.dataset.i];$('mine').close();if(d&&!job)open(d)});
+$('shelf').addEventListener('click',()=>{hush();cue('tap');list();$('mine').showModal()});$('shut').addEventListener('click',()=>$('mine').close());
+$('list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=all[+b.dataset.i];$('mine').close();cue('flip');if(d&&!job)open(d)});
 
 drawSound();face($('h1'),K.spark);$('clue').hidden=false;face($('clue').querySelector('svg'),K.spark);$('clue').hidden=true;face($('h2'),K.plug);
 [K.spark,K.plug,K.helpers.cop].forEach((h,i)=>{$('work').hidden=false;face($('w'+(i+1)).querySelector('svg'),h);$('work').hidden=true});
 const use=n=>window.claude?.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
 use('sample').then(async s=>{try{web=!!(await s?.limits?.())?.webSearch}catch{}sample=s});
-use('tts').then(t=>{tts=t;$('sound').hidden=!t});
+use('tts').then(t=>{tts=t});
 Promise.all([use('db'),use('user')]).then(async([d,u])=>{if(!d||!u)return;try{me=await u.id()}catch{}if(!me)return;db=d;base='data/users/'+me;
  // Picking for Instagram is only for the person whose Instagram it is.
  try{const b=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(me)));mineToPost=[...b].map(x=>x.toString(16).padStart(2,'0')).join('').startsWith('0603e8f9cab2697e')}catch{}
  for(const x of all)save(x);
- db.collection(base).orderBy('born','desc').limit(300).onSnapshot(s=>{const got=s.docs.map(x=>x.data()).filter(x=>x?.view?.frames&&x.name).map(x=>({...x})),ids=new Set(got.map(x=>x.id));all=[...all.filter(x=>!ids.has(x.id)&&Date.now()-x.born<6e4),...got];const n=cur&&got.find(x=>x.id===cur.id);if(n&&n.status!==cur.status){cur=n;paint()}else if(cur)paint();if($('mine').open)list()},()=>{});paint()});
+ db.collection(base).orderBy('born','desc').limit(300).onSnapshot(s=>{const got=s.docs.map(x=>x.data()).filter(x=>x?.view?.frames&&x.name).map(x=>tidy({...x})),ids=new Set(got.map(x=>x.id));all=[...all.filter(x=>!ids.has(x.id)&&Date.now()-x.born<6e4),...got];const n=cur&&got.find(x=>x.id===cur.id);if(n&&n.status!==cur.status){cur=n;paint()}else if(cur)paint();if($('mine').open)list()},()=>{});paint()});
 }</script>
 </body></html>
