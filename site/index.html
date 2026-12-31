@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Lumen: where ideas light up</title>
+<meta name="claude:search" content="The website for Lumen, a service that invents app ideas, checks them against real products and shows them in moving pictures with sound. Visitors press a giant light bulb to turn the lights on, play six real ideas, invent brand-new ones on the spot, hear a one-minute tour and meet the cartoon crew. Bright sky blue, yellow and cream. Free for anyone. Also known as a landing page or product site.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;600&display=swap">
+<style>
+:root{--ink:#10223a;--sky:#4fb3e8;--cream:#fff6dc;--hot:#ff7a1a;--sun:#ffd84d;--pale:#e3f3fc}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--cream);color:var(--ink);color-scheme:light;font:18px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,5.4vw,52px)}h3{font-size:24px;line-height:1.15}p{margin:0}a{color:inherit}
+button,.btn{font:600 19px/1.2 Outfit,system-ui,sans-serif;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:18px;min-height:56px;padding:12px 24px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;transition:scale .22s cubic-bezier(.2,1.7,.4,1),box-shadow .2s}
+button:hover,.btn:hover{scale:1.05;box-shadow:0 6px 0 var(--ink)}button:active,.btn:active{scale:.95;box-shadow:none}
+:focus-visible{outline:4px solid var(--hot);outline-offset:3px}
+.band{padding:clamp(56px,8vw,104px) max(20px,calc(50vw - 600px))}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:22px;padding:8px max(16px,calc(50vw - 600px));background:var(--cream);border-bottom:4px solid var(--ink)}
+nav .brand{font:700 26px/1 Outfit,system-ui,sans-serif;text-decoration:none;margin-right:auto;display:flex;flex-direction:column;gap:3px}
+nav .brand small{font:600 13px/1 Inter,system-ui,sans-serif}
+nav a.l{font-weight:600;text-decoration:none;min-height:44px;display:flex;align-items:center}nav a.l:hover{text-decoration:underline;text-decoration-thickness:4px;text-decoration-color:var(--hot);text-underline-offset:6px}
+#sound{min-height:48px;padding:6px 16px;font-size:17px;gap:8px;white-space:nowrap}#sound svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:760px){nav a.l{display:none}}
+</style>
+<nav><a class="brand" href="#top">Lumen<small>Where ideas light up.</small></a><a class="l" href="#ideas">See ideas</a><a class="l" href="#how">How it works</a><a class="l" href="#free">It’s free</a>
+<button id="sound" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500V14.500H8L13 19V5L8 9.500Z"/><path id="waves" d="M16.500 9Q18.500 12 16.500 15M19 6.500Q22.500 12 19 17.500"/></svg><span>Sound on</span></button></nav>
+
+<style>
+#top{position:relative;overflow:hidden;background:#1d5b8c;color:#fff;transition:background 1s,color .6s;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:24px;align-items:center;min-height:min(780px,calc(100vh - 68px));padding-block:40px 190px}
+body.lit #top{background:var(--sky);color:var(--ink)}
+#land{position:absolute;inset:auto 0 0;width:100%;height:270px;display:block}
+#land .night{transition:opacity 1s}body.lit #land .night{opacity:0}
+#land .win{fill:#163a59;transition:fill .3s}body.lit #land .win{fill:var(--sun)}
+#stars{position:absolute;inset:0;transition:opacity .8s;background:radial-gradient(circle at 9% 6%,#fff 0 2px,#fff0 3px),radial-gradient(circle at 34% 9%,#fff 0 1.500px,#fff0 2.500px),radial-gradient(circle at 52% 24%,#fff 0 2px,#fff0 3px),radial-gradient(circle at 93% 14%,#fff 0 2px,#fff0 3px),radial-gradient(circle at 86% 38%,#fff 0 1.500px,#fff0 2.500px),radial-gradient(circle at 2% 40%,#fff 0 1.500px,#fff0 2.500px)}body.lit #stars{opacity:0}
+#top>div{position:relative}#top>div:first-of-type,#trio{z-index:1}
+#top h1{font-size:clamp(42px,6.6vw,76px)}
+#top p{font-size:clamp(19px,2vw,22px);max-width:32em;margin:20px 0 28px}
+.row{display:flex;flex-wrap:wrap;gap:14px}.row .go{background:var(--sun)}
+#top button,#top .btn{color:var(--ink)}
+#lamp{display:grid;place-items:center;position:relative}
+#rays{position:absolute;width:min(150vw,1100px);aspect-ratio:1;border-radius:50%;opacity:0;transition:opacity .9s;background:repeating-conic-gradient(#ffe88a 0 9deg,#ffe88a00 9deg 18deg);-webkit-mask:radial-gradient(closest-side,#000 30%,#0000);mask:radial-gradient(closest-side,#000 30%,#0000);animation:turn 60s linear infinite}
+body.lit #rays{opacity:.75}@keyframes turn{to{transform:rotate(1turn)}}
+#bulb{position:relative;width:min(62vw,340px);aspect-ratio:1;border-radius:50%;padding:0;border-width:8px;background:#8fa9bd;box-shadow:0 14px 0 var(--ink);animation:breathe 2.6s ease-in-out infinite;transition:background .5s,scale .28s cubic-bezier(.2,1.7,.4,1)}
+body.lit #bulb{background:var(--sun)}@keyframes breathe{50%{transform:scale(1.05)}}
+#bulb:hover{scale:1.08;box-shadow:0 14px 0 var(--ink)}#bulb:active{scale:.92}
+#bulb svg{width:58%;overflow:visible}#bulb .glass{fill:#cfdbe4;transition:fill .5s}body.lit #bulb .glass{fill:#fff6dc}#bulb .ray{opacity:0;transition:opacity .4s}body.lit #bulb .ray{opacity:1}#bulb .wire{stroke:#5c7488;transition:stroke .4s}body.lit #bulb .wire{stroke:var(--hot)}
+#trio{position:absolute!important;right:max(20px,calc(50vw - 600px));bottom:34px;width:min(460px,86vw);display:flex;justify-content:space-between}
+.who{background:none;border:0;padding:0;min-height:0;border-radius:24px}.who:hover{box-shadow:none;scale:1.12}.who svg{display:block;overflow:visible}
+.who.talk svg{animation:hop .34s ease-in-out infinite alternate}@keyframes hop{to{transform:translateY(-9px) rotate(-3deg)}}
+#trio svg{width:clamp(78px,10vw,118px);height:clamp(78px,10vw,118px)}
+@media(max-width:860px){#top{grid-template-columns:1fr;text-align:center;padding-bottom:180px}#top p{margin-inline:auto}.row{justify-content:center}#lamp{order:-1;margin-block:12px}#bulb{width:min(52vw,230px)}#trio{right:0;left:0;margin:auto}}
+</style>
+<header id="top" class="band">
+<i id="stars" aria-hidden="true"></i>
+<svg id="land" viewBox="0 0 1440 270" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+<div><h1>New app ideas, at the press of a light</h1>
+<p>Lumen invents apps that save people time. It looks for real products that already do the same thing, then shows you each idea in moving pictures, with sound. It’s free.</p>
+<div class="row"><button class="go" id="press">Turn on the light</button><button id="tour">Hear the 1-minute tour</button></div></div>
+<div id="lamp"><i id="rays" aria-hidden="true"></i><button id="bulb" aria-label="Turn on the light and see an idea"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="ray" stroke="#fff" stroke-width="7" stroke-linecap="round"><path d="M50 -14V-4M4 6L11 13M96 6L89 13M-14 44H-4M104 44H114"/></g><path class="glass" d="M35 70Q35 60 27 52A31 31 0 1 1 73 52Q65 60 65 70Z" stroke="#10223a" stroke-width="6" stroke-linejoin="round"/><path class="wire" d="M42 68V50L50 41L58 50V68" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 78H64M40 88H60" stroke="#10223a" stroke-width="7" stroke-linecap="round"/></svg></button></div>
+<div id="trio"></div>
+</header>
+
+<style>
+#ideas{background:var(--cream)}
+#ideas .sub{margin:14px 0 26px;max-width:38em}
+#maker{background:var(--sky);border:6px solid var(--ink);border-radius:30px;padding:clamp(18px,3vw,28px);margin-bottom:26px;display:grid;gap:16px;justify-items:center;text-align:center}
+#make{background:var(--hot);font-size:clamp(22px,3vw,28px);min-height:76px;padding-inline:36px;border-width:5px}
+#lamps{list-style:none;margin:0;padding:0;width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}#lamps[hidden]{display:none}
+#lamps li{background:#8fc9e8;border:4px solid var(--ink);border-radius:20px;padding:14px;transition:background .4s}#lamps li.now{background:#fff}#lamps li.done{background:var(--sun)}#lamps svg{width:70px;height:70px;overflow:visible}#lamps li.now svg{animation:hop .5s ease-in-out infinite alternate}#lamps p{font:600 17px/1.25 Outfit,system-ui,sans-serif;overflow-wrap:anywhere}
+@media(max-width:600px){#lamps{grid-template-columns:1fr}#lamps li{display:grid;grid-template-columns:60px minmax(0,1fr);gap:12px;align-items:center;text-align:left;padding:8px 14px}#lamps svg{width:54px;height:54px}}
+#more{border-top:4px solid var(--ink);margin-top:18px}#more details+details,#more>details{border-bottom:4px solid var(--ink)}#more p{font-size:17px;padding:0 0 14px}#more b{font-family:Outfit,system-ui,sans-serif}#more button{margin-bottom:16px}
+#tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}#tabs button{min-height:48px;padding:8px 18px;font-size:17px}#tabs button[aria-pressed=true]{background:var(--sun)}
+.show{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:32px;align-items:start}
+.film{border:6px solid var(--ink);border-radius:30px;overflow:hidden;cursor:pointer;background:var(--pale);padding:0;display:block;width:100%;text-align:left}.film:hover{scale:1.01}
+.film svg{display:block;width:100%;background:var(--pale)}.film span{display:flex;align-items:center;min-height:92px;padding:14px 22px;background:#fff;border-top:6px solid var(--ink);font:600 clamp(20px,2.4vw,26px)/1.2 Outfit,system-ui,sans-serif}
+.dots{display:flex;gap:8px;justify-content:center;margin:14px 0}.dots i{width:40px;height:9px;border-radius:5px;background:#10223a33}.dots i.on{background:var(--hot)}
+.show h3{font-size:38px}.show .pitch{font-size:20px;margin:12px 0 20px}
+.duel{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0 14px}
+.duel figure{margin:0;border:4px solid var(--ink);border-radius:18px;overflow:hidden;background:#fff;transition:opacity .4s,box-shadow .4s}.duel svg{display:block;width:100%;background:#dfe5ea}.duel .ours svg{background:#fff}
+.duel figcaption{border-top:4px solid var(--ink);padding:7px 8px;font:600 15px/1.2 Outfit,system-ui,sans-serif;text-align:center}.duel .ours figcaption{background:var(--sun)}
+.duel[data-on=them] .ours,.duel[data-on=ours] .them{opacity:.35}.duel[data-on=ours] .ours{box-shadow:0 0 0 7px var(--sun)}
+#diff{font-size:17px}#diff b{display:block;font:600 20px Outfit,system-ui,sans-serif}
+.small{font-size:15px;margin-top:22px}
+@media(max-width:860px){.show{grid-template-columns:1fr}}
+</style>
+<section id="ideas" class="band">
+<h2>See a real one</h2>
+<p class="sub">Pick one and it plays, out loud. Or have Lumen invent a new one while you watch.</p>
+<div id="maker"><button id="make">Invent a brand-new one</button><ol id="lamps" hidden><li data-k="spark"><svg aria-hidden="true"></svg><p></p></li><li data-k="plug"><svg aria-hidden="true"></svg><p></p></li><li data-k="cop"><svg aria-hidden="true"></svg><p></p></li></ol><p id="mnote" role="status">Takes a minute or two. You need to be signed in to Claude.</p></div>
+<div id="tabs" role="group" aria-label="Pick an idea"></div>
+<div class="show"><div><button class="film" id="film"><svg id="pic" viewBox="0 0 240 160" aria-hidden="true"></svg><span id="cap"></span></button><div class="dots" id="dots" aria-hidden="true"></div><div class="row" style="justify-content:center"><button class="go" id="listen">Play it out loud</button><button id="nexti">Next idea</button></div></div>
+<div><h3 id="iname"></h3><p class="pitch" id="ipitch"></p><p id="diff"><b>How it’s different</b><span></span></p>
+<div class="duel" id="duel"><figure class="them"><svg viewBox="0 0 240 160" aria-hidden="true"></svg><figcaption></figcaption></figure><figure class="ours"><svg viewBox="0 0 240 160" aria-hidden="true"></svg><figcaption></figcaption></figure></div>
+<div id="more"><details><summary>Both sides, and the weak point</summary><div id="story"></div></details><details id="pland"><summary>How could it make money?</summary><div id="plan"></div></details></div>
+<p class="small" id="born"></p></div></div>
+</section>
+
+<style>
+#how{background:var(--sky)}
+#path{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;position:relative}
+#path::before{content:"";position:absolute;left:10%;right:10%;top:74px;height:10px;border-radius:5px;background:var(--ink)}
+#path li{position:relative;text-align:center;padding:0 10px}
+#path .who{width:148px;height:148px;border-radius:50%;background:#fff;border:6px solid var(--ink);display:inline-grid;place-items:center;transition:background .3s,scale .22s cubic-bezier(.2,1.7,.4,1)}#path .who svg{width:96px;height:96px}
+#path li.on .who,#path .who:hover{background:var(--sun)}
+#path h3{margin:18px 0 8px}#path p{font-size:17px}
+@media(max-width:860px){#path{grid-template-columns:1fr;gap:22px}#path::before{left:56px;right:auto;top:20px;bottom:60px;width:10px;height:auto}#path li{display:grid;grid-template-columns:122px minmax(0,1fr);gap:18px;text-align:left;align-items:center;padding:0}#path .who{width:122px;height:122px}#path .who svg{width:80px;height:80px}#path h3{margin:0 0 4px}}
+</style>
+<section id="how" class="band"><h2>How one idea gets made</h2><ol id="path"></ol></section>
+
+<style>
+#get{background:#fff;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px}
+#get ul{list-style:none;margin:0;padding:0}#get li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:20px;align-items:center;padding:18px 0;border-top:4px solid var(--ink)}#get li:last-child{border-bottom:4px solid var(--ink)}
+#get li svg{width:72px;height:72px}#get li p{font-size:17px}
+#get .lead{margin-top:18px}
+@media(max-width:860px){#get{grid-template-columns:1fr;gap:28px}}
+</style>
+<section id="get" class="band"><div><h2>What comes with every idea</h2><p class="lead">You never get just a sentence. You get enough to see it, hear it and judge it.</p></div><ul id="gets"></ul></section>
+
+<style>
+#crew{background:var(--sun)}
+#crew>p{margin:14px 0 30px;max-width:36em}
+#six{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+#six .who{display:grid;justify-items:center;gap:12px;font-size:20px}#six svg{width:min(120px,100%);height:120px}
+@media(max-width:860px){#six{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}#six svg{height:92px}#six .who{font-size:18px}}
+</style>
+<section id="crew" class="band"><h2>Meet the six who argue first</h2><p>Spark’s little helpers argue about each new way of thinking before it’s used. Tap one to hear them.</p><div id="six"></div></section>
+
+<style>
+#free{background:var(--cream);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+.tag{background:#fff;border:6px solid var(--ink);border-radius:30px;padding:clamp(24px,4vw,40px);display:grid;gap:18px}
+.tag .amt{font:700 clamp(36px,5vw,54px)/1.05 Outfit,system-ui,sans-serif}.tag .btn{background:var(--hot);min-height:66px;font-size:21px}
+#free dl{margin:24px 0 0}#free dt{font:600 21px/1.2 Outfit,system-ui,sans-serif;margin-top:18px}#free dd{margin:4px 0 0;font-size:17px}
+#ask{background:var(--pale)}#ask details{border-top:4px solid var(--ink);max-width:860px}#ask details:last-child{border-bottom:4px solid var(--ink)}#ask h2{margin-bottom:28px}
+summary{cursor:pointer;font:600 22px/1.25 Outfit,system-ui,sans-serif;padding:18px 44px 18px 0;list-style:none;position:relative}summary::-webkit-details-marker{display:none}summary::after{content:"+";position:absolute;right:6px;top:10px;font-size:32px}details[open] summary::after{content:"\2212"}details p{padding:0 40px 22px 0}
+@media(max-width:860px){#free{grid-template-columns:1fr}}
+</style>
+<section id="free" class="band"><div><h2>Free, for anyone</h2><dl><dt>With no account</dt><dd>Play the six ideas, take the tour and meet the crew. No sign-up.</dd><dt>Signed in to Claude</dt><dd>Invent as many brand-new ideas as you like, right on this page. Lumen charges nothing, but each one uses some of your own Claude usage, because Claude does the inventing.</dd></dl></div>
+<div class="tag"><p class="amt">$0</p><p>No price, no trial, no card.</p><button class="btn" id="make2">Invent a brand-new idea</button><a href="https://www.instagram.com/exp0sure_/" target="_blank" rel="noopener">See ideas on Instagram</a></div></section>
+
+<section id="ask" class="band"><h2>Fair questions</h2>
+<details><summary>Are the ideas really new?</summary><p>Copy Cop searches the web for the closest real product and shows you what he found. He can miss things, so look around yourself before you build one.</p></details>
+<details><summary>Do I have to be good with computers?</summary><p>No. You press a light and watch. Everything is written so an 8-year-old can follow it.</p></details>
+<details><summary>Does Lumen build the app for me?</summary><p>No. It gives you the idea, the pictures, the weak points and a plan for selling it. Building it is up to you.</p></details>
+<details><summary>What if I don’t like an idea?</summary><p>Press again and get another. Nothing you make here is shown to anyone else. It stays in this browser.</p></details>
+</section>
+
+<style>
+#end{background:var(--hot);text-align:center;display:grid;justify-items:center;gap:24px}#end h2{font-size:clamp(40px,7vw,76px)}#end .crowd{display:flex;gap:clamp(10px,3vw,34px);align-items:end}#end .crowd svg{width:clamp(74px,13vw,150px);height:clamp(74px,13vw,150px)}
+footer{background:var(--ink);color:#fff;padding:26px max(20px,calc(50vw - 600px));display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;font-size:16px}footer b{font:700 22px Outfit,system-ui,sans-serif;margin-right:auto}footer a{min-height:44px;display:flex;align-items:center}
+#talk{position:fixed;z-index:30;left:50%;bottom:16px;translate:-50% 0;width:min(680px,calc(100% - 24px));background:#fff;color:var(--ink);border:5px solid var(--ink);border-radius:24px;padding:12px 16px;display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center;box-shadow:0 8px 0 var(--ink)}
+#talk svg{width:56px;height:56px;overflow:visible}#talk b{font:600 17px/1.2 Outfit,system-ui,sans-serif;display:block}#talk p{font-size:17px;line-height:1.35}#talk button{min-height:48px;padding:8px 16px;font-size:17px}
+</style>
+<section id="end" class="band"><h2>Where ideas light up.</h2><div class="crowd" id="crowd"></div><button class="go" id="again" style="background:var(--sun);font-size:24px;min-height:72px;padding-inline:36px">Show me an idea</button></section>
+<footer><b>Lumen</b><a href="https://www.instagram.com/exp0sure_/" target="_blank" rel="noopener">Instagram: exp0sure_</a><a href="#top">Back to the light</a></footer>
+<div id="talk" hidden><svg aria-hidden="true"></svg><div><b></b><p role="status"></p></div><button id="hush">Stop</button></div>
+
+<script src="cast.js"></script><script src="maker.js"></script>
+<script>{
+
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),still=()=>matchMedia('(prefers-reduced-motion:reduce)').matches,wait=ms=>new Promise(r=>setTimeout(r,ms));
+const face=(svg,k)=>{svg.innerHTML=CAST[k];const b=svg.getBBox();if(b.width)svg.setAttribute('viewBox',`${b.x-4} ${b.y-4} ${b.width+8} ${b.height+8}`)};
+
+// Everyone's voice. Claude's voices where they're offered, the visitor's own browser voice everywhere else.
+const WHO={spark:{n:'Spark',voice:'glassy',rate:1.12,lang:'en-GB',pitch:1.3},plug:{n:'Plug',voice:'buttery',rate:.92,lang:'en-GB',pitch:.9},play:{n:'Play',voice:'rounded',rate:1.05,lang:'en-US',pitch:1.1},cop:{n:'Copy Cop',voice:'buttery',rate:1.18,lang:'en-GB',pitch:.75},dreamer:{n:'Dreamer',voice:'rounded',rate:1.1,lang:'en-US',pitch:1.4},builder:{n:'Builder',voice:'buttery',rate:.95,lang:'en-US',pitch:.85},guardian:{n:'Guardian',voice:'buttery',rate:.82,lang:'en-US',pitch:.5},breezy:{n:'Breezy',voice:'buttery',rate:.76,lang:'en-AU',pitch:1},contrarian:{n:'Contrarian',voice:'rounded',rate:.9,lang:'en-US',pitch:.95}};
+let on=true,tts=null,run=0,ac=null,touched=false;window.said=[];
+try{on=localStorage.getItem('lumen-sound')!=='off'}catch{}
+const wake=()=>{touched=true;try{ac??=new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume().catch(()=>{})}catch{}};
+for(const e of['pointerdown','keydown'])addEventListener(e,wake,true);
+const tone=(f,at,len,vol=.14,type='sine',to=f)=>{const t=ac.currentTime+at,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(to!==f)o.frequency.exponentialRampToValueAtTime(to,t+len);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len+.03)};
+const CUE={grow:()=>tone(392,0,.2,.06,'triangle',587),down:()=>tone(247,0,.14,.12,'triangle',147),light:()=>{tone(165,0,.7,.18,'triangle',1175);[523,659,784,1046,1318].forEach((f,i)=>tone(f,.5+i*.08,.9,.09))},flip:()=>tone(620,0,.07,.09,'triangle',880),ours:()=>{tone(784,0,.35);tone(1175,.1,.5,.08)},step:()=>tone(659,0,.3,.1),bye:()=>tone(440,0,.18,.06,'triangle',294)};
+const cue=n=>{if(on&&touched)try{wake();CUE[n]()}catch{}};
+let voices=[];const load=()=>{try{voices=speechSynthesis.getVoices()}catch{}};load();try{speechSynthesis.addEventListener('voiceschanged',load)}catch{}
+const local=(t,w)=>new Promise((ok,no)=>{if(!('speechSynthesis'in window)||!voices.length)return no();const u=new SpeechSynthesisUtterance(t);u.lang=w.lang;u.rate=w.rate;u.pitch=w.pitch;u.voice=voices.find(v=>v.lang.replace('_','-')===w.lang)||voices.find(v=>v.lang.startsWith('en'))||null;let begun=false;u.onstart=()=>begun=true;u.onend=()=>ok();u.onerror=()=>no();setTimeout(()=>begun||no(),2500);speechSynthesis.speak(u)});
+// Says a line, and always shows it too, so nobody needs the sound.
+const speak=async(k,text,me)=>{if(me!==run)return false;const w=WHO[k];window.said.push([k,text]);face($('talk').querySelector('svg'),k);$('talk').hidden=false;face($('talk').querySelector('svg'),k);$('talk').querySelector('b').textContent=w.n;$('talk').querySelector('p').textContent=text;
+ document.querySelectorAll('.who').forEach(b=>b.classList.toggle('talk',b.dataset.k===k));
+ const slow=()=>wait(Math.max(2000,text.length*60));
+ if(!on)await slow();else try{if(tts)await tts.speak(text,{voice:w.voice,rate:w.rate,language:w.lang});else await local(text,w)}catch(e){if(e?.code==='not_granted')tts=null;if(me===run)await slow()}
+ return me===run};
+const quiet=()=>{run++;try{tts?.stop()}catch{}try{speechSynthesis.cancel()}catch{}$('talk').hidden=true;document.querySelectorAll('.talk').forEach(b=>b.classList.remove('talk'));$('tour').textContent='Hear the 1-minute tour';$('listen').textContent='Play it out loud';$('duel').dataset.on='';document.querySelectorAll('#path li').forEach(l=>l.classList.remove('on'));return run};
+const line=async(k,t)=>{const me=quiet();await speak(k,t,me);if(me===run)quiet()};
+
+// ---- The scene behind the lamp ----
+{const house=(x,y,w,h,c,r)=>`<path d="M${x} ${y}h${w}v${h}h-${w}z" fill="${c}"/><path d="M${x-8} ${y}L${x+w/2} ${y-r}L${x+w+8} ${y}z" fill="#10223a"/><rect class="win" x="${x+w*.18}" y="${y+14}" width="${w*.24}" height="${w*.26}" rx="3"/><rect class="win" x="${x+w*.58}" y="${y+14}" width="${w*.24}" height="${w*.26}" rx="3"/>`;
+$('land').innerHTML=`<path d="M0 120Q240 40 520 104T1040 84T1440 110V270H0Z" fill="#7cc7ee"/><path d="M0 160Q300 90 640 150T1440 130V270H0Z" fill="#8bd39a"/>${house(120,128,64,70,'#fff6dc',34)}${house(212,140,52,60,'#ff9a4d',28)}${house(296,122,70,80,'#e3f3fc',38)}${house(420,142,56,60,'#ffd84d',30)}${house(540,136,66,66,'#fff6dc',34)}${house(660,146,50,56,'#ff9a4d',26)}<path d="M0 196Q360 150 760 190T1440 176V270H0Z" fill="#5cb872"/><path class="night" d="M0 120Q240 40 520 104T1040 84T1440 110V270H0Z" fill="#0e2c48" opacity=".62"/><g>${[[120,64,128],[212,52,140],[296,70,122],[420,56,142],[540,66,136],[660,50,146]].map(([x,w,y])=>[.18,.58].map(q=>`<rect class="win" x="${x+w*q}" y="${y+14}" width="${w*.24}" height="${w*.26}" rx="3"/>`).join('')).join('')}</g>`}
+const lit=()=>{if(document.body.classList.contains('lit'))return;document.body.classList.add('lit');$('press').textContent='Show me an idea';$('bulb').setAttribute('aria-label','Show me an idea');cue('light')};
+const go=el=>el.scrollIntoView({behavior:still()?'auto':'smooth',block:el.offsetHeight>innerHeight-90?'start':'center'});
+
+// ---- The ideas, drawn with the same drawing words Lumen uses ----
+const HELP=['dreamer','builder','guardian','breezy','cop','contrarian'],COL={ink:'#10223a',sky:'#4fb3e8',hot:'#ff7a1a',white:'#ffffff',grey:'#94a9ba',green:'#6cc47c',sand:'#e0bd86',red:'#e8433f',gold:'#ffd84d'},col=c=>COL[c]||COL.ink,num=x=>Math.max(-60,Math.min(300,Number(x)||0));
+const chibi=(w,x,y,s)=>{const f=s/266,b=w==='breezy',left=!b&&(x>120&&s<45||x>240),side=b||left?-1:1;return `<g transform="translate(${x} ${y}) scale(${left?-f:f} ${f}) translate(-149 -109)">${CAST[w]}</g><g transform="translate(${x+side*s*(b?.52:.46)} ${y-s*(b?.46:.36)}) scale(${s*.013})">${SIGN[HELP.indexOf(w)]||''}</g>`};
+const shape=s=>{const[k,...a]=String(s).split('@')[0].trim().split(/\s+/),n=a.map(num);
+ if(k==='rect')return `<rect x="${n[0]}" y="${n[1]}" width="${Math.max(0,n[2])}" height="${Math.max(0,n[3])}" rx="${Math.max(0,n[4])}" fill="${col(a[5])}"/>`;
+ if(k==='circle')return `<circle cx="${n[0]}" cy="${n[1]}" r="${Math.max(0,n[2])}" fill="${col(a[3])}"/>`;
+ if(k==='line')return `<line x1="${n[0]}" y1="${n[1]}" x2="${n[2]}" y2="${n[3]}" stroke-width="${Math.max(1,n[4])}" stroke="${col(a[5])}" stroke-linecap="round"/>`;
+ if(k==='arrow'){const t=Math.atan2(n[3]-n[1],n[2]-n[0]),q=d=>`${n[2]-13*Math.cos(t+d)},${n[3]-13*Math.sin(t+d)}`;return `<line x1="${n[0]}" y1="${n[1]}" x2="${n[2]-9*Math.cos(t)}" y2="${n[3]-9*Math.sin(t)}" stroke-width="5" stroke="${col(a[4])}" stroke-linecap="round"/><polygon points="${n[2]},${n[3]} ${q(.6)} ${q(-.6)}" fill="${col(a[4])}"/>`}
+ if(k==='who')return HELP.includes(a[0])?chibi(a[0],n[1],n[2],Math.max(24,Math.min(60,n[3]||36))):'';
+ if(k==='poly')return `<polygon points="${a.slice(1).map(p=>p.split(',').slice(0,2).map(num).join(',')).join(' ')}" fill="${col(a[0])}"/>`;
+ if(k==='text')return `<text x="${n[0]}" y="${n[1]}" font-family="Outfit,Inter,sans-serif" font-weight="600" font-size="${Math.max(11,Math.min(24,n[2]))}" text-anchor="middle" fill="#10223a">${esc(a.slice(3).join(' ').slice(0,24))}</text>`;return ''};
+const settle=s=>{const c=String(s).split('@').slice(1).map(x=>x.trim().split(/\s+/));if(c.some(q=>q[0]==='hide'))return '';let x=0,y=0;for(const q of c)if(q[0]==='to'){x+=num(q[1]);y+=num(q[2])}return `<g transform="translate(${x} ${y})">${shape(s)}</g>`};
+const draw=(svg,S,play)=>{if(!play||still()){svg.innerHTML=S.map(settle).join('');return}svg.innerHTML=S.map(x=>`<g>${shape(x)}</g>`).join('');[...svg.children].forEach((g,i)=>{const t=x=>Math.max(0,Math.min(7,(Number(x)||0)*.7))*1000;for(const c of String(S[i]).split('@').slice(1)){const q=c.trim().split(/\s+/),k=q[0];try{if(k==='from'||k==='to'){const a=t(q[3]),b=Math.max(a+200,t(q[4])),off=`translate(${num(q[1])}px,${num(q[2])}px)`,o='translate(0px,0px)';g.animate([{transform:k==='from'?off:o},{transform:k==='from'?o:off}],{delay:a,duration:b-a,easing:'ease-in-out',fill:'both',composite:'add'})}if(k==='show')g.animate([{opacity:0},{opacity:1}],{delay:t(q[1]),duration:250,fill:'both'});if(k==='hide')g.animate([{opacity:1},{opacity:0}],{delay:t(q[1]),duration:250,fill:'forwards'})}catch{}}})};
+let at=0,fr=0;const D=()=>IDEAS[at];
+const frame=(n,play)=>{fr=n;const f=D().view.frames[n];draw($('pic'),f.shapes,play);$('cap').textContent=f.cap;$('film').setAttribute('aria-label',f.cap+' Tap for the next picture');$('dots').innerHTML=D().view.frames.map((_,i)=>`<i class="${i===n?'on':''}"></i>`).join('')};
+const pick=(i,play)=>{at=(i+IDEAS.length)%IDEAS.length;const d=D();[...$('tabs').children].forEach((b,n)=>b.setAttribute('aria-pressed',n===at));$('iname').textContent=d.name;$('ipitch').textContent=d.pitch;const v=d.rival;$('diff').querySelector('b').textContent=v?.found?'How it’s different':'Has it been made?';$('diff').querySelector('span').textContent=v?.found?v.diff:v?'Copy Cop searched and found nothing like it. He can miss things.':'Copy Cop could not check this one.';$('duel').hidden=!d.duel||!v?.found;extras();if(!$('duel').hidden)for(const k of['them','ours']){const f=$('duel').querySelector('.'+k);draw(f.querySelector('svg'),d.duel[k],false);f.querySelector('figcaption').textContent=k==='ours'?d.name:d.rival.name.replace(/\s*\(.*\)/,'')}frame(0,play)};
+const tell=async me=>{const d=D();$('listen').textContent='Stop';if(!await speak('plug',`${d.name}. ${d.pitch}`,me))return false;
+ for(let i=0;i<d.view.frames.length;i++){cue('flip');frame(i,true);if(!await speak('spark',d.view.frames[i].cap,me))return false}
+ let side='them';if(!d.rival?.found||!d.duel)return speak('cop',$('diff').querySelector('span').textContent,me);
+ for(const s of(d.rival.diff.match(/[^.!?]+[.!?]+["'”’)]*|[^.!?]+$/g)||[])){const t=s.trim();side=/\bours?\b/i.test(t)||t.includes(d.name)?'ours':t.toLowerCase().includes(d.rival.name.toLowerCase())?'them':side;if($('duel').dataset.on!==side){$('duel').dataset.on=side;draw($('duel').querySelector(`.${side} svg`),d.duel[side],true);cue(side==='ours'?'ours':'flip')}if(!await speak(side==='ours'?'plug':'cop',t,me))return false}
+ return true};
+const playIdea=async()=>{const me=quiet();if(await tell(me))quiet()};
+const tabs=()=>{$('tabs').innerHTML=IDEAS.map((d,i)=>`<button data-i="${i}">${esc(d.name)}</button>`).join('')};
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pick(+b.dataset.i,true);playIdea()}});
+$('film').addEventListener('click',()=>{quiet();cue('flip');fr+1<D().view.frames.length?frame(fr+1,true):pick(at+1,true)});
+$('listen').addEventListener('click',()=>$('listen').textContent==='Stop'?quiet():playIdea());$('nexti').addEventListener('click',()=>{pick(at+1,true);playIdea()});
+let shown=false;const reveal=async()=>{const first=!document.body.classList.contains('lit');const me=quiet();lit();if(first)await wait(still()?0:1300);if(me!==run)return;if(shown)pick(at+1,true);shown=true;go($('film'));await wait(still()?0:700);if(me!==run)return;if(await tell(me))quiet()};
+for(const i of['press','bulb','again'])$(i).addEventListener('click',reveal);
+
+// ---- Inventing: Spark's way to think, Plug's idea, Copy Cop's search, then the drawing ----
+const M=MAKER,any=a=>a[Math.floor(Math.random()*a.length)];let sample,job=null;
+const keep=()=>{try{localStorage.setItem('lumen-made',JSON.stringify(IDEAS.filter(d=>d.mine).slice(0,12)))}catch{}};
+try{const old=JSON.parse(localStorage.getItem('lumen-made')||'[]');if(Array.isArray(old))IDEAS.unshift(...old.filter(d=>d&&d.name&&d.view?.frames?.length===4))}catch{}
+const lamp=(n,c,t)=>{const l=$('lamps').children[n];if(c==='done'&&l.className!=='done')cue('step');l.className=c;if(t!=null)l.querySelector('p').textContent=t};
+const ask=async(q,o,ok)=>{for(let i=0;;i++){const v=await sample.json(q,{cache:false,...o});if(ok(v))return v;if(i)throw{code:'bad_answer'}}};
+const WHY={not_granted:'To invent a new one, Claude needs your OK first. Press again and say yes.',rate_limited:'You’ve used up your Claude for now. Try again later.',all_taken:'Three ideas in a row already existed, so Copy Cop threw them out. Press again!'};
+const ready=async()=>{for(let i=0;i<12&&sample===undefined;i++)await wait(300);return sample};
+const invent=async()=>{
+ if(job){job.abort();return}
+ lit();quiet();go($('maker'));$('mnote').textContent='Waking up.';
+ const my=job=new AbortController(),signal=my.signal,stop=()=>{if(signal.aborted)throw{code:'stopped'}};$('make').textContent='Stop';
+ try{
+  if(!await ready()){$('mnote').textContent='New ideas need Claude, so sign in to Claude and open this page again. Until then, all six ideas below are yours to play.';return}
+  stop();$('mnote').textContent='This takes a minute or two.';$('lamps').hidden=false;[...$('lamps').children].forEach((l,i)=>{lamp(i,'',['Finding a way to think','Waiting','Waiting'][i]);face(l.querySelector('svg'),l.dataset.k)});
+  const seen=[...M.K.made,...IDEAS.map(d=>`${d.name}: ${d.pitch.slice(0,90)}`)];let p=null,rival=null;
+  for(let t=0;t<3&&!p;t++){
+   const up=any(M.K.upgrades),area=any(M.AREAS);lamp(0,'done',up.name);lamp(1,'now',t?'Trying a different idea':'Thinking hard');lamp(2,'','Waiting');line('spark',t?'Here’s another way to think.':`I pick ${up.name}.`);
+   const v=await ask(M.inventPrompt(up,area,seen.map(x=>'- '+x).join('\n')),{signal},M.okIdea);stop();
+   p={name:M.str(v.name,40),area,method:up.name,tags:[]};for(const[k,n]of[['pitch',300],['save',220],['spark',300],['plug',300],['how',500],['catch',300]])p[k]=M.str(v[k],n);
+   if(IDEAS.some(d=>d.name.toLowerCase()===p.name.toLowerCase())){seen.push(p.name);p=null;continue}
+   lamp(1,'done',p.name);lamp(2,'now','Looking for one like it');line('plug',`I made ${p.name}!`);rival=null;
+   let web=false;try{web=!!(await sample.limits()).webSearch}catch{}
+   if(web)try{const q=await sample.json(M.checkPrompt(p),{signal,cache:false,webSearch:true});rival=q?.found&&q.name?{found:true,name:M.str(q.name,60),url:/^https:\/\//.test(q.url||'')?M.str(q.url,400):'',same:Number(q.same)||0,diff:M.str(q.diff,400)}:q?.found===false?{found:false}:null}catch(e){if(signal.aborted||e?.code==='rate_limited')throw e}
+   stop();if(rival?.found&&rival.same>=8){lamp(2,'now',`Too close to ${rival.name}. Out it goes!`);cue('bye');line('cop','Hold it! Somebody made that already.');seen.push(`${p.name}: ${p.pitch.slice(0,90)}`);p=null}}
+  if(!p)throw{code:'all_taken'};
+  lamp(2,'done',rival?.found?'It’s different enough':rival?'Nothing like it found':'Could not check');lamp(1,'now',`Drawing ${p.name}`);if(rival)line('cop',rival.found?'I checked. Ours is different.':'I checked. I found nothing like it.');
+  const[drawn,duel]=await Promise.all([ask(M.drawPrompt(p),{signal},v=>!!M.cleanFrames(v)),rival?.found?sample.json(M.duelPrompt(p,rival),{signal,cache:false}).then(M.cleanDuel).catch(()=>null):null]);stop();
+  const d={...p,mine:1,born:Date.now(),rival,duel,view:{frames:M.cleanFrames(drawn).map(f=>({...f,shapes:M.neat(f.shapes,false)}))}};
+  IDEAS.unshift(d);keep();tabs();pick(0,true);cue('light');$('mnote').textContent=`${d.name} is ready!`;$('lamps').hidden=true;shown=true;go($('film'));playIdea()
+ }catch(e){$('lamps').hidden=true;quiet();$('mnote').textContent=signal.aborted?'Stopped. Press when you want another.':WHY[e?.code]||'That one came out scrambled. Press to try again.'}
+ finally{if(job===my)job=null;$('make').textContent=IDEAS[0].mine?'Invent another one':'Invent a brand-new one'}};
+$('make').addEventListener('click',invent);$('make2').addEventListener('click',()=>job?go($('maker')):invent());
+
+// What's behind the idea, and Play's plan for it.
+const bit=(h,t)=>`<p><b>${esc(h)}</b><br>${esc(t)}</p>`;
+const extras=()=>{const d=D(),v=d.rival;$('story').innerHTML=bit('What Spark saw',d.spark)+bit('What Plug made',d.plug)+bit('How it works',d.how)+bit('Its weak point',d.catch)+(v?.found&&/^https:\/\//.test(v.url||'')?`<p><b>Closest real product</b><br><a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.name)}</a></p>`:'');
+ $('born').textContent=(d.mine?`Invented here on ${new Date(d.born).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}. Saved in this browser.`:'Made by Lumen on December 30, 2026.')+' It’s an idea, not an app you can buy yet.';
+ $('plan').innerHTML=d.plan?bit('Who would pay',d.plan.who)+bit('The price',d.plan.price)+bit('Why that price',d.plan.why)+bit('What could go wrong',d.plan.risk)+'<p>This is Play’s best guess, not a promise.</p>':'<p id="pnote">Play can work out who would pay, how much, and why.</p><button id="goplan">Ask Play</button>'};
+$('plan').addEventListener('click',async e=>{const b=e.target.closest('#goplan');if(!b)return;const d=D(),note=t=>{if(D()===d&&$('pnote'))$('pnote').textContent=t};b.disabled=true;note('Play is doing the sums.');
+ if(!await ready()){note('Play needs Claude for this. Sign in to Claude and open this page again.');b.disabled=false;return}
+ try{const v=await ask(`You are Play, a friendly spirit who turns inventions into small businesses. Plan this one honestly.\n\n${JSON.stringify({name:d.name,pitch:d.pitch,how:d.how,catch:d.catch,closest:d.rival?.name})}\n\nWrite for an 8-year-old: short sentences, everyday words. Do not invent facts, studies or customer numbers. It is a guess, so never promise money.\nAnswer only with JSON: {"who":"one or two sentences: who would pay","price":"a price in dollars and how often it is paid, or free with what is paid for","why":"two or three sentences: the reasons for that price","risk":"one sentence: why it might not make money"}`,{},v=>v&&['who','price','why','risk'].every(k=>typeof v[k]==='string'&&v[k].trim()));
+  d.plan={who:M.str(v.who,300),price:M.str(v.price,200),why:M.str(v.why,500),risk:M.str(v.risk,300)};if(d.mine)keep();if(D()===d){extras();line('play',`${d.plan.who} The price: ${d.plan.price}. ${d.plan.why}`)}
+ }catch(x){b.disabled=false;note(x?.code==='rate_limited'?WHY.rate_limited:x?.code==='not_granted'?'Play needs your OK to ask Claude. Press again and say yes.':'Play lost count. Press to try again.')}});
+
+// ---- The people ----
+const who=(k,label)=>`<button class="who" data-k="${k}" aria-label="Hear ${esc(WHO[k].n)}"><svg aria-hidden="true"></svg>${label?`<span>${esc(label)}</span>`:''}</button>`;
+const SAY={spark:'I’m Spark. I find new ways to think.',plug:'I’m Plug. I create from Spark’s upgrades.',play:'I’m Play. I turn a good idea into a business, and I explain every price.',cop:'Hold it! Has somebody made this already?',dreamer:'What if your to-do list did itself?',builder:'Lovely idea. Now, can we really build it?',guardian:'Nobody shares anything private without asking first.',breezy:'No worries. If it’s easy for me, it’s easy for anyone.',contrarian:'Me, contrary? I completely disagree.'};
+const STEPS=[['spark','Spark finds a way to think','He picks a fresh trick for looking at an everyday problem.','First, Spark picks a fresh way to look at an everyday problem.'],['plug','Plug invents the app','He uses Spark’s trick to come up with something new.','Then Plug uses it to invent an app.'],['cop','Copy Cop checks it','He searches for real products that already do the same thing. Too close? Out it goes.','Copy Cop looks for real products like it. Too close? Out it goes.'],['play','Play plans the business','He works out who would pay, how much, and why.','And Play works out how it could make money, and explains every price.']];
+$('trio').innerHTML=['spark','plug','play'].map(k=>who(k)).join('');$('crowd').innerHTML=['spark','plug','play'].map(k=>who(k)).join('');$('six').innerHTML=HELP.map(k=>who(k,WHO[k].n)).join('');
+$('path').innerHTML=STEPS.map(s=>`<li>${who(s[0])}<div><h3>${s[1]}</h3><p>${s[2]}</p></div></li>`).join('')+`<li><button class="who" id="you" aria-label="You pick"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 92V56L20 44Q14 34 24 32L36 44V14Q36 6 43 6T50 14V38L78 46Q86 49 84 58L78 92Z" fill="#ff7a1a" stroke="#10223a" stroke-width="7" stroke-linejoin="round"/></svg></button><div><h3>You pick</h3><p>Love it? It stays here for you. If not, press again.</p></div></li>`;
+document.querySelectorAll('.who[data-k]').forEach(b=>{face(b.querySelector('svg'),b.dataset.k);b.addEventListener('click',()=>line(b.dataset.k,SAY[b.dataset.k]))});$('you').addEventListener('click',()=>line('breezy','That’s you, mate. You’ve got the best job here.'));
+const I=(p,x='')=>`<svg viewBox="0 0 72 72" aria-hidden="true"><g stroke="#10223a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">${p}</g>${x}</svg>`;
+$('gets').innerHTML=[[I('<rect x="6" y="14" width="60" height="44" rx="9" fill="#e3f3fc"/><path d="M29 26V46L46 36Z" fill="#ff7a1a"/>'),'Four moving pictures, read out loud','The problem, the fix, how it works and the happy end.'],[I('<circle cx="31" cy="31" r="21" fill="#ffd84d"/><path d="M47 47L64 64" fill="none"/>'),'The closest real product','Its name, a link when he has one, and what makes yours different.'],[I('<path d="M6 12H44V38H24L14 48V38H6Z" fill="#e8606a"/><path d="M30 30H66V54H58V64L48 54H30Z" fill="#4fb3e8"/>'),'Both sides of the story','What Spark saw, and what Plug made from it.'],[I('<path d="M36 8L66 62H6Z" fill="#ff9a4d"/><path d="M36 28V44M36 53V53.500" fill="none"/>'),'The weak point','Every idea has one. Lumen says it out loud.'],[I('<path d="M8 24L34 8L64 24V62H8Z" fill="#8bd39a"/><path d="M26 62V40H46V62" fill="#fff6dc"/>'),'A plan for selling it','Ask Play, and he works out who would pay, how much, and why.']].map(([s,h,p])=>`<li>${s}<div><h3>${h}</h3><p>${p}</p></div></li>`).join('');
+
+
+// ---- The tour: it scrolls and talks. Scroll by hand and it stops. ----
+const tour=async()=>{const me=quiet();$('tour').textContent='Stop the tour';lit();go($('top'));
+ if(!await speak('spark','Welcome to Lumen, where ideas light up! I’m Spark.',me))return;if(!await speak('plug','And I’m Plug. We make new app ideas that save people time.',me))return;
+ const L=[...$('path').children];go(innerWidth>860?$('how'):L[0]);await wait(600);
+ for(let i=0;i<STEPS.length;i++){if(me!==run)return;L.forEach((l,n)=>l.classList.toggle('on',n===i));if(innerWidth<=860)go(L[i]);cue('step');if(!await speak(STEPS[i][0],STEPS[i][3],me))return}
+ L.forEach((l,n)=>l.classList.toggle('on',n===4));if(innerWidth<=860)go(L[4]);if(!await speak('spark','Then you pick your favorites.',me))return;
+ go($('get'));if(!await speak('plug','Every idea comes with pictures, sound, and its weak point, said out loud.',me))return;
+ go($('six'));if(!await speak('breezy','And us lot check it’s any good.',me))return;
+ go($('end'));if(!await speak('play','And it’s all free. Press the button and see one!',me))return;quiet()};
+$('tour').addEventListener('click',()=>$('tour').textContent==='Stop the tour'?quiet():tour());
+$('hush').addEventListener('click',()=>{quiet();cue('bye')});
+for(const e of['wheel','touchmove'])addEventListener(e,()=>{if(!$('talk').hidden)quiet()},{passive:true});
+const paint=()=>{$('sound').setAttribute('aria-pressed',on);$('sound').querySelector('span').textContent=on?'Sound on':'Sound off';$('waves').setAttribute('d',on?'M16.5 9Q18.5 12 16.5 15M19 6.5Q22.5 12 19 17.5':'M16.5 9.5L21.5 14.5M21.5 9.5L16.5 14.5')};
+$('sound').addEventListener('click',()=>{on=!on;try{localStorage.setItem('lumen-sound',on?'on':'off')}catch{}paint();if(on)cue('ours');else{try{tts?.stop()}catch{}try{speechSynthesis.cancel()}catch{}}});
+document.addEventListener('pointerover',e=>{const b=e.target.closest?.('button,.btn');if(e.pointerType==='mouse'&&b&&!b.contains(e.relatedTarget))cue('grow')});
+document.addEventListener('pointerdown',e=>{if(e.target.closest?.('button,.btn'))cue('down')});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)quiet()});
+tabs();paint();pick(0,false);if(IDEAS[0].mine)$('make').textContent='Invent another one';
+(window.claude?.use?window.claude.use('sample').catch(()=>null):Promise.resolve(null)).then(x=>{sample=x});
+window.claude?.use?.('tts').then(t=>{tts=t}).catch(()=>{});
+}</script>
+</body></html>

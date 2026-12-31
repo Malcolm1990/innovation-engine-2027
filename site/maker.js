@@ -1,0 +1,186 @@
+// How Lumen invents: the questions it asks Claude and how the drawings get tidied.
+{const K={"upgrades": [
+{
+"name": "Storm Clue Forecast",
+"idea": "Before you test a fix, write a weather-style guess for each step, try it for one day with a grown-up close by, and then fix the steps you guessed wrong."
+},
+{
+"name": "Safe Door Stories",
+"idea": "Two groups swap real problems, one person tells the first moment as a bedtime story, another tells it as the cup, door or bag being helped, and each mismatch gets a small fix that is checked for danger, approved by a grown-up, and tested for one day."
+},
+{
+"name": "Door Check Trade",
+"idea": "Two groups trade a real problem and the exact moment it starts, try each other's paper steps out loud, fix every stuck spot, and check each fix for danger before testing it for one day."
+},
+{
+"name": "Door Guard Swap",
+"idea": "Two groups trade real problems and paper steps, try each other's plan, find every place people get stuck, fix each spot by moving a step first, check each fix for danger, and test it for one day."
+},
+{
+"name": "Tell It Twice",
+"idea": "Two groups swap real problems, and each tells the first moment as a person and then as the cup, door or bag, adds one step wherever the stories do not match, and checks each new step for danger."
+},
+{
+"name": "Wrong Way Round",
+"idea": "Take your fix, do every step the opposite way on purpose, keep any opposite step that is easier and that a grown-up says is safe, and test it for one day."
+},
+{
+"name": "Two Tales Fix",
+"idea": "Tell how your steps went as a bedtime story, tell it again as the thing you wanted to help, then fix every spot where the two stories do not match, check each fix for danger, and test it for one day."
+},
+{
+"name": "Gap Swap Test",
+"idea": "Each group takes away one old step from its own plan, trades papers with another group, and that group finds the stuck spots and fixes them with a safe, simple change that is tried for one day."
+},
+{
+"name": "Swap, Guess, Fix",
+"idea": "Two groups swap real problems, each writes a secret guess about what happens if people skip the step they hate, then they try each other's plans out loud, fix each stuck spot by moving a step, and write down every danger before a safe one-day test."
+},
+{
+"name": "Swap and Shrink Path",
+"idea": "Two groups swap real problems and paper steps, find every stuck spot, fix each one by cutting or moving a step first, check each fix for new danger, and test it for one day."
+},
+{
+"name": "Guess Then Peek",
+"idea": "Each group guesses what will happen at every step, seals the guesses away, tries the other group's problem and steps for one day with a grown-up close by, then opens the guesses to find surprises, fixes each one, and writes down the danger each fix could bring."
+},
+{
+"name": "Twin Trail Test",
+"idea": "Two people follow the same short steps at the same time without talking, and every place they do different things shows a spot to fix, which you fix safely and then test for one day."
+},
+{
+"name": "Ask the Last Person",
+"idea": "Find the person who solved the same problem just before you, and let what they learned be waiting for the next person."
+},
+{
+"name": "Play It Backwards",
+"idea": "Go through a job from the last step to the first, and build whatever you wish you had on the way back."
+}
+],
+"made": [
+"Date Domino: An AI helper for when a date changes. You tell it once, and it finds every email, note and",
+"Whose Shirt: A phone app that knows whose clothes are whose. Hold up a clean shirt, and it says the nam",
+"Toast Map: A phone app that looks at one tray of toast, finds the spots where your oven is too hot, a",
+"Mystery Charge: A phone app that helps when you see a strange name on your card bill. It looks at your own",
+"Left at the Oak: A phone app that turns the way people really explain a road, like 'left at the big oak', i",
+"Stand-In: A phone app for when your usual thing is sold out. Take one photo of the shelf, and it cir",
+"Due Date Drift: A tiny service that gives every bill its own forwarding email address, reads each incoming",
+"Pick-Up Point: A practice log that fills itself in by treating the moment you put down an instrument, bru",
+"Hamper Gate: A replacement hamper lid with a built-in sorting flap that makes people sort laundry by si",
+"Doorstep Note Slot: A small box by the front door that holds a pad and a pen, and sends a photo of each note t",
+"Bag Hook Door: A strong hook on the inside of your front door holds your reusable shopping bags, so they ",
+"Key Landing Mat: A doormat-sized tray by the door where keys drop into a slot, and the car and house keys a",
+"Group Pick Link: When friends or family cannot decide where to eat or what to watch, the first answer that ",
+"Eat-Me-First Shelf: A clear box in the fridge where food that is about to go bad lives, so nobody has to check",
+"Bowl Bell: A pet food bowl that sits on a small scale and quietly tells everyone in the family when t",
+"Reply Stamp: A tiny button inside every email and chat invite that lets people answer a question with o",
+"Wake-Up Wall Light: A lamp that slowly gets bright at the time you need to get up, so you do not need an alarm",
+"Screw Cup Strip: A sticky strip with small cups that holds the screws and bits you take out, right on the w",
+"Next Visit Sticker: Before you leave the doctor's office, the front desk prints your next visit on a sticker t",
+"Coin Door: A small two-sided box for the fridge that picks for a group when everyone is stuck on what",
+"Pocket Check Rail: A short rail inside the washing machine door area that holds a small cloth pocket-catcher,",
+"Drip Dot: A sticker that turns bright blue when water touches it, so you see a hidden leak before it",
+"Hot Pan Tag: A heat-sensitive color-changing handle sleeve on pots and pans that shows bright red while",
+"Bus Stop Sleeve: A soft sleeve on the bus pass that shows tomorrow's first bus time and the stop to get off",
+"Card Cuff: A soft paper sleeve on the clinic's own appointment card holder that holds the card and al",
+"Sponge Stand Spout: A kitchen sink soap pump gets a built-in sponge holder under its nozzle, so the sponge is ",
+"Fed Flip Tag: A two-sided tag that hangs on the pet food bin lid and flips by itself when the lid is ope",
+"Meeting Door Clock: A paper sign on the meeting room door that shows when the room is free, so nobody has to a",
+"Fridge Note Flap: A sticky paper flap on the fridge door that holds a family's messages, so nobody has to as",
+"Bill Box Bag: A bright envelope that hangs on the inside of the front door, where every paper bill goes ",
+"Sunrise Sock Sack: A soft bag that hangs on the bed and holds tomorrow's clothes, so nobody has to pick them ",
+"Spot-Saver Spine: A bright stripe drawn across the top edge of a book, puzzle box, or craft kit shows exactl",
+"Tap-Out Tote: A shopping bag with a clear pocket on the front that holds the store's own paper receipt, ",
+"Dry-Done Hook: A plain hook-and-loop strap on the drying rack that lets clothes dry on the hanger they we",
+"List Lid Cart Clip: A bright plastic clip on the shopping cart handle holds the family's paper list so you nev",
+"Paw Wipe Rug: A thick rug by the back door that dries muddy paws on its own, so nobody has to catch the ",
+"Lid-Steam Pot: A cooking pot whose lid has a small hole and a loose fit, so it never boils over and nobod",
+"Pay-Day Pledge Envelope: A bill that comes in a window envelope with a bright stripe already shows the day it must ",
+"Who-Called Door Tag: A small card clipped to the front of a house phone or to the family message board that let",
+"Done-Dot Folder: A work folder whose front cover is a sheet that gets a hole punched in it by the act of cl",
+"Dry-Side Dish Mat: A dish mat with ridges and a slope that lets wet dishes drain into the sink, so nobody has",
+"Clinic Call-Back Card: A clinic hands you a card with the next visit already booked, so you never have to call an",
+"Hole-Hug Plug: A soft, bright plug that comes already stuck in the new nail hole, so nobody has to hunt f",
+"Page-Mark Pencil: A pencil with a soft ribbon on the end that holds your place, so nobody has to remember th",
+"Night Clothes Peg Strip: A strip of sticky-backed hooks inside the closet door where tomorrow's clothes hang, so th",
+"Coin Door Hanger: A soft card that hangs on a closet or fridge door and picks the choice for you with a buil",
+"Leftover Lunch Pickup: A local team packs tonight's extra dinner into labeled lunch boxes, and a driver swaps the",
+"Street Meter Sharer: A small sticker-sized sensor on a building's shared water or power meter reads the numbers",
+"Tune-Along Strings: A guitar string set with tiny built-in sensors that tells you, with a small light on the g",
+"Dust Glove Buddy: A thin wearable wrist band with a tiny camera and a small buzzer that quietly buzzes your ",
+"Rain Rescue Tag: A tiny tag on your jacket zipper tells your phone when your clothes are left out on the li",
+"Bedtime Bench: A bench at the foot of the bed that feels when you have fallen asleep and then turns off t",
+"Desk Hush Badge: A small office badge that senses when you are deep in focus and tells the team's chat to h",
+"Choice Helper Line: A phone service where a trained helper and a small on-phone computer program sort out a ha",
+"Street Ride Board: A weatherproof screen at the end of a street or building lobby that shows which neighbors ",
+"Wall Whisper Panel: A thin, paint-over wall panel that listens for the tiny sounds of a hidden leak, squeak, o",
+"Receipt Ring: A light ring you wear on your wrist or hang on your bag strap that quietly checks your sho",
+"Clinic Trip Tag: A small weatherproof tag for your bag or coat that, once you say yes to a booked health vi",
+"Mix-Up Mender: A phone app that notices when a group chat has two plans clashing, like two different pick",
+"Pawsweep Bot: A small, flat robot the size of a dinner plate that rolls along the floor by the pet's bow",
+"Shelf Spot Scout: A small clip-on camera for a classroom, shop or office supply cupboard that spots which th",
+"Practice Sitter: A phone app that pretends to be your new pet sitter or babysitter, does a pretend day from",
+"Put-Back: A phone app that watches you take something apart, and then shows you how to put it back t",
+"Tuck: A tabletop tray that catches clutter and slides out of sight with one push.",
+"Warm Spot: A phone app that looks at a shower knob you do not know, and shows you where other people "
+]
+};
+const AREAS=['Cleaning and tidying','Cooking and eating','Deciding things','Family and pets','Getting around','Health appointments','Home repairs','Laundry and clothes','Learning and hobbies','Messages and people','Money and bills','Mornings and sleep','Shopping and errands','Work and admin'];
+const num=x=>Math.max(-60,Math.min(300,Number(x)||0)),str=(v,n)=>String(v??'').trim().slice(0,n);
+const RULES='Write for an 8-year-old: short sentences, everyday words, no brand names, no invented facts or numbers.';
+const inventPrompt=(up,area,tabu)=>`You are Plug, an inventor spirit. Spark gave you a way of thinking called "${up.name}": ${up.idea}
+
+Use that way of thinking to invent ONE new piece of software that takes effort out of daily life, in this part of life: ${area}.
+Rules: software only (an app, a website, an AI helper or a browser add-on, on devices people already own), never a new gadget. It is only possible thanks to technology of the last few years, and really works today. Useful before strange. It asks before it spends money, sends a message or shares anything private. Not a plain list, reminder, timer, tracker or chat window. Pick a small, real annoyance nobody has fixed, not the first thing that comes to mind.
+It must be clearly different from all of these:
+${tabu}
+
+${RULES}
+Answer only with JSON:
+{"name":"one to three words","pitch":"one or two sentences: what it is and what it does","save":"one sentence: the effort it takes away","spark":"one or two sentences in Spark's voice: what the way of thinking helped to see","plug":"one or two sentences in Plug's voice: what I made from it","how":"two or three sentences on how it works","catch":"one or two honest sentences on its weak point or danger","tags":["three to five hashtag words, no #"],"clue":"a playful question that starts with What if and hints at the invention without giving it away, at most 12 words","right":"what the invention does, at most 8 words, starting with It","wrong":["two other fun things it could have been, same style and length"]}`;
+const checkPrompt=p=>`Search the web for the real product that is closest to this invention. Be a strict detective.\n\n${JSON.stringify({name:p.name,pitch:p.pitch,how:p.how})}\n\nOnly name a product and address you really found in the search. "same" is 0 to 10: 10 means it already does the same job in the same way. ${RULES.replace('no brand names, ','')}\nAnswer only with JSON: {"found":true,"name":"the product","url":"https://...","same":4,"diff":"one or two sentences: what that product does, and what is different about ours"} or {"found":false} if nothing close turned up.`;
+const drawPrompt=p=>`Draw this invention as a comic of exactly 4 pictures: the annoying moment, what you do, how it helps, the happy end.\n\n${JSON.stringify({name:p.name,pitch:p.pitch,how:p.how,catch:p.catch})}\n\nEach picture is 240 wide and 160 high, made of 6 to 16 shapes. Later shapes are on top. Start each with a ground: "rect 0 128 240 32 0 sand". Shape words:
+rect x y w h radius colour | circle x y r colour | line x1 y1 x2 y2 thickness colour | arrow x1 y1 x2 y2 colour | poly colour x,y x,y x,y | text x y size words (x is the middle of the words; at most 12 letters, or they won't fit on a phone screen; put a word on a thing only if it fits there, else above it) | who helper x y size (x y is the middle of the helper, so keep x between 32 and 208)
+Colours: ink, sky, hot, white, grey, green, sand. hot is for the invention. The background is pale blue. A phone is "rect 60 30 50 90 8 ink" with "rect 65 38 40 72 4 white" on it.
+Helpers, one or two in each picture, size 40 to 50, near the side and never on top of something: dreamer wonders, builder makes, breezy is the customer, cop finds and checks, contrarian shows the opposite, guardian only for safety or permission.
+Make each thing big and easy to recognise. Nothing may overlap by accident, and everything stays inside the picture. The words under a picture are one sentence of at most 60 characters. ${RULES}
+Answer only with JSON: {"frames":[{"cap":"one sentence","shapes":["rect 0 128 240 32 0 sand","..."]}]}`;
+
+const duelPrompt=(p,v)=>`Draw two small moving pictures that show the difference between a real product and our new invention.
+
+Real product: ${v.name}. Our invention: ${p.name}: ${p.pitch}
+The difference: ${v.diff}
+
+"them" shows what the real product does. "ours" shows the one thing ours does that the other does not. Each picture is 240 wide and 160 high, made of 6 to 14 shapes, later ones on top. Start each with "rect 0 128 240 32 0 sand". Shape words:
+rect x y w h radius colour | circle x y r colour | line x1 y1 x2 y2 thickness colour | arrow x1 y1 x2 y2 colour | poly colour x,y x,y x,y | text x y size words (x is the middle; at most 12 letters; size 14 to 22) | who helper x y size
+Colours: ink, sky, hot, white, grey, green, sand. Use hot only in "ours". A phone is "rect 60 30 50 90 8 ink" with "rect 65 38 40 72 4 white" on it.
+Helpers (dreamer, builder, breezy, cop, contrarian): at most one a picture, size 40 to 48, x between 32 and 208.
+Movement, written after a shape, times in seconds from 0 to 4: "@from dx dy t0 t1" slides in from an offset, "@to dx dy t0 t1" slides away by an offset, "@show t" appears, "@hide t" disappears. Give 2 to 5 shapes a movement, so the picture tells what happens. Example: "circle 120 60 12 hot @from -80 0 0.5 2".
+Nothing may overlap by accident. No brand names in the pictures. ${RULES}
+Answer only with JSON: {"them":["rect 0 128 240 32 0 sand","..."],"ours":["rect 0 128 240 32 0 sand","..."]}`;
+const cleanDuel=v=>{const f=k=>Array.isArray(v?.[k])&&v[k].length>2?neat(v[k].slice(0,20).map(x=>str(x,160)),false,true):null,a=f('them'),b=f('ours');return a&&b?{them:a,ours:b}:null};
+const okIdea=v=>v&&['name','pitch','save','spark','plug','how','catch'].every(k=>typeof v[k]==='string'&&v[k].trim());
+const cleanFrames=v=>{const f=(v?.frames||[]).filter(x=>x&&typeof x.cap==='string'&&Array.isArray(x.shapes)&&x.shapes.length>2).slice(0,4).map(x=>({cap:str(x.cap,90),shapes:x.shapes.slice(0,24).map(s=>str(s,160))}));return f.length===4?f:null};
+
+const neat=(shapes,starts,moves)=>{const out=[],solid=[];let last=null;
+ const label=b=>[`rect ${(b.L-5).toFixed(1)} ${(b.T-3).toFixed(1)} ${(b.R-b.L+10).toFixed(1)} ${(b.B-b.T+6).toFixed(1)} 6 ink`,`rect ${(b.L-3.5).toFixed(1)} ${(b.T-1.5).toFixed(1)} ${(b.R-b.L+7).toFixed(1)} ${(b.B-b.T+3).toFixed(1)} 5 white`];
+ for(const raw of shapes){const s=String(raw).split('@')[0].trim(),a=s.split(/\s+/),k=a[0],i=String(raw).indexOf('@'),mv=moves&&i>0?' '+String(raw).slice(i):'';
+  if(k==='rect'){const[x,y,w,h]=a.slice(1,5).map(num);if(w<200)solid.push({x,y,w,h,c:a[6]});out.push(s+mv)}
+  else if(k==='circle'){const[x,y,q]=a.slice(1,4).map(num);solid.push({x:x-q,y:y-q,w:2*q,h:2*q,c:a[4],round:true});out.push(s+mv)}
+  else if(k==='who'){const z=Math.max(24,Math.min(60,num(a[4])||36)),m=z*(a[1]==='breezy'?.74:.62),x=Math.max(m,Math.min(240-m,num(a[2]))),y=Math.max(z*.6,Math.min(158-z*.5,num(a[3])));out.push(`who ${a[1]} ${x} ${y} ${z}`+mv)}
+  else if(k==='text'){const words=a.slice(4).join(' ').slice(0,24);let z=Math.max(11,Math.min(24,num(a[3])||12));if(words.length*z*.58>228)z=Math.max(11,228/(words.length*.58));
+   const w=words.length*z*.58;let x=num(a[1])+(starts?w/2:0),y=Math.max(z,Math.min(154,num(a[2])));
+   const mid=y-z*.35,home=solid.filter(b=>x>=b.x-2&&x<=b.x+b.w+2&&mid>=b.y&&mid<=b.y+b.h).pop();
+   if(home){x=home.x+home.w/2;if(home.round&&w<home.w)y=home.y+home.h/2+z*.35}
+   // A second line right under the first one belongs to it: same middle, same label.
+   const line=last&&last.raw===a[1]&&y>last.y&&y-last.y<z*1.7?last:null;if(line)x=line.x;
+   x=Math.max(w/2+5,Math.min(235-w/2,x));
+   const L=x-w/2,T=y-z*.85,B=y+z*.25,touch=solid.filter(b=>L<b.x+b.w&&L+w>b.x&&T<b.y+b.h&&B>b.y),top=touch[touch.length-1];
+   const cross=!!top&&(top.c==='ink'||L<top.x||L+w>top.x+top.w||T<top.y||B>top.y+top.h),b=line?{L:Math.min(line.b.L,L),R:Math.max(line.b.R,L+w),T:line.b.T,B}:{L,R:L+w,T,B};
+   const has=cross||!!line?.has,at=line?line.at:out.length;
+   if(has){if(line?.has)out.splice(at,2);out.splice(at,0,...label(b).map(q=>q+mv))}
+   out.push(`text ${x.toFixed(1)} ${y.toFixed(1)} ${z.toFixed(1)} ${words}`+mv);last={raw:a[1],x,y,b,has,at};continue}
+  else out.push(s+mv);last=null}
+ return out};
+
+window.MAKER={K,AREAS,inventPrompt,checkPrompt,drawPrompt,duelPrompt,cleanDuel,okIdea,cleanFrames,neat,str};}

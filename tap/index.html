@@ -162,7 +162,8 @@ try{voice=localStorage.getItem('lt-voice')!=='off'}catch{}
 // The same drawing words as Lumen, so the pictures here are the pictures that get posted.
 const COL={ink:'#10223a',sky:'#4fb3e8',hot:'#ff7a1a',white:'#ffffff',grey:'#94a9ba',green:'#6cc47c',sand:'#e0bd86',red:'#e8433f',gold:'#ffd84d'},col=c=>COL[c]||COL.ink,num=x=>Math.max(-60,Math.min(300,Number(x)||0));
 const WHO=['dreamer','builder','guardian','breezy','cop','contrarian'];
-const chibi=(w,x,y,s)=>{const f=s/266,left=x>120&&s<45||x>240;return `<g transform="translate(${x} ${y}) scale(${left?-f:f} ${f}) translate(-149 -109)">${K.helpers[w]}</g><g transform="translate(${x+(left?-1:1)*s*.46} ${y-s*.36}) scale(${s*.013})">${K.sign[WHO.indexOf(w)]}</g>`};
+// Breezy keeps his surfboard on his right, so his sun sits at his top left, clear of his hair and the board.
+const chibi=(w,x,y,s)=>{const f=s/266,b=w==='breezy',left=!b&&(x>120&&s<45||x>240),side=b||left?-1:1;return `<g transform="translate(${x} ${y}) scale(${left?-f:f} ${f}) translate(-149 -109)">${K.helpers[w]}</g><g transform="translate(${x+side*s*(b?.52:.46)} ${y-s*(b?.46:.36)}) scale(${s*.013})">${K.sign[WHO.indexOf(w)]}</g>`};
 const shape=s=>{const[k,...a]=String(s).split('@')[0].trim().split(/\s+/),n=a.map(num);
  if(k==='rect')return `<rect x="${n[0]}" y="${n[1]}" width="${Math.max(0,n[2])}" height="${Math.max(0,n[3])}" rx="${Math.max(0,n[4])}" fill="${col(a[5])}"/>`;
  if(k==='circle')return `<circle cx="${n[0]}" cy="${n[1]}" r="${Math.max(0,n[2])}" fill="${col(a[3])}"/>`;
@@ -290,7 +291,7 @@ const neat=(shapes,starts,moves)=>{const out=[],solid=[];let last=null;
  for(const raw of shapes){const s=String(raw).split('@')[0].trim(),a=s.split(/\s+/),k=a[0],i=String(raw).indexOf('@'),mv=moves&&i>0?' '+String(raw).slice(i):'';
   if(k==='rect'){const[x,y,w,h]=a.slice(1,5).map(num);if(w<200)solid.push({x,y,w,h,c:a[6]});out.push(s+mv)}
   else if(k==='circle'){const[x,y,q]=a.slice(1,4).map(num);solid.push({x:x-q,y:y-q,w:2*q,h:2*q,c:a[4],round:true});out.push(s+mv)}
-  else if(k==='who'){const z=Math.max(24,Math.min(60,num(a[4])||36)),m=z*.62,x=Math.max(m,Math.min(240-m,num(a[2]))),y=Math.max(z*.6,Math.min(158-z*.5,num(a[3])));out.push(`who ${a[1]} ${x} ${y} ${z}`+mv)}
+  else if(k==='who'){const z=Math.max(24,Math.min(60,num(a[4])||36)),m=z*(a[1]==='breezy'?.74:.62),x=Math.max(m,Math.min(240-m,num(a[2]))),y=Math.max(z*.6,Math.min(158-z*.5,num(a[3])));out.push(`who ${a[1]} ${x} ${y} ${z}`+mv)}
   else if(k==='text'){const words=a.slice(4).join(' ').slice(0,24);let z=Math.max(11,Math.min(24,num(a[3])||12));if(words.length*z*.58>228)z=Math.max(11,228/(words.length*.58));
    const w=words.length*z*.58;let x=num(a[1])+(starts?w/2:0),y=Math.max(z,Math.min(154,num(a[2])));
    const mid=y-z*.35,home=solid.filter(b=>x>=b.x-2&&x<=b.x+b.w+2&&mid>=b.y&&mid<=b.y+b.h).pop();

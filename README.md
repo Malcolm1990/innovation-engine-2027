@@ -8,7 +8,7 @@
 - **Plug** creates from Spark's upgrades. Every invention is his idea. He couldn't do it without Spark.
 - **Play** takes Plug's inventions to market. He finds a buyer, a price and a cheap test, and makes a shop page.
 
-The three are equal partners. On the page, nothing runs until somebody asks for it. A separate [daily task](instagram/README.md) also makes new inventions every morning.
+The three are equal partners. On the page, nothing runs until somebody asks for it. There is also a free [website](site/README.md) where anyone can try it. A separate [daily task](instagram/README.md) also makes new inventions every morning.
 
 ## Spark's little helpers
 
