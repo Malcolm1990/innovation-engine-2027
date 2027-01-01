@@ -163,16 +163,15 @@ footer{background:var(--ink);color:#fff;padding:26px max(20px,calc(50vw - 600px)
 <style>
 #wear{background:var(--sky);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
 #wear{overflow:clip}#wear>div{position:relative;z-index:1}#wear .row{justify-content:flex-start}#wear p{margin:16px 0 22px;max-width:30em}
-#wear #credit{font-size:15px;margin:18px 0 0}#coat{width:100%;max-width:460px;justify-self:center;position:relative}
-#coat svg{display:block;width:100%;overflow:visible}#coatpic{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 16px 14px #10223a59)}
-#coat .glow{animation:turn 40s linear infinite;transform-origin:200px 210px}
-#goods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:18px;max-width:560px}#goods button{flex-direction:column;gap:4px;padding:8px 2px;font-size:16px;min-height:104px}#goods img{width:100%;height:62px;object-fit:contain;display:block}#goods button[aria-pressed=true]{background:var(--sun)}@media(max-width:430px){#goods{gap:6px}#goods button{font-size:14px}}
+#wear #credit{font-size:15px;margin:18px 0 0}#coat{width:100%;max-width:480px;aspect-ratio:400/420;justify-self:center;position:relative;border:4px solid var(--ink);border-radius:24px;overflow:hidden;background:radial-gradient(circle at 50% 42%,#ffe9b466,#ffe9b41f 48%,#0000 75%),url(stock/wall.jpg) center/cover #22262b}
+#coatpic{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 14px 12px #000a)}
+#goods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:18px;max-width:480px}#goods button{flex-direction:column;gap:4px;padding:8px 2px;font-size:16px;min-height:104px}#goods img{width:100%;height:62px;object-fit:contain;display:block}#goods button[aria-pressed=true]{background:var(--sun)}@media(max-width:430px){#goods{gap:6px}#goods button{font-size:14px}}
 #huesh{font-size:22px;margin:0 0 12px}#hues{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:24px}#hues button{gap:10px;font-size:17px;min-height:52px;padding:8px 18px 8px 10px}#hues i{width:32px;height:32px;border-radius:50%;border:3px solid var(--ink)}#hues button[aria-pressed=true]{background:var(--sun)}
 #hprice{font:700 30px/1.1 Outfit,system-ui,sans-serif;margin:0 0 14px!important}
 @media(max-width:860px){#wear{grid-template-columns:1fr}#coat{order:-1;max-width:340px}}
 </style>
-<section id="wear" class="band"><div><h2>Wear the light</h2><p>Lumen clothes, in every color of the rainbow. Pick something, then pick your color.</p><div id="goods" role="group" aria-label="What to wear"></div><h3 id="huesh">Available colors</h3><div id="hues" role="group" aria-labelledby="huesh"></div><p id="hprice"></p><div class="row"><a class="btn go" id="hbuy" target="_blank" rel="noopener"></a></div><p id="credit">Stock photos for now, with our colors and name added. From Unsplash, by <a href="https://unsplash.com/@mediamodifier" target="_blank" rel="noopener">Mediamodifier</a>, <a href="https://unsplash.com/@uyk" target="_blank" rel="noopener">Haryo Setyadi</a>, <a href="https://unsplash.com/@sonu_kmr" target="_blank" rel="noopener">Sonu Kumar</a>, <a href="https://unsplash.com/@kerimayar" target="_blank" rel="noopener">Kerim Ayar</a> and <a href="https://unsplash.com/@mockupgraphics" target="_blank" rel="noopener">Mockup Graphics</a>.</p></div>
-<div id="coat"><svg viewBox="0 0 400 420" aria-hidden="true"></svg><img id="coatpic" alt="" loading="lazy" width="900" height="945"></div></section>
+<section id="wear" class="band"><div><h2>Wear the light</h2><p>Lumen streetwear, in every color of the rainbow. Pick something, then pick your color.</p><div id="goods" role="group" aria-label="What to wear"></div><h3 id="huesh">Available colors</h3><div id="hues" role="group" aria-labelledby="huesh"></div><p id="hprice"></p><div class="row"><a class="btn go" id="hbuy" target="_blank" rel="noopener"></a></div><p id="credit">Stock photos for now, with our colors and name added. From Unsplash, by <a href="https://unsplash.com/@mediamodifier" target="_blank" rel="noopener">Mediamodifier</a>, <a href="https://unsplash.com/@uyk" target="_blank" rel="noopener">Haryo Setyadi</a>, <a href="https://unsplash.com/@enginakyurt" target="_blank" rel="noopener">engin akyurt</a>, <a href="https://unsplash.com/@personal_graphic" target="_blank" rel="noopener">personalgraphic.com</a>, <a href="https://unsplash.com/@norlond" target="_blank" rel="noopener">Norlond</a>, <a href="https://unsplash.com/@anevans" target="_blank" rel="noopener">Anna Evans</a> and <a href="https://unsplash.com/@nordwood" target="_blank" rel="noopener">NordWood Themes</a>.</p></div>
+<div id="coat"><img id="coatpic" alt="" loading="lazy" width="900" height="945"></div></section>
 <footer><b class="logo">Lumen</b><a href="https://www.instagram.com/exp0sure_/" target="_blank" rel="noopener">Instagram: exp0sure_</a><a href="#top">Back to the light</a></footer>
 <style>
 #stage{position:fixed;inset:0;z-index:25;background:#10223ae6;display:grid;place-items:center;overflow:auto;padding:16px 16px 128px}
@@ -339,16 +338,15 @@ $('gets').innerHTML=[[I('<rect x="6" y="14" width="60" height="44" rx="9" fill="
 
 
 // ---- The clothes. Give an item a price and a link when there is a store to buy it from. ----
-const SHOP={hoodie:{price:'',link:''},shirt:{price:'',link:''},cap:{price:'',link:''},beanie:{price:'',link:''},socks:{price:'',link:''}}; // e.g. price:'$45', link:'https://your-store.com/hoodie'
+const SHOP={hoodie:{price:'',link:''},shirt:{price:'',link:''},pants:{price:'',link:''},cap:{price:'',link:''},beanie:{price:'',link:''},socks:{price:'',link:''}}; // e.g. price:'$45', link:'https://your-store.com/hoodie'
 // The rainbow, in order. Each one: picture name, label, dot color, who talks, what they say.
 const HUES=[['spark','Red','#e0302e','spark','Red! The color of a really good idea.'],['builder','Orange','#f47a16','builder','Orange, like me. You’ll be easy to spot.'],['lamp','Yellow','#ffe312','play','Yellow! You’ll look like a million dollars.'],['breezy','Green','#2fa556','breezy','Green. Nice and easy, mate.'],['plug','Blue','#2563dc','plug','Blue. Very handsome, if I say so myself.'],['contrarian','Indigo','#38249a','contrarian','Everyone calls it blue. I disagree. It’s indigo.'],['dreamer','Violet','#a565f0','dreamer','Violet! What if you never took it off?']];
-const GOODS=[['hoodie','Hoodie'],['shirt','T-shirt'],['cap','Cap'],['beanie','Beanie'],['socks','Socks']];
+const GOODS=[['hoodie','Hoodie'],['shirt','T-shirt'],['pants','Sweatpants'],['cap','Cap'],['beanie','Beanie'],['socks','Socks']];
 // Stock photos for now. Lumen's own pictures, with fronts and backs, are still in wear/.
 const photo=(id,view)=>`stock/${id}-${HUES[hue][0]}-${view}.webp`;
 let hue=0,good=0;
 const coat=()=>{const n=HUES[hue][1],[id,name]=GOODS[good];
- const rays=Array.from({length:12},(_,i)=>{const a=i*Math.PI/6,q=.13,P=x=>`${(200+290*Math.cos(x)).toFixed(0)},${(210+290*Math.sin(x)).toFixed(0)}`;return `<polygon points="200,210 ${P(a-q)} ${P(a+q)}" fill="#ffe88a" opacity=".55"/>`}).join('');
- $('coat').firstElementChild.innerHTML=`<g class="glow">${rays}</g>`;$('coatpic').src=photo(id,'front');
+ $('coatpic').src=photo(id,'front');
  $('coatpic').alt=`${name}, ${n}`;
  [...$('goods').children].forEach((b,i)=>{b.setAttribute('aria-pressed',i===good);b.firstElementChild.src=photo(GOODS[i][0],'small')});[...$('hues').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===hue));
  const sell=SHOP[id],open=/^https:\/\//.test(sell.link)&&sell.price;$('hprice').textContent=open?sell.price:'Coming soon';$('hbuy').textContent=open?'Buy it':'Hear when they’re out';$('hbuy').href=open?sell.link:'https://www.instagram.com/exp0sure_/'};
