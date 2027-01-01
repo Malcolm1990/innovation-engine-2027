@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;600&display=swap">
 <style>
-:root{--ink:#10223a;--sky:#4fb3e8;--cream:#fff6dc;--hot:#ff7a1a;--sun:#ffd84d;--pale:#e3f3fc}
+:root{--ink:#10223a;--sky:#4fb3e8;--cream:#fff6dc;--hot:#ff7a1a;--sun:#ffd84d;--go:#6cc47c;--pale:#e3f3fc}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--cream);color:var(--ink);color-scheme:light;font:18px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -62,7 +62,7 @@ body.lit #bulb{background:var(--sun)}@keyframes breathe{50%{transform:scale(1.05
 <div><h1>New app ideas, at the press of a light</h1>
 <p>Lumen invents apps that save people time. It looks for real products that already do the same thing, then shows you each idea in moving pictures, with sound. It’s free.</p>
 <div class="row"><button class="go" id="press">Turn on the light</button><button id="tour">Hear the 1-minute tour</button></div></div>
-<div id="lamp"><i id="rays" aria-hidden="true"></i><button id="bulb" aria-label="Turn on the light and see an idea"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="ray" stroke="#fff" stroke-width="7" stroke-linecap="round"><path d="M50 -14V-4M4 6L11 13M96 6L89 13M-14 44H-4M104 44H114"/></g><path class="glass" d="M35 70Q35 60 27 52A31 31 0 1 1 73 52Q65 60 65 70Z" stroke="#10223a" stroke-width="6" stroke-linejoin="round"/><path class="wire" d="M42 68V50L50 41L58 50V68" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 78H64M40 88H60" stroke="#10223a" stroke-width="7" stroke-linecap="round"/></svg></button></div>
+<div id="lamp"><i id="rays" aria-hidden="true"></i><button id="bulb" aria-label="Turn on the light"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="ray" stroke="#fff" stroke-width="7" stroke-linecap="round"><path d="M50 -14V-4M4 6L11 13M96 6L89 13M-14 44H-4M104 44H114"/></g><path class="glass" d="M35 70Q35 60 27 52A31 31 0 1 1 73 52Q65 60 65 70Z" stroke="#10223a" stroke-width="6" stroke-linejoin="round"/><path class="wire" d="M42 68V50L50 41L58 50V68" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 78H64M40 88H60" stroke="#10223a" stroke-width="7" stroke-linecap="round"/></svg></button></div>
 <div id="trio"></div>
 </header>
 
@@ -70,7 +70,8 @@ body.lit #bulb{background:var(--sun)}@keyframes breathe{50%{transform:scale(1.05
 #ideas{background:var(--cream)}
 #ideas .sub{margin:14px 0 26px;max-width:38em}
 #maker{background:var(--sky);border:6px solid var(--ink);border-radius:30px;padding:clamp(18px,3vw,28px);margin-bottom:26px;display:grid;gap:16px;justify-items:center;text-align:center}
-#make{background:var(--hot);font-size:clamp(22px,3vw,28px);min-height:76px;padding-inline:36px;border-width:5px}
+#make,#snew{background:var(--go)}
+#make{font-size:clamp(22px,3vw,28px);min-height:76px;padding-inline:36px;border-width:5px}
 #lamps{list-style:none;margin:0;padding:0;width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}#lamps[hidden]{display:none}
 #lamps li{background:#8fc9e8;border:4px solid var(--ink);border-radius:20px;padding:14px;transition:background .4s}#lamps li.now{background:#fff}#lamps li.done{background:var(--sun)}#lamps svg{width:70px;height:70px;overflow:visible}#lamps li.now svg{animation:hop .5s ease-in-out infinite alternate}#lamps p{font:600 17px/1.25 Outfit,system-ui,sans-serif;overflow-wrap:anywhere}
 @media(max-width:600px){#lamps{grid-template-columns:1fr}#lamps li{display:grid;grid-template-columns:60px minmax(0,1fr);gap:12px;align-items:center;text-align:left;padding:8px 14px}#lamps svg{width:54px;height:54px}}
@@ -92,7 +93,7 @@ body.lit #bulb{background:var(--sun)}@keyframes breathe{50%{transform:scale(1.05
 <section id="ideas" class="band">
 <h2>See a real one</h2>
 <p class="sub">Pick one and it plays, out loud. Or have Lumen invent a new one while you watch.</p>
-<div id="maker"><button id="make">Invent a brand-new one</button><ol id="lamps" hidden><li data-k="spark"><svg aria-hidden="true"></svg><p></p></li><li data-k="plug"><svg aria-hidden="true"></svg><p></p></li><li data-k="cop"><svg aria-hidden="true"></svg><p></p></li></ol><p id="mnote" role="status">Takes a minute or two. You need to be signed in to Claude.</p></div>
+<div id="maker"><button id="make">Invent</button><p>Takes a minute or two. You need to be signed in to Claude.</p></div>
 <div id="tabs" role="group" aria-label="Pick an idea"></div>
 <div class="show"><div><button class="film" id="film"><svg id="pic" viewBox="0 0 240 160" aria-hidden="true"></svg><span id="cap"></span></button><div class="dots" id="dots" aria-hidden="true"></div><div class="row" style="justify-content:center"><button class="go" id="listen">Play it out loud</button><button id="nexti">Next idea</button></div></div>
 <div><h3 id="iname"></h3><p class="pitch" id="ipitch"></p><p id="diff"><b>How it’s different</b><span></span></p>
@@ -171,6 +172,19 @@ footer{background:var(--ink);color:#fff;padding:26px max(20px,calc(50vw - 600px)
 <section id="wear" class="band"><div><h2>Wear the light</h2><p>Lumen clothes, in the crew’s colors. Pick something, pick whose side you’re on, and tap the picture to turn it around.</p><div id="goods" role="group" aria-label="What to wear"></div><div id="hues" role="group" aria-label="Color"></div><p id="hprice"></p><div class="row"><a class="btn go" id="hbuy" target="_blank" rel="noopener"></a><button id="turn">See the back</button></div></div>
 <button id="coat"><svg viewBox="0 0 400 420" aria-hidden="true"></svg></button></section>
 <footer><b>Lumen</b><a href="https://www.instagram.com/exp0sure_/" target="_blank" rel="noopener">Instagram: exp0sure_</a><a href="#top">Back to the light</a></footer>
+<style>
+#stage{position:fixed;inset:0;z-index:25;background:#10223ae6;display:grid;place-items:center;overflow:auto;padding:16px 16px 128px}
+#stage .box{position:relative;width:min(680px,100%);background:var(--sky);border:6px solid var(--ink);border-radius:30px;padding:clamp(16px,3vw,26px);display:grid;gap:14px;justify-items:center;text-align:center;animation:arrive .35s cubic-bezier(.2,1.5,.4,1)}
+@keyframes arrive{from{opacity:0;transform:scale(.8)}}
+#stage h2{font-size:clamp(28px,4.4vw,40px);padding-inline:52px;outline:0}
+#sclose{position:absolute;top:12px;right:12px;width:48px;min-height:48px;padding:0;border-radius:50%;font-size:26px}
+#sfilm{max-width:calc((100vh - 480px)*1.5);min-width:min(100%,300px)}#sfilm span{min-height:76px;font-size:clamp(17px,2.2vw,22px)}
+#stage .row{justify-content:center}
+</style>
+<div id="stage" role="dialog" aria-modal="true" aria-labelledby="sname" hidden><div class="box"><button id="sclose" aria-label="Close">×</button><h2 id="sname" tabindex="-1"></h2>
+<ol id="lamps" hidden><li data-k="spark"><svg aria-hidden="true"></svg><p></p></li><li data-k="plug"><svg aria-hidden="true"></svg><p></p></li><li data-k="cop"><svg aria-hidden="true"></svg><p></p></li></ol>
+<button class="film" id="sfilm"><svg id="spic" viewBox="0 0 240 160" aria-hidden="true"></svg><span id="scap"></span></button><p id="mnote" role="status"></p>
+<div class="row"><button class="go" id="snew"></button><button id="sready">Show me a ready-made one</button><button id="splay">Play it again</button><button id="smore">Read more</button></div></div></div>
 <div id="talk" hidden><svg aria-hidden="true"></svg><div><b></b><p role="status"></p></div><button id="hush">Stop</button></div>
 
 <script src="cast.js"></script><script src="maker.js"></script>
@@ -202,7 +216,15 @@ const line=async(k,t)=>{const me=quiet();await speak(k,t,me);if(me===run)quiet()
 // ---- The scene behind the lamp ----
 {const house=(x,y,w,h,c,r)=>`<g stroke="#10223a" stroke-width="5" stroke-linejoin="round"><path d="M${x} ${y}h${w}v${h}h-${w}z" fill="${c}"/><path d="M${x-8} ${y}L${x+w/2} ${y-r}L${x+w+8} ${y}z" fill="#10223a"/></g><rect class="win" x="${x+w*.18}" y="${y+14}" width="${w*.24}" height="${w*.26}" rx="3"/><rect class="win" x="${x+w*.58}" y="${y+14}" width="${w*.24}" height="${w*.26}" rx="3"/>`;
 $('land').innerHTML=`<path d="M0 120Q240 40 520 104T1040 84T1440 110V270H0Z" fill="#7cc7ee"/><path d="M0 160Q300 90 640 150T1440 130V270H0Z" fill="#8bd39a"/>${house(120,128,64,70,'#fff6dc',34)}${house(212,140,52,60,'#ff9a4d',28)}${house(296,122,70,80,'#e3f3fc',38)}${house(420,142,56,60,'#ffd84d',30)}${house(540,136,66,66,'#fff6dc',34)}${house(660,146,50,56,'#ff9a4d',26)}<path d="M0 196Q360 150 760 190T1440 176V270H0Z" fill="#5cb872"/><path class="night" d="M0 120Q240 40 520 104T1040 84T1440 110V270H0Z" fill="#0e2c48" opacity=".62"/><g>${[[120,64,128],[212,52,140],[296,70,122],[420,56,142],[540,66,136],[660,50,146]].map(([x,w,y])=>[.18,.58].map(q=>`<rect class="win" x="${x+w*q}" y="${y+14}" width="${w*.24}" height="${w*.26}" rx="3"/>`).join('')).join('')}</g>`}
-const lit=()=>{if(document.body.classList.contains('lit'))return;document.body.classList.add('lit');$('press').textContent='Show me an idea';$('bulb').setAttribute('aria-label','Show me an idea');cue('light')};
+const lit=()=>{if(document.body.classList.contains('lit'))return;document.body.classList.add('lit');$('press').textContent='Invent a new idea';$('bulb').setAttribute('aria-label','Invent a new idea');cue('light')};
+// The pop-up where an idea is made and played. The page underneath stays exactly where the visitor left it.
+let from=null;const staged=()=>!$('stage').hidden;
+const stage=(mode,title,note='')=>{
+ if(!staged()){from=document.activeElement;$('stage').hidden=false;document.documentElement.style.overflow='hidden';document.querySelectorAll('body>nav,body>header,body>section,body>footer').forEach(x=>x.inert=true)}
+ $('sname').textContent=title;$('mnote').textContent=note;$('mnote').hidden=!note;$('lamps').hidden=mode!=='work';$('sfilm').hidden=mode!=='show';
+ $('snew').hidden=mode==='work';$('snew').textContent=mode==='show'?'Invent':'Try again';$('sready').hidden=mode!=='oops';$('splay').hidden=$('smore').hidden=mode!=='show';
+ $('stage').scrollTop=0;$('sname').focus({preventScroll:true})};
+const unstage=()=>{if(!staged())return;job?.abort();job=null;quiet();$('stage').hidden=true;document.documentElement.style.overflow='';document.querySelectorAll('[inert]').forEach(x=>x.inert=false);from?.focus?.({preventScroll:true})};
 const go=el=>el.scrollIntoView({behavior:still()?'auto':'smooth',block:el.offsetHeight>innerHeight-90?'start':'center'});
 
 // ---- The ideas, drawn with the same drawing words Lumen uses ----
@@ -219,36 +241,44 @@ const shape=s=>{const[k,...a]=String(s).split('@')[0].trim().split(/\s+/),n=a.ma
 const settle=s=>{const c=String(s).split('@').slice(1).map(x=>x.trim().split(/\s+/));if(c.some(q=>q[0]==='hide'))return '';let x=0,y=0;for(const q of c)if(q[0]==='to'){x+=num(q[1]);y+=num(q[2])}return `<g transform="translate(${x} ${y})">${shape(s)}</g>`};
 const draw=(svg,S,play)=>{if(!play||still()){svg.innerHTML=S.map(settle).join('');return}svg.innerHTML=S.map(x=>`<g>${shape(x)}</g>`).join('');[...svg.children].forEach((g,i)=>{const t=x=>Math.max(0,Math.min(7,(Number(x)||0)*.7))*1000;for(const c of String(S[i]).split('@').slice(1)){const q=c.trim().split(/\s+/),k=q[0];try{if(k==='from'||k==='to'){const a=t(q[3]),b=Math.max(a+200,t(q[4])),off=`translate(${num(q[1])}px,${num(q[2])}px)`,o='translate(0px,0px)';g.animate([{transform:k==='from'?off:o},{transform:k==='from'?o:off}],{delay:a,duration:b-a,easing:'ease-in-out',fill:'both',composite:'add'})}if(k==='show')g.animate([{opacity:0},{opacity:1}],{delay:t(q[1]),duration:250,fill:'both'});if(k==='hide')g.animate([{opacity:1},{opacity:0}],{delay:t(q[1]),duration:250,fill:'forwards'})}catch{}}})};
 let at=0,fr=0;const D=()=>IDEAS[at];
-const frame=(n,play)=>{fr=n;const f=D().view.frames[n];draw($('pic'),f.shapes,play);$('cap').textContent=f.cap;$('film').setAttribute('aria-label',f.cap+' Tap for the next picture');$('dots').innerHTML=D().view.frames.map((_,i)=>`<i class="${i===n?'on':''}"></i>`).join('')};
+const frame=(n,play)=>{fr=n;const f=D().view.frames[n];for(const[p,c]of[['pic','cap'],['spic','scap']]){draw($(p),f.shapes,play);$(c).textContent=f.cap}$('sfilm').setAttribute('aria-label',f.cap+' Tap for the next picture');$('film').setAttribute('aria-label',f.cap+' Tap for the next picture');$('dots').innerHTML=D().view.frames.map((_,i)=>`<i class="${i===n?'on':''}"></i>`).join('')};
 const pick=(i,play)=>{at=(i+IDEAS.length)%IDEAS.length;const d=D();[...$('tabs').children].forEach((b,n)=>b.setAttribute('aria-pressed',n===at));$('iname').textContent=d.name;$('ipitch').textContent=d.pitch;const v=d.rival;$('diff').querySelector('b').textContent=v?.found?'How it’s different':'Has it been made?';$('diff').querySelector('span').textContent=v?.found?v.diff:v?'Copy Cop searched and found nothing like it. He can miss things.':'Copy Cop could not check this one.';$('duel').hidden=!d.duel||!v?.found;extras();if(!$('duel').hidden)for(const k of['them','ours']){const f=$('duel').querySelector('.'+k);draw(f.querySelector('svg'),d.duel[k],false);f.querySelector('figcaption').textContent=k==='ours'?d.name:d.rival.name.replace(/\s*\(.*\)/,'')}frame(0,play)};
 const tell=async me=>{const d=D();$('listen').textContent='Stop';if(!await speak('plug',`${d.name}. ${d.pitch}`,me))return false;
  for(let i=0;i<d.view.frames.length;i++){cue('flip');frame(i,true);if(!await speak('spark',d.view.frames[i].cap,me))return false}
  let side='them';if(!d.rival?.found||!d.duel)return speak('cop',$('diff').querySelector('span').textContent,me);
- for(const s of(d.rival.diff.match(/[^.!?]+[.!?]+["'”’)]*|[^.!?]+$/g)||[])){const t=s.trim();side=/\bours?\b/i.test(t)||t.includes(d.name)?'ours':t.toLowerCase().includes(d.rival.name.toLowerCase())?'them':side;if($('duel').dataset.on!==side){$('duel').dataset.on=side;draw($('duel').querySelector(`.${side} svg`),d.duel[side],true);cue(side==='ours'?'ours':'flip')}if(!await speak(side==='ours'?'plug':'cop',t,me))return false}
- return true};
+ for(const s of(d.rival.diff.match(/[^.!?]+[.!?]+["'”’)]*|[^.!?]+$/g)||[])){const t=s.trim();side=/\bours?\b/i.test(t)||t.includes(d.name)?'ours':t.toLowerCase().includes(d.rival.name.toLowerCase())?'them':side;if($('duel').dataset.on!==side){$('duel').dataset.on=side;draw($('duel').querySelector(`.${side} svg`),d.duel[side],true);draw($('spic'),d.duel[side],true);cue(side==='ours'?'ours':'flip')}$('scap').textContent=t;if(!await speak(side==='ours'?'plug':'cop',t,me))return false}
+ frame(d.view.frames.length-1,true);return true};
 const playIdea=async()=>{const me=quiet();if(await tell(me))quiet()};
 const tabs=()=>{$('tabs').innerHTML=IDEAS.map((d,i)=>`<button data-i="${i}">${esc(d.name)}</button>`).join('')};
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pick(+b.dataset.i,true);playIdea()}});
 $('film').addEventListener('click',()=>{quiet();cue('flip');fr+1<D().view.frames.length?frame(fr+1,true):pick(at+1,true)});
 $('listen').addEventListener('click',()=>$('listen').textContent==='Stop'?quiet():playIdea());$('nexti').addEventListener('click',()=>{pick(at+1,true);playIdea()});
-let shown=false;const reveal=async()=>{const first=!document.body.classList.contains('lit');const me=quiet();lit();if(first)await wait(still()?0:1300);if(me!==run)return;if(shown)pick(at+1,true);shown=true;go($('film'));await wait(still()?0:700);if(me!==run)return;if(await tell(me))quiet()};
-for(const i of['press','bulb','again'])$(i).addEventListener('click',reveal);
+// A ready-made idea, in the pop-up.
+let shown=false;const readyMade=note=>{lit();pick(shown?at+1:at,true);shown=true;stage('show',D().name,note);playIdea()};
+for(const i of['press','bulb'])$(i).addEventListener('click',()=>document.body.classList.contains('lit')?invent():lit());
+$('again').addEventListener('click',()=>readyMade());$('sready').addEventListener('click',()=>readyMade());
+$('snew').addEventListener('click',()=>invent());$('splay').addEventListener('click',playIdea);
+$('sfilm').addEventListener('click',()=>{quiet();cue('flip');frame((fr+1)%D().view.frames.length,true)});
+$('sclose').addEventListener('click',()=>{unstage();cue('bye')});$('smore').addEventListener('click',()=>{unstage();go($('film'))});
+addEventListener('keydown',e=>{if(e.key==='Escape')unstage()});
 
+// Suns start out yellow. Ideas drawn before that rule had orange ones, so an orange ball up in a corner of the sky turns yellow.
+const sunny=d=>{if(!(d.born<1798755600000))return d;const g=S=>Array.isArray(S)?S.map(s=>{const m=/^circle (\d+) (\d+) (\d+) hot\b/.exec(s);return m&&m[2]<=45&&m[3]>=12&&m[3]<=22&&(m[1]>=165||m[1]<=75)?s.replace(' hot',' gold'):s}):S;return{...d,view:{...d.view,frames:d.view.frames.map(f=>({...f,shapes:g(f.shapes)}))},...(d.duel?{duel:{them:g(d.duel.them),ours:g(d.duel.ours)}}:{})}};
 // ---- Inventing: Spark's way to think, Plug's idea, Copy Cop's search, then the drawing ----
 const M=MAKER,any=a=>a[Math.floor(Math.random()*a.length)];let sample,job=null;
 const keep=()=>{try{localStorage.setItem('lumen-made',JSON.stringify(IDEAS.filter(d=>d.mine).slice(0,12)))}catch{}};
-try{const old=JSON.parse(localStorage.getItem('lumen-made')||'[]');if(Array.isArray(old))IDEAS.unshift(...old.filter(d=>d&&d.name&&d.view?.frames?.length===4))}catch{}
+try{const old=JSON.parse(localStorage.getItem('lumen-made')||'[]');if(Array.isArray(old))IDEAS.unshift(...old.filter(d=>d&&d.name&&d.view?.frames?.length===4).map(sunny))}catch{}
 const lamp=(n,c,t)=>{const l=$('lamps').children[n];if(c==='done'&&l.className!=='done')cue('step');l.className=c;if(t!=null)l.querySelector('p').textContent=t};
 const ask=async(q,o,ok)=>{for(let i=0;;i++){const v=await sample.json(q,{cache:false,...o});if(ok(v))return v;if(i)throw{code:'bad_answer'}}};
 const WHY={not_granted:'To invent a new one, Claude needs your OK first. Press again and say yes.',rate_limited:'You’ve used up your Claude for now. Try again later.',all_taken:'Three ideas in a row already existed, so Copy Cop threw them out. Press again!'};
 const ready=async()=>{for(let i=0;i<12&&sample===undefined;i++)await wait(300);return sample};
 const invent=async()=>{
- if(job){job.abort();return}
- lit();quiet();go($('maker'));$('mnote').textContent='Waking up.';
- const my=job=new AbortController(),signal=my.signal,stop=()=>{if(signal.aborted)throw{code:'stopped'}};$('make').textContent='Stop';
+ if(job)return;
+ lit();quiet();stage('work','Inventing something new','Waking up.');[...$('lamps').children].forEach((l,i)=>{lamp(i,'',['Finding a way to think','Waiting','Waiting'][i]);face(l.querySelector('svg'),l.dataset.k)});
+ const my=job=new AbortController(),signal=my.signal,stop=()=>{if(signal.aborted)throw{code:'stopped'}};
  try{
-  if(!await ready()){$('mnote').textContent='New ideas need Claude, so sign in to Claude and open this page again. Until then, all six ideas below are yours to play.';return}
-  stop();$('mnote').textContent='This takes a minute or two.';$('lamps').hidden=false;[...$('lamps').children].forEach((l,i)=>{lamp(i,'',['Finding a way to think','Waiting','Waiting'][i]);face(l.querySelector('svg'),l.dataset.k)});
+  const can=await ready();stop();if(!can){readyMade('Brand-new ideas need you to be signed in to Claude. Here’s one Lumen made earlier.');return}
+  lamp(0,'now');$('mnote').textContent='This takes a minute or two.';
   const seen=[...M.K.made,...IDEAS.map(d=>`${d.name}: ${d.pitch.slice(0,90)}`)];let p=null,rival=null;
   for(let t=0;t<3&&!p;t++){
    const up=any(M.K.upgrades),area=any(M.AREAS);lamp(0,'done',up.name);lamp(1,'now',t?'Trying a different idea':'Thinking hard');lamp(2,'','Waiting');line('spark',t?'Here’s another way to think.':`I pick ${up.name}.`);
@@ -262,11 +292,11 @@ const invent=async()=>{
   if(!p)throw{code:'all_taken'};
   lamp(2,'done',rival?.found?'It’s different enough':rival?'Nothing like it found':'Could not check');lamp(1,'now',`Drawing ${p.name}`);if(rival)line('cop',rival.found?'I checked. Ours is different.':'I checked. I found nothing like it.');
   const[drawn,duel]=await Promise.all([ask(M.drawPrompt(p),{signal},v=>!!M.cleanFrames(v)),rival?.found?sample.json(M.duelPrompt(p,rival),{signal,cache:false}).then(M.cleanDuel).catch(()=>null):null]);stop();
-  const d={...p,mine:1,born:Date.now(),rival,duel,view:{frames:M.cleanFrames(drawn).map(f=>({...f,shapes:M.neat(f.shapes,false)}))}};
-  IDEAS.unshift(d);keep();tabs();pick(0,true);cue('light');$('mnote').textContent=`${d.name} is ready!`;$('lamps').hidden=true;shown=true;go($('film'));playIdea()
- }catch(e){$('lamps').hidden=true;quiet();$('mnote').textContent=signal.aborted?'Stopped. Press when you want another.':WHY[e?.code]||'That one came out scrambled. Press to try again.'}
- finally{if(job===my)job=null;$('make').textContent=IDEAS[0].mine?'Invent another one':'Invent a brand-new one'}};
-$('make').addEventListener('click',invent);$('make2').addEventListener('click',()=>job?go($('maker')):invent());
+  const d={...p,mine:1,born:Date.now(),rival,duel,view:{frames:M.cleanFrames(drawn).map(f=>({...f,shapes:M.neat(f.shapes,false,true)}))}};
+  IDEAS.unshift(d);keep();tabs();pick(0,true);cue('light');shown=true;stage('show',d.name);playIdea()
+ }catch(e){if(!signal.aborted){quiet();stage('oops','No new idea this time',WHY[e?.code]||'That one came out scrambled. Press to try again.')}}
+ finally{if(job===my)job=null}};
+$('make').addEventListener('click',invent);$('make2').addEventListener('click',invent);
 
 // What's behind the idea, and Play's plan for it.
 const bit=(h,t)=>`<p><b>${esc(h)}</b><br>${esc(t)}</p>`;
@@ -329,13 +359,13 @@ const tour=async()=>{const me=quiet();$('tour').textContent='Stop the tour';lit(
  go($('end'));if(!await speak('play','And it’s all free. Press the button and see one!',me))return;quiet()};
 $('tour').addEventListener('click',()=>$('tour').textContent==='Stop the tour'?quiet():tour());
 $('hush').addEventListener('click',()=>{quiet();cue('bye')});
-for(const e of['wheel','touchmove'])addEventListener(e,()=>{if(!$('talk').hidden)quiet()},{passive:true});
+for(const e of['wheel','touchmove'])addEventListener(e,()=>{if(!$('talk').hidden&&!staged())quiet()},{passive:true});
 const paint=()=>{$('sound').setAttribute('aria-pressed',on);$('sound').querySelector('span').textContent=on?'Sound on':'Sound off';$('waves').setAttribute('d',on?'M16.5 9Q18.5 12 16.5 15M19 6.5Q22.5 12 19 17.5':'M16.5 9.5L21.5 14.5M21.5 9.5L16.5 14.5')};
 $('sound').addEventListener('click',()=>{on=!on;try{localStorage.setItem('lumen-sound',on?'on':'off')}catch{}paint();if(on)cue('ours');else{try{tts?.stop()}catch{}try{speechSynthesis.cancel()}catch{}}});
 document.addEventListener('pointerover',e=>{const b=e.target.closest?.('button,.btn');if(e.pointerType==='mouse'&&b&&!b.contains(e.relatedTarget))cue('grow')});
 document.addEventListener('pointerdown',e=>{if(e.target.closest?.('button,.btn'))cue('down')});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)quiet()});
-tabs();paint();pick(0,false);if(IDEAS[0].mine)$('make').textContent='Invent another one';
+tabs();paint();pick(0,false);
 (window.claude?.use?window.claude.use('sample').catch(()=>null):Promise.resolve(null)).then(x=>{sample=x});
 window.claude?.use?.('tts').then(t=>{tts=t}).catch(()=>{});
 }</script>
