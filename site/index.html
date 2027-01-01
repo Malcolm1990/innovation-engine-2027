@@ -24,11 +24,12 @@ button:hover,.btn:hover{scale:1.05;box-shadow:0 6px 0 var(--ink)}button:active,.
 nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:22px;padding:8px max(16px,calc(50vw - 600px));background:var(--cream);border-bottom:4px solid var(--ink)}
 nav .brand{font:700 26px/1 Outfit,system-ui,sans-serif;text-decoration:none;margin-right:auto;display:flex;flex-direction:column;gap:3px}
 nav .brand small{font:600 13px/1 Inter,system-ui,sans-serif}
+.logo{color:#fff;-webkit-text-stroke:5px #000;paint-order:stroke fill;stroke-linejoin:round;letter-spacing:.05em}nav .logo{font-size:30px;padding-left:2px}
 nav a.l{font-weight:600;text-decoration:none;min-height:44px;display:flex;align-items:center}nav a.l:hover{text-decoration:underline;text-decoration-thickness:4px;text-decoration-color:var(--hot);text-underline-offset:6px}
 #sound{min-height:48px;padding:6px 16px;font-size:17px;gap:8px;white-space:nowrap}#sound svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:760px){nav a.l{display:none}}
 </style>
-<nav><a class="brand" href="#top">Lumen<small>Where ideas light up.</small></a><a class="l" href="#ideas">See ideas</a><a class="l" href="#how">How it works</a><a class="l" href="#free">It’s free</a><a class="l" href="#wear">Clothes</a>
+<nav><a class="brand" href="#top"><span class="logo">Lumen</span><small>Where ideas light up.</small></a><a class="l" href="#ideas">See ideas</a><a class="l" href="#how">How it works</a><a class="l" href="#free">It’s free</a><a class="l" href="#wear">Clothes</a>
 <button id="sound" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500V14.500H8L13 19V5L8 9.500Z"/><path id="waves" d="M16.500 9Q18.500 12 16.500 15M19 6.500Q22.500 12 19 17.500"/></svg><span>Sound on</span></button></nav>
 
 <style>
@@ -162,17 +163,17 @@ footer{background:var(--ink);color:#fff;padding:26px max(20px,calc(50vw - 600px)
 <style>
 #wear{background:var(--sky);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
 #wear{overflow:clip}#wear>div{position:relative;z-index:1}#wear .row{justify-content:flex-start}#wear p{margin:16px 0 22px;max-width:30em}
-#coat{background:none;border:0;padding:0;border-radius:30px;width:100%;max-width:460px;justify-self:center;position:relative}#coat:hover{box-shadow:none;scale:1.04}
-#coat svg{display:block;width:100%;overflow:visible}#coat.spin svg{animation:spin .5s ease-in-out}@keyframes spin{50%{transform:scaleX(.04)}}
+#wear #credit{font-size:15px;margin:18px 0 0}#coat{width:100%;max-width:460px;justify-self:center;position:relative}
+#coat svg{display:block;width:100%;overflow:visible}#coatpic{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 16px 14px #10223a59)}
 #coat .glow{animation:turn 40s linear infinite;transform-origin:200px 210px}
-#goods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:18px;max-width:560px}#goods button{flex-direction:column;gap:4px;padding:8px 2px;font-size:16px;min-height:104px}#goods svg{width:100%;height:58px;display:block}#goods button[aria-pressed=true]{background:var(--sun)}@media(max-width:430px){#goods{gap:6px}#goods button{font-size:14px}}
-#hues{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:24px}#hues button{gap:10px;font-size:17px;min-height:52px;padding:8px 18px 8px 10px}#hues i{width:32px;height:32px;border-radius:50%;border:3px solid var(--ink)}#hues button[aria-pressed=true]{background:var(--sun)}
+#goods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:18px;max-width:560px}#goods button{flex-direction:column;gap:4px;padding:8px 2px;font-size:16px;min-height:104px}#goods img{width:100%;height:62px;object-fit:contain;display:block}#goods button[aria-pressed=true]{background:var(--sun)}@media(max-width:430px){#goods{gap:6px}#goods button{font-size:14px}}
+#huesh{font-size:22px;margin:0 0 12px}#hues{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:24px}#hues button{gap:10px;font-size:17px;min-height:52px;padding:8px 18px 8px 10px}#hues i{width:32px;height:32px;border-radius:50%;border:3px solid var(--ink)}#hues button[aria-pressed=true]{background:var(--sun)}
 #hprice{font:700 30px/1.1 Outfit,system-ui,sans-serif;margin:0 0 14px!important}
 @media(max-width:860px){#wear{grid-template-columns:1fr}#coat{order:-1;max-width:340px}}
 </style>
-<section id="wear" class="band"><div><h2>Wear the light</h2><p>Lumen clothes, in the crew’s colors. Pick something, pick whose side you’re on, and tap the picture to turn it around.</p><div id="goods" role="group" aria-label="What to wear"></div><div id="hues" role="group" aria-label="Color"></div><p id="hprice"></p><div class="row"><a class="btn go" id="hbuy" target="_blank" rel="noopener"></a><button id="turn">See the back</button></div></div>
-<button id="coat"><svg viewBox="0 0 400 420" aria-hidden="true"></svg></button></section>
-<footer><b>Lumen</b><a href="https://www.instagram.com/exp0sure_/" target="_blank" rel="noopener">Instagram: exp0sure_</a><a href="#top">Back to the light</a></footer>
+<section id="wear" class="band"><div><h2>Wear the light</h2><p>Lumen clothes, in every color of the rainbow. Pick something, then pick your color.</p><div id="goods" role="group" aria-label="What to wear"></div><h3 id="huesh">Available colors</h3><div id="hues" role="group" aria-labelledby="huesh"></div><p id="hprice"></p><div class="row"><a class="btn go" id="hbuy" target="_blank" rel="noopener"></a></div><p id="credit">Stock photos for now, with our colors and name added. From Unsplash, by <a href="https://unsplash.com/@mediamodifier" target="_blank" rel="noopener">Mediamodifier</a>, <a href="https://unsplash.com/@uyk" target="_blank" rel="noopener">Haryo Setyadi</a>, <a href="https://unsplash.com/@sonu_kmr" target="_blank" rel="noopener">Sonu Kumar</a>, <a href="https://unsplash.com/@kerimayar" target="_blank" rel="noopener">Kerim Ayar</a> and <a href="https://unsplash.com/@mockupgraphics" target="_blank" rel="noopener">Mockup Graphics</a>.</p></div>
+<div id="coat"><svg viewBox="0 0 400 420" aria-hidden="true"></svg><img id="coatpic" alt="" loading="lazy" width="900" height="945"></div></section>
+<footer><b class="logo">Lumen</b><a href="https://www.instagram.com/exp0sure_/" target="_blank" rel="noopener">Instagram: exp0sure_</a><a href="#top">Back to the light</a></footer>
 <style>
 #stage{position:fixed;inset:0;z-index:25;background:#10223ae6;display:grid;place-items:center;overflow:auto;padding:16px 16px 128px}
 #stage .box{position:relative;width:min(680px,100%);background:var(--sky);border:6px solid var(--ink);border-radius:30px;padding:clamp(16px,3vw,26px);display:grid;gap:14px;justify-items:center;text-align:center;animation:arrive .35s cubic-bezier(.2,1.5,.4,1)}
@@ -339,30 +340,22 @@ $('gets').innerHTML=[[I('<rect x="6" y="14" width="60" height="44" rx="9" fill="
 
 // ---- The clothes. Give an item a price and a link when there is a store to buy it from. ----
 const SHOP={hoodie:{price:'',link:''},shirt:{price:'',link:''},cap:{price:'',link:''},beanie:{price:'',link:''},socks:{price:'',link:''}}; // e.g. price:'$45', link:'https://your-store.com/hoodie'
-const HUES=[['spark','Spark red','#e8433f','#b3282d','#fff6dc','Red! The color of a really good idea.'],['plug','Plug blue','#3566d6','#2347a3','#fff6dc','Blue. Very handsome, if I say so myself.'],['play','Play gold','#ffb52e','#e09a10','#10223a','Gold! You’ll look like a million dollars.'],['dreamer','Dreamer purple','#b184f2','#9466de','#10223a','Purple! What if you never took it off?']];
-const LINE='stroke="#10223a" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"',THIN='fill="none" stroke="#10223a" stroke-width="3" stroke-linecap="round" opacity=".5"';
-const word=(t,x,y,z,ink,more='')=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="Outfit,Inter,sans-serif" font-weight="700" font-size="${z}" fill="${ink}" ${more}>${t}</text>`;
-const lampy=(x,y,z)=>`<g transform="translate(${x} ${y}) scale(${z})"><path d="M35 70Q35 60 27 52A31 31 0 1 1 73 52Q65 60 65 70Z" fill="#ffd84d" ${LINE}/><path d="M42 68V50L50 41L58 50V68" fill="none" stroke="#ff7a1a" stroke-width="4" stroke-linejoin="round"/><path d="M36 82H64" ${LINE}/></g>`;
-const motto=(y,z,ink)=>word('Where ideas',200,y,z,ink)+word('light up.',200,y+z*1.24,z,ink),both=f=>f+`<g transform="translate(400 0) scale(-1 1)">${f}</g>`;
-// Each one takes the color, the darker color, the print color, and whether we're looking at the back.
-const GOODS=[['hoodie','Hoodie',(c,k,i,b)=>both(`<path d="M124 108Q86 120 72 168L36 322L98 338L128 232Z" fill="${c}" ${LINE}/><path d="M36 322L98 338L92 362L30 346Z" fill="${k}" ${LINE}/>`)+`<path d="M122 108Q160 94 200 94T278 108L286 362H114Z" fill="${c}" ${LINE}/><rect x="112" y="360" width="176" height="26" rx="7" fill="${k}" ${LINE}/>`+(b?`<path d="M136 112Q122 36 200 26Q278 36 264 112Q234 146 200 148T136 112Z" fill="${c}" ${LINE}/><path d="M200 30V144" ${THIN}/>${lampy(162,158,.76)}${motto(272,21,i)}`:`<path d="M148 346V300L166 270H234L252 300V346Z" fill="${k}" ${LINE}/><path d="M136 112Q122 36 200 26Q278 36 264 112Q234 146 200 148T136 112Z" fill="${c}" ${LINE}/><path d="M160 104Q152 58 200 52Q248 58 240 104Q222 126 200 127T160 104Z" fill="${k}" ${LINE}/><path d="M182 142V178M218 142V178" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>${word('Lumen',200,236,41,i)}`)],
-['shirt','T-shirt',(c,k,i,b)=>`<path d="M146 62Q200 ${b?82:112} 254 62L302 82L372 158L318 208L288 180V368H112V180L82 208L28 158L98 82Z" fill="${c}" ${LINE}/><path d="M146 62Q200 ${b?82:112} 254 62L240 56Q200 ${b?66:90} 160 56Z" fill="${k}" ${LINE}/><path d="M112 180V146M288 180V146M112 352H288" ${THIN}/>`+(b?lampy(154,108,.92)+motto(236,22,i):word('Lumen',200,212,44,i))],
-['cap','Cap',(c,k,i,b)=>`<circle cx="200" cy="98" r="11" fill="${k}" ${LINE}/><path d="M82 266Q78 108 200 102Q322 108 318 266Z" fill="${c}" ${LINE}/><path d="M200 106V130M200 106Q124 150 116 262M200 106Q276 150 284 262" ${THIN}/>`+(b?`<path d="M148 266Q148 214 200 214T252 266Z" fill="#10223a"/><rect x="138" y="252" width="124" height="22" rx="8" fill="${k}" ${LINE}/>${motto(170,16,i)}`:`${word('Lumen',200,218,46,i)}<path d="M76 262Q200 222 324 262Q362 306 340 330Q200 278 60 330Q38 306 76 262Z" fill="${k}" ${LINE}/>`)],
-['beanie','Beanie',(c,k,i,b)=>`<path d="M92 256Q84 96 200 90Q316 96 308 256Z" fill="${c}" ${LINE}/><path d="M200 94V240M160 100Q132 150 130 240M240 100Q268 150 270 240" ${THIN}/><circle cx="200" cy="74" r="34" fill="#ffd84d" ${LINE}/><rect x="76" y="240" width="248" height="84" rx="20" fill="${k}" ${LINE}/>${b?word('Where ideas light up.',200,288,19,i):word('Lumen',200,298,46,i)}`],
-['socks','Socks',(c,k,i,b)=>[[36,-6],[186,22]].map(([x,y])=>`<g transform="translate(${x} ${y})"><path d="M76 66H156V252Q156 276 134 290L74 330Q40 350 20 322T36 268L76 236Z" fill="${c}" ${LINE}/><path d="M20 322Q8 292 36 268L72 330Q40 350 20 322Z" fill="${k}" ${LINE}/><rect x="68" y="50" width="96" height="32" rx="9" fill="${k}" ${LINE}/>${b?lampy(76,116,.8):word('Lumen',0,0,38,i,'transform="translate(103 160) rotate(90)"')}</g>`).join('')]];
-let hue=0,good=0,back=false;
-const coat=()=>{const[,n,c,k,ink]=HUES[hue],[id,name,art]=GOODS[good];
+// The rainbow, in order. Each one: picture name, label, dot color, who talks, what they say.
+const HUES=[['spark','Red','#e0302e','spark','Red! The color of a really good idea.'],['builder','Orange','#f47a16','builder','Orange, like me. You’ll be easy to spot.'],['lamp','Yellow','#ffe312','play','Yellow! You’ll look like a million dollars.'],['breezy','Green','#2fa556','breezy','Green. Nice and easy, mate.'],['plug','Blue','#2563dc','plug','Blue. Very handsome, if I say so myself.'],['contrarian','Indigo','#38249a','contrarian','Everyone calls it blue. I disagree. It’s indigo.'],['dreamer','Violet','#a565f0','dreamer','Violet! What if you never took it off?']];
+const GOODS=[['hoodie','Hoodie'],['shirt','T-shirt'],['cap','Cap'],['beanie','Beanie'],['socks','Socks']];
+// Stock photos for now. Lumen's own pictures, with fronts and backs, are still in wear/.
+const photo=(id,view)=>`stock/${id}-${HUES[hue][0]}-${view}.webp`;
+let hue=0,good=0;
+const coat=()=>{const n=HUES[hue][1],[id,name]=GOODS[good];
  const rays=Array.from({length:12},(_,i)=>{const a=i*Math.PI/6,q=.13,P=x=>`${(200+290*Math.cos(x)).toFixed(0)},${(210+290*Math.sin(x)).toFixed(0)}`;return `<polygon points="200,210 ${P(a-q)} ${P(a+q)}" fill="#ffe88a" opacity=".55"/>`}).join('');
- $('coat').firstElementChild.innerHTML=`<g class="glow">${rays}</g>`+art(c,k,ink,back);
- $('coat').setAttribute('aria-label',`${name}, ${n}, ${back?'other side':'front'}. Turn it around`);$('turn').textContent=back?'See the front':'See the other side';
- [...$('goods').children].forEach((b,i)=>{b.setAttribute('aria-pressed',i===good);b.firstElementChild.innerHTML=GOODS[i][2](c,k,'none',false)});[...$('hues').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===hue));
+ $('coat').firstElementChild.innerHTML=`<g class="glow">${rays}</g>`;$('coatpic').src=photo(id,'front');
+ $('coatpic').alt=`${name}, ${n}`;
+ [...$('goods').children].forEach((b,i)=>{b.setAttribute('aria-pressed',i===good);b.firstElementChild.src=photo(GOODS[i][0],'small')});[...$('hues').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===hue));
  const sell=SHOP[id],open=/^https:\/\//.test(sell.link)&&sell.price;$('hprice').textContent=open?sell.price:'Coming soon';$('hbuy').textContent=open?'Buy it':'Hear when they’re out';$('hbuy').href=open?sell.link:'https://www.instagram.com/exp0sure_/'};
-$('goods').innerHTML=GOODS.map((g,i)=>`<button data-i="${i}"><svg viewBox="20 20 360 370" aria-hidden="true"></svg>${g[1]}</button>`).join('');
+$('goods').innerHTML=GOODS.map((g,i)=>`<button data-i="${i}"><img alt="" loading="lazy" width="200" height="210">${g[1]}</button>`).join('');
 $('hues').innerHTML=HUES.map((h,i)=>`<button data-i="${i}"><i style="background:${h[2]}"></i>${h[1]}</button>`).join('');
-const spin=()=>{back=!back;cue('flip');$('coat').classList.remove('spin');void $('coat').offsetWidth;$('coat').classList.add('spin');setTimeout(coat,still()?0:250)};
-$('coat').addEventListener('click',spin);$('turn').addEventListener('click',spin);
-$('goods').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;good=+b.dataset.i;back=false;coat();cue('ours')});
-$('hues').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;hue=+b.dataset.i;coat();cue('ours');line(HUES[hue][0],HUES[hue][5])});
+$('goods').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;good=+b.dataset.i;coat();cue('ours')});
+$('hues').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;hue=+b.dataset.i;coat();cue('ours');line(HUES[hue][3],HUES[hue][4])});
 coat();
 
 // ---- The tour: it scrolls and talks. Scroll by hand and it stops. ----

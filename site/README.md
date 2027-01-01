@@ -14,4 +14,7 @@ New ideas are saved only in the visitor's own browser.
 
 ## The clothes
 
-At the bottom of the page: a hoodie, T-shirt, cap, beanie and socks, in four crew colors. They say "Coming soon" until an item in `SHOP` (in `index.html`) has both a price and a store link. Then its buy button turns on.
+At the bottom of the page: a hoodie, T-shirt, cap, beanie and socks, in the seven colors of the rainbow. They say "Coming soon" until an item in `SHOP` (in `index.html`) has both a price and a store link. Then its buy button turns on.
+
+- `stock/` has the pictures the page uses. They are stock photos for now, with our colors and name added. They come from [Unsplash](https://unsplash.com/license), by Mediamodifier, Haryo Setyadi, Sonu Kumar, Kerim Ayar and Mockup Graphics. Swap in photos of the real products before selling.
+- `wear/` has Lumen's own computer-made pictures, front and back, in four colors. The page doesn't use them right now.
