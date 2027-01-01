@@ -138,7 +138,27 @@ ${tabu}
 ${RULES}
 Answer only with JSON:
 {"name":"one to three words","pitch":"one or two sentences: what it is and what it does","save":"one sentence: the effort it takes away","spark":"one or two sentences in Spark's voice: what the way of thinking helped to see","plug":"one or two sentences in Plug's voice: what I made from it","how":"two or three sentences on how it works","catch":"one or two honest sentences on its weak point or danger","tags":["three to five hashtag words, no #"],"clue":"a playful question that starts with What if and hints at the invention without giving it away, at most 12 words","right":"what the invention does, at most 8 words, starting with It","wrong":["two other fun things it could have been, same style and length"]}`;
-const checkPrompt=p=>`Search the web for the real product that is closest to this invention. Be a strict detective.\n\n${JSON.stringify({name:p.name,pitch:p.pitch,how:p.how})}\n\nOnly name a product and address you really found in the search. "same" is 0 to 10: 10 means it already does the same job in the same way. ${RULES.replace('no brand names, ','')}\nAnswer only with JSON: {"found":true,"name":"the product","url":"https://...","same":4,"diff":"one or two sentences: what that product does, and what is different about ours"} or {"found":false} if nothing close turned up.`;
+// Spark's loop: take a way of thinking, upgrade it, see how its invention did, and build the next upgrade on the winners.
+const grade=w=>w.runs?.length?w.runs.reduce((t,x)=>t+x.score,0)/w.runs.length:5;
+// Usually climb from one of the best three. One time in four, leap from anywhere, so Spark never gets stuck on one trick.
+const choose=(ways,roll=Math.random)=>{const leap=roll()<.25,best=[...ways].sort((a,b)=>grade(b)-grade(a)||(b.level||0)-(a.level||0)).slice(0,leap?ways.length:3);return{way:best[Math.floor(roll()*best.length)],leap}};
+// An idea that could not be checked counts as middling: no proof either way.
+const scoreOf=(rival,useful)=>{const u=Number.isFinite(useful)?Math.max(0,Math.min(10,useful)):5,n=!rival?5:rival.found?10-Math.max(0,Math.min(10,rival.same)):8;return(u+n)/2};
+const upgradePrompt=(way,leap,clue,names)=>`You are Spark, a spirit who finds new ways to think. You never stop improving: every way of thinking is a step up from an older one.
+
+The way to upgrade is "${way.name}": ${way.idea}
+${way.runs?.length?`What it led to so far (score out of 10 for useful and new):\n${way.runs.map(x=>`- ${x.score.toFixed(1)}: ${x.name}. ${x.pitch}${x.near?` Closest real product: ${x.near}.`:''}`).join('\n')}`:'It has not been tried yet.'}
+${clue?`A clue you left yourself last time: ${clue}`:''}
+
+First find its biggest weakness: why would it lead to dull ideas, or ideas somebody already made? Then make a better way of thinking that fixes it. ${leap?'This time take a big leap: keep only the one best part and change everything else.':'Follow the clue if it helps.'}
+Rules: it must help somebody notice a real annoyance or a new possibility that others miss, in any part of life. It is a way to look and think, not an invention and not a way to test one. Do not just add a step: swap, flip or cut something. One or two sentences, at most 45 words.
+It must be clearly different from these: ${names.join('; ')}.
+
+Write for an 8-year-old: short sentences, everyday words, no brand names, no invented facts or numbers.
+Answer only with JSON: {"weak":"one short sentence: what was weak about the old way","name":"two to four words","idea":"the better way of thinking, as instructions","better":"one short sentence in Spark's voice: what I changed and why","next":"one short sentence: what to explore in the next upgrade, something you have not tried"}`;
+const cleanWay=(v,names)=>{if(!v||!['weak','name','idea','better','next'].every(k=>typeof v[k]==='string'&&v[k].trim()))return null;
+ const w={name:str(v.name,40),idea:str(v.idea,400),weak:str(v.weak,200),better:str(v.better,200),next:str(v.next,200)};return names.some(n=>n.toLowerCase()===w.name.toLowerCase())?null:w};
+const checkPrompt=p=>`Search the web for the real product that is closest to this invention. Be a strict detective.\n\n${JSON.stringify({name:p.name,pitch:p.pitch,how:p.how})}\n\nOnly name a product and address you really found in the search. "same" is 0 to 10: 10 means it already does the same job in the same way. "useful" is 0 to 10, scored like a sceptical critic: would people really need our invention often? Most ideas deserve 4 to 6. ${RULES.replace('no brand names, ','')}\nAnswer only with JSON: {"found":true,"name":"the product","url":"https://...","same":4,"useful":5,"diff":"one or two sentences: what that product does, and what is different about ours"} or {"found":false,"useful":5} if nothing close turned up.`;
 const drawPrompt=p=>`Draw this invention as a moving comic of exactly 4 pictures: the annoying moment, what you do, how it helps, the happy end.\n\n${JSON.stringify({name:p.name,pitch:p.pitch,how:p.how,catch:p.catch})}\n\nEach picture is 240 wide and 160 high, made of 6 to 16 shapes. Later shapes are on top. Start each with a ground: "rect 0 128 240 32 0 sand". Shape words:
 rect x y w h radius colour | circle x y r colour | line x1 y1 x2 y2 thickness colour | arrow x1 y1 x2 y2 colour | poly colour x,y x,y x,y | text x y size words (x is the middle of the words; at most 12 letters, or they won't fit on a phone screen; put a word on a thing only if it fits there, else above it) | who helper x y size (x y is the middle of the helper, so keep x between 32 and 208)
 Colours: ink, sky, hot, white, grey, green, sand, gold. hot is for the invention only. A sun is always gold (yellow), like "circle 206 30 16 gold", unless the idea itself needs another colour, such as a red sunset. The background is pale blue. A phone is "rect 60 30 50 90 8 ink" with "rect 65 38 40 72 4 white" on it.
@@ -184,4 +204,4 @@ const neat=(shapes,starts,moves)=>{const out=[],solid=[];let last=null;
   else out.push(s+mv);last=null}
  return out};
 
-window.MAKER={K,AREAS,inventPrompt,checkPrompt,drawPrompt,duelPrompt,cleanDuel,okIdea,cleanFrames,neat,str};}
+window.MAKER={K,AREAS,grade,choose,scoreOf,upgradePrompt,cleanWay,inventPrompt,checkPrompt,drawPrompt,duelPrompt,cleanDuel,okIdea,cleanFrames,neat,str};}

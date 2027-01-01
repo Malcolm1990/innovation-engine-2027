@@ -50,6 +50,7 @@ body.lit #rays{opacity:.75}@keyframes turn{to{transform:rotate(1turn)}}
 body.lit #bulb{background:var(--sun)}@keyframes breathe{50%{transform:scale(1.05)}}
 #bulb:hover{scale:1.08;box-shadow:0 14px 0 var(--ink)}#bulb:active{scale:.92}
 #bulb svg{width:58%;overflow:visible}#bulb .glass{fill:#cfdbe4;transition:fill .5s}body.lit #bulb .glass{fill:#fff6dc}#bulb .ray{opacity:0;transition:opacity .4s}body.lit #bulb .ray{opacity:1}#bulb .wire{stroke:#5c7488;transition:stroke .4s}body.lit #bulb .wire{stroke:var(--hot)}
+body:not(.lit) #bulb:is(:hover,:focus-visible){background:#c9c08f}body:not(.lit) #bulb:is(:hover,:focus-visible) .glass{fill:#ffe9a0}
 #trio{position:absolute!important;right:max(20px,calc(50vw - 600px));bottom:34px;width:min(460px,86vw);display:flex;justify-content:space-between}
 .who{background:none;border:0;padding:0;min-height:0;border-radius:24px}.who:hover{box-shadow:none;scale:1.12}.who svg{display:block;overflow:visible}
 .who.talk svg{animation:hop .34s ease-in-out infinite alternate}@keyframes hop{to{transform:translateY(-9px) rotate(-3deg)}}
@@ -93,7 +94,7 @@ body.lit #bulb{background:var(--sun)}@keyframes breathe{50%{transform:scale(1.05
 <section id="ideas" class="band">
 <h2>See a real one</h2>
 <p class="sub">Pick one and it plays, out loud. Or have Lumen invent a new one while you watch.</p>
-<div id="maker"><button id="make">Invent</button><p>Takes a minute or two. You need to be signed in to Claude.</p></div>
+<div id="maker"><button id="make">Invent</button><p>Takes a minute or two. You need to be signed in to Claude.</p><p id="grown" hidden></p></div>
 <div id="tabs" role="group" aria-label="Pick an idea"></div>
 <div class="show"><div><button class="film" id="film"><svg id="pic" viewBox="0 0 240 160" aria-hidden="true"></svg><span id="cap"></span></button><div class="dots" id="dots" aria-hidden="true"></div><div class="row" style="justify-content:center"><button class="go" id="listen">Play it out loud</button><button id="nexti">Next idea</button></div></div>
 <div><h3 id="iname"></h3><p class="pitch" id="ipitch"></p><p id="diff"><b>How it’s different</b><span></span></p>
@@ -268,27 +269,43 @@ const sunny=d=>{if(!(d.born<1798755600000))return d;const g=S=>Array.isArray(S)?
 const M=MAKER,any=a=>a[Math.floor(Math.random()*a.length)];let sample,job=null;
 const keep=()=>{try{localStorage.setItem('lumen-made',JSON.stringify(IDEAS.filter(d=>d.mine).slice(0,12)))}catch{}};
 try{const old=JSON.parse(localStorage.getItem('lumen-made')||'[]');if(Array.isArray(old))IDEAS.unshift(...old.filter(d=>d&&d.name&&d.view?.frames?.length===4).map(sunny))}catch{}
+// Spark's own upgrades, kept in this browser. Each one remembers what it grew from and how its inventions did.
+let spark={made:[],runs:{},clue:'',count:0};
+try{const o=JSON.parse(localStorage.getItem('lumen-spark')||'null');if(o&&Array.isArray(o.made)&&o.runs)spark={made:o.made.filter(w=>w?.name&&w.idea),runs:o.runs,clue:M.str(o.clue,200),count:Number(o.count)||0}}catch{}
+const ways=()=>[...M.K.upgrades,...spark.made].map(w=>({...w,level:w.level||0,runs:spark.runs[w.name]||[]}));
+const learn=(way,p,rival,useful)=>{
+ if(way.from&&!spark.made.some(w=>w.name===way.name)){spark.made.push(way);spark.count++;spark.clue=way.next}
+ (spark.runs[way.name]??=[]).push({name:p.name,pitch:p.pitch.slice(0,120),near:rival?.found?rival.name:'',score:M.scoreOf(rival,useful)});spark.runs[way.name]=spark.runs[way.name].slice(-4);
+ // Keep the newest few and the best of the rest, so the list stays small but good tricks are never lost.
+ if(spark.made.length>30){const g=w=>M.grade({runs:spark.runs[w.name]}),old=spark.made.slice(0,-8),out=old.reduce((a,b)=>g(b)<g(a)?b:a);spark.made=spark.made.filter(w=>w!==out);delete spark.runs[out.name]}
+ try{localStorage.setItem('lumen-spark',JSON.stringify(spark))}catch{}sparkNote()};
+const sparkNote=()=>{const w=spark.made.at(-1);$('grown').hidden=!w;if(w)$('grown').textContent=`Spark has upgraded its thinking ${spark.count===1?'once':spark.count+' times'}. Newest: ${w.name}. Next clue: ${w.next}`};
+// If an upgrade comes out scrambled, Spark uses the old way, so the visitor still gets an idea.
+const upgrade=async(old,leap,signal)=>{const names=ways().map(w=>w.name);let w=null;
+ try{await ask(M.upgradePrompt(old,leap,spark.clue,names),{signal},v=>!!(w=M.cleanWay(v,names)))}catch(e){if(signal.aborted||e?.code!=='bad_answer')throw e}
+ return w?{...w,from:old.name,level:old.level+1,path:[...(old.path||[old.name]),w.name].slice(-6)}:old};
 const lamp=(n,c,t)=>{const l=$('lamps').children[n];if(c==='done'&&l.className!=='done')cue('step');l.className=c;if(t!=null)l.querySelector('p').textContent=t};
 const ask=async(q,o,ok)=>{for(let i=0;;i++){const v=await sample.json(q,{cache:false,...o});if(ok(v))return v;if(i)throw{code:'bad_answer'}}};
 const WHY={not_granted:'To invent a new one, Claude needs your OK first. Press again and say yes.',rate_limited:'You’ve used up your Claude for now. Try again later.',all_taken:'Three ideas in a row already existed, so Copy Cop threw them out. Press again!'};
 const ready=async()=>{for(let i=0;i<12&&sample===undefined;i++)await wait(300);return sample};
 const invent=async()=>{
  if(job)return;
- lit();quiet();stage('work','Inventing something new','Waking up.');[...$('lamps').children].forEach((l,i)=>{lamp(i,'',['Finding a way to think','Waiting','Waiting'][i]);face(l.querySelector('svg'),l.dataset.k)});
+ lit();quiet();stage('work','Inventing something new','Waking up.');[...$('lamps').children].forEach((l,i)=>{lamp(i,'',['Finding a better way to think','Waiting','Waiting'][i]);face(l.querySelector('svg'),l.dataset.k)});
  const my=job=new AbortController(),signal=my.signal,stop=()=>{if(signal.aborted)throw{code:'stopped'}};
  try{
   const can=await ready();stop();if(!can){readyMade('Brand-new ideas need you to be signed in to Claude. Here’s one Lumen made earlier.');return}
   lamp(0,'now');$('mnote').textContent='This takes a minute or two.';
-  const seen=[...M.K.made,...IDEAS.map(d=>`${d.name}: ${d.pitch.slice(0,90)}`)];let p=null,rival=null;
+  const seen=[...M.K.made,...IDEAS.map(d=>`${d.name}: ${d.pitch.slice(0,90)}`)];let p=null,rival=null,last=null;
   for(let t=0;t<3&&!p;t++){
-   const up=any(M.K.upgrades),area=any(M.AREAS);lamp(0,'done',up.name);lamp(1,'now',t?'Trying a different idea':'Thinking hard');lamp(2,'','Waiting');line('spark',t?'Here’s another way to think.':`I pick ${up.name}.`);
+   const area=any(M.AREAS),c=last?{way:last,leap:true}:M.choose(ways());lamp(0,'now',`Upgrading ${c.way.name}`);if(t){lamp(1,'','Waiting');lamp(2,'','Waiting')}
+   const up=await upgrade(c.way,c.leap,signal);stop();lamp(0,'done',up.name);lamp(1,'now',t?'Trying a different idea':'Thinking hard');lamp(2,'','Waiting');line('spark',up.better||`I pick ${up.name}.`);
    const v=await ask(M.inventPrompt(up,area,seen.map(x=>'- '+x).join('\n')),{signal},M.okIdea);stop();
-   p={name:M.str(v.name,40),area,method:up.name,tags:[]};for(const[k,n]of[['pitch',300],['save',220],['spark',300],['plug',300],['how',500],['catch',300]])p[k]=M.str(v[k],n);
+   p={name:M.str(v.name,40),area,method:up.name,...(up.from?{grew:{path:up.path,weak:up.weak,better:up.better,next:up.next}}:{}),tags:[]};for(const[k,n]of[['pitch',300],['save',220],['spark',300],['plug',300],['how',500],['catch',300]])p[k]=M.str(v[k],n);
    if(IDEAS.some(d=>d.name.toLowerCase()===p.name.toLowerCase())){seen.push(p.name);p=null;continue}
-   lamp(1,'done',p.name);lamp(2,'now','Looking for one like it');line('plug',`I made ${p.name}!`);rival=null;
+   lamp(1,'done',p.name);lamp(2,'now','Looking for one like it');line('plug',`I made ${p.name}!`);rival=null;let useful=NaN;
    let web=false;try{web=!!(await sample.limits()).webSearch}catch{}
-   if(web)try{const q=await sample.json(M.checkPrompt(p),{signal,cache:false,webSearch:true});rival=q?.found&&q.name?{found:true,name:M.str(q.name,60),url:/^https:\/\//.test(q.url||'')?M.str(q.url,400):'',same:Number(q.same)||0,diff:M.str(q.diff,400)}:q?.found===false?{found:false}:null}catch(e){if(signal.aborted||e?.code==='rate_limited')throw e}
-   stop();if(rival?.found&&rival.same>=8){lamp(2,'now',`Too close to ${rival.name}. Out it goes!`);cue('bye');line('cop','Hold it! Somebody made that already.');seen.push(`${p.name}: ${p.pitch.slice(0,90)}`);p=null}}
+   if(web)try{const q=await sample.json(M.checkPrompt(p),{signal,cache:false,webSearch:true});useful=Number(q?.useful??NaN);rival=q?.found&&q.name?{found:true,name:M.str(q.name,60),url:/^https:\/\//.test(q.url||'')?M.str(q.url,400):'',same:Number(q.same)||0,diff:M.str(q.diff,400)}:q?.found===false?{found:false}:null}catch(e){if(signal.aborted||e?.code==='rate_limited')throw e}
+   stop();learn(up,p,rival,useful);last={...up,level:up.level||0,runs:spark.runs[up.name]};if(rival?.found&&rival.same>=8){lamp(2,'now',`Too close to ${rival.name}. Out it goes!`);cue('bye');line('cop','Hold it! Somebody made that already.');seen.push(`${p.name}: ${p.pitch.slice(0,90)}`);p=null}}
   if(!p)throw{code:'all_taken'};
   lamp(2,'done',rival?.found?'It’s different enough':rival?'Nothing like it found':'Could not check');lamp(1,'now',`Drawing ${p.name}`);if(rival)line('cop',rival.found?'I checked. Ours is different.':'I checked. I found nothing like it.');
   const[drawn,duel]=await Promise.all([ask(M.drawPrompt(p),{signal},v=>!!M.cleanFrames(v)),rival?.found?sample.json(M.duelPrompt(p,rival),{signal,cache:false}).then(M.cleanDuel).catch(()=>null):null]);stop();
@@ -300,7 +317,7 @@ $('make').addEventListener('click',invent);$('make2').addEventListener('click',i
 
 // What's behind the idea, and Play's plan for it.
 const bit=(h,t)=>`<p><b>${esc(h)}</b><br>${esc(t)}</p>`;
-const extras=()=>{const d=D(),v=d.rival;$('story').innerHTML=bit('What Spark saw',d.spark)+bit('What Plug made',d.plug)+bit('How it works',d.how)+bit('Its weak point',d.catch)+(v?.found&&/^https:\/\//.test(v.url||'')?`<p><b>Closest real product</b><br><a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.name)}</a></p>`:'');
+const extras=()=>{const d=D(),v=d.rival;$('story').innerHTML=(d.grew?bit('How Spark upgraded its thinking',`${d.grew.path.join(' → ')}. ${d.grew.better}`)+bit('What Spark wants to try next',d.grew.next):'')+bit('What Spark saw',d.spark)+bit('What Plug made',d.plug)+bit('How it works',d.how)+bit('Its weak point',d.catch)+(v?.found&&/^https:\/\//.test(v.url||'')?`<p><b>Closest real product</b><br><a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.name)}</a></p>`:'');
  $('born').textContent=(d.mine?`Invented here on ${new Date(d.born).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}. Saved in this browser.`:'Made by Lumen on December 30, 2026.')+' It’s an idea, not an app you can buy yet.';
  $('plan').innerHTML=d.plan?bit('Who would pay',d.plan.who)+bit('The price',d.plan.price)+bit('Why that price',d.plan.why)+bit('What could go wrong',d.plan.risk)+'<p>This is Play’s best guess, not a promise.</p>':'<p id="pnote">Play can work out who would pay, how much, and why.</p><button id="goplan">Ask Play</button>'};
 $('plan').addEventListener('click',async e=>{const b=e.target.closest('#goplan');if(!b)return;const d=D(),note=t=>{if(D()===d&&$('pnote'))$('pnote').textContent=t};b.disabled=true;note('Play is doing the sums.');
@@ -312,7 +329,7 @@ $('plan').addEventListener('click',async e=>{const b=e.target.closest('#goplan')
 // ---- The people ----
 const who=(k,label)=>`<button class="who" data-k="${k}" aria-label="Hear ${esc(WHO[k].n)}"><svg aria-hidden="true"></svg>${label?`<span>${esc(label)}</span>`:''}</button>`;
 const SAY={spark:'I’m Spark. I find new ways to think.',plug:'I’m Plug. I create from Spark’s upgrades.',play:'I’m Play. I turn a good idea into a business, and I explain every price.',cop:'Hold it! Has somebody made this already?',dreamer:'What if your to-do list did itself?',builder:'Lovely idea. Now, can we really build it?',guardian:'Nobody shares anything private without asking first.',breezy:'No worries. If it’s easy for me, it’s easy for anyone.',contrarian:'Me, contrary? I completely disagree.'};
-const STEPS=[['spark','Spark finds a way to think','He picks a fresh trick for looking at an everyday problem.','First, Spark picks a fresh way to look at an everyday problem.'],['plug','Plug invents the app','He uses Spark’s trick to come up with something new.','Then Plug uses it to invent an app.'],['cop','Copy Cop checks it','He searches for real products that already do the same thing. Too close? Out it goes.','Copy Cop looks for real products like it. Too close? Out it goes.'],['play','Play plans the business','He works out who would pay, how much, and why.','And Play works out how it could make money, and explains every price.']];
+const STEPS=[['spark','Spark upgrades its thinking','Spark takes a good trick and makes it better. Each new trick grows from the best ones before.','First, Spark takes a good way of thinking and makes it even better.'],['plug','Plug invents the app','He uses Spark’s trick to come up with something new.','Then Plug uses it to invent an app.'],['cop','Copy Cop checks it','He searches for real products that already do the same thing. Too close? Out it goes.','Copy Cop looks for real products like it. Too close? Out it goes.'],['play','Play plans the business','He works out who would pay, how much, and why.','And Play works out how it could make money, and explains every price.']];
 $('trio').innerHTML=['spark','plug','play'].map(k=>who(k)).join('');$('crowd').innerHTML=['spark','plug','play'].map(k=>who(k)).join('');$('six').innerHTML=HELP.map(k=>who(k,WHO[k].n)).join('');
 $('path').innerHTML=STEPS.map(s=>`<li>${who(s[0])}<div><h3>${s[1]}</h3><p>${s[2]}</p></div></li>`).join('')+`<li><button class="who" id="you" aria-label="You pick"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 92V56L20 44Q14 34 24 32L36 44V14Q36 6 43 6T50 14V38L78 46Q86 49 84 58L78 92Z" fill="#ff7a1a" stroke="#10223a" stroke-width="7" stroke-linejoin="round"/></svg></button><div><h3>You pick</h3><p>Love it? It stays here for you. If not, press again.</p></div></li>`;
 document.querySelectorAll('.who[data-k]').forEach(b=>{face(b.querySelector('svg'),b.dataset.k);b.addEventListener('click',()=>line(b.dataset.k,SAY[b.dataset.k]))});$('you').addEventListener('click',()=>line('breezy','That’s you, mate. You’ve got the best job here.'));
@@ -365,7 +382,7 @@ $('sound').addEventListener('click',()=>{on=!on;try{localStorage.setItem('lumen-
 document.addEventListener('pointerover',e=>{const b=e.target.closest?.('button,.btn');if(e.pointerType==='mouse'&&b&&!b.contains(e.relatedTarget))cue('grow')});
 document.addEventListener('pointerdown',e=>{if(e.target.closest?.('button,.btn'))cue('down')});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)quiet()});
-tabs();paint();pick(0,false);
+tabs();paint();pick(0,false);sparkNote();
 (window.claude?.use?window.claude.use('sample').catch(()=>null):Promise.resolve(null)).then(x=>{sample=x});
 window.claude?.use?.('tts').then(t=>{tts=t}).catch(()=>{});
 }</script>
