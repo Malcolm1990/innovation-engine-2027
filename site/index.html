@@ -281,7 +281,7 @@ const playIdea=async()=>{const me=quiet();if(await tell(me))quiet()};
 const tabs=()=>{$('tabs').innerHTML=IDEAS.map((d,i)=>`<button data-i="${i}">${esc(d.name)}</button>`).join('')};
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pick(+b.dataset.i,true);playIdea()}});
 $('film').addEventListener('click',()=>{quiet();cue('flip');fr+1<D().view.frames.length?frame(fr+1,true):pick(at+1,true)});
-$('listen').addEventListener('click',()=>$('listen').textContent==='Stop'?quiet():playIdea());$('nexti').addEventListener('click',()=>{pick(at+1,true);playIdea()});
+$('listen').addEventListener('click',()=>$('listen').textContent==='Stop'?quiet():playIdea());
 // A ready-made idea, in the pop-up.
 let shown=false;const readyMade=note=>{lit();pick(shown?at+1:at,true);shown=true;stage('show',D().name,note);playIdea()};
 for(const i of['press','bulb'])$(i).addEventListener('click',()=>document.body.classList.contains('lit')?invent():lit());
@@ -349,7 +349,7 @@ const invent=async()=>{
   IDEAS.unshift(d);keep();tabs();pick(0,true);cue('light');shown=true;stage('show',d.name);playIdea()
  }catch(e){if(!signal.aborted){quiet();stage('oops','No new idea this time',WHY[e?.code]||'That one came out scrambled. Press to try again.')}}
  finally{if(job===my){job=null;clearInterval(creep)}}};
-$('make').addEventListener('click',invent);$('make2').addEventListener('click',invent);
+$('make').addEventListener('click',invent);$('nexti').addEventListener('click',invent);$('make2').addEventListener('click',invent);
 
 // What's behind the idea, and Play's plan for it.
 const bit=(h,t)=>`<p><b>${esc(h)}</b><br>${esc(t)}</p>`;
