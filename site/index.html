@@ -21,6 +21,24 @@ html.still{scroll-behavior:auto}html.still *,html.still *::before,html.still *::
 <body>
 
 <style>
+/* The loading screen: a bulb fills up with light, then fades into the page. */
+#load{position:fixed;inset:0;z-index:50;background:#1b5688;display:grid;place-content:center;justify-items:center;gap:22px;transition:opacity .45s}#load.off{opacity:0;pointer-events:none}
+#load svg{width:min(46vw,38vh,300px);overflow:visible}#load .logo{font:700 clamp(44px,9vw,72px)/1 Outfit,system-ui,sans-serif;-webkit-text-stroke-width:9px}
+#load .juice{animation:fill 1.15s cubic-bezier(.45,.05,.4,1) both}@keyframes fill{from{transform:translateY(74px)}}
+#load .wave{animation:slosh .6s linear infinite}@keyframes slosh{to{transform:translateX(-24px)}}
+#load .rays{transform-origin:50px 32px;animation:burst .4s 1s cubic-bezier(.2,1.7,.4,1) both,glow 1s 1.5s ease-in-out infinite alternate}@keyframes burst{from{opacity:0;transform:scale(.6)}}@keyframes glow{to{transform:scale(1.07)}}
+</style>
+<div id="load" role="status" aria-label="Lumen is loading"><svg viewBox="-16 -20 132 116" aria-hidden="true"><defs><clipPath id="glass"><path d="M35 70Q35 60 27 52A31 31 0 1 1 73 52Q65 60 65 70Z"/></clipPath></defs>
+<g class="rays" stroke="#ffd84d" stroke-width="6" stroke-linecap="round"><path d="M50 -17V-8M12 -6L18 1M88 -6L82 1M-5 32H5M95 32H105M9 66L16 60M91 66L84 60"/></g>
+<g clip-path="url(#glass)"><path d="M0 -10H100V80H0Z" fill="#8fa9bf"/><g class="juice"><path class="wave" d="M-10 -4q6 -5 12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0V90H-10Z" fill="#ffd84d"/></g></g>
+<g fill="none" stroke="#10223a" stroke-linecap="round" stroke-linejoin="round"><path d="M35 70Q35 60 27 52A31 31 0 1 1 73 52Q65 60 65 70Z" stroke-width="6"/><path d="M42 68V50L50 41L58 50V68" stroke-width="4"/><path d="M36 78H64M40 88H60" stroke-width="7"/></g></svg><b class="logo" aria-hidden="true">Lumen</b></div>
+<script>{const began=performance.now();let still=matchMedia('(prefers-reduced-motion:reduce)').matches;try{const m=localStorage.getItem('lumen-motion');if(m)still=m==='off'}catch{}document.documentElement.classList.toggle('still',still);
+const leave=()=>{const l=document.getElementById('load');if(!l)return;l.classList.add('off');setTimeout(()=>l.remove(),still?0:450)};
+// Ready: let the bulb finish filling first. If something goes wrong, the screen still goes away.
+window.lumenReady=()=>setTimeout(leave,Math.max(0,(still?500:1500)-(performance.now()-began)));setTimeout(leave,6000)}</script>
+
+
+<style>
 nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:22px;padding:8px max(16px,calc(50vw - 600px));background:var(--cream);border-bottom:4px solid var(--ink)}
 nav .brand{font:700 26px/1 Outfit,system-ui,sans-serif;text-decoration:none;margin-right:auto;display:flex;flex-direction:column;gap:3px}
 nav .brand small{font:600 13px/1 Inter,system-ui,sans-serif}
@@ -414,7 +432,7 @@ document.querySelectorAll('[data-opt]').forEach(b=>b.addEventListener('click',()
 document.addEventListener('pointerover',e=>{const b=e.target.closest?.('button,.btn');if(e.pointerType==='mouse'&&b&&!b.contains(e.relatedTarget))cue('grow')});
 document.addEventListener('pointerdown',e=>{if(e.target.closest?.('button,.btn'))cue('down')});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)quiet()});
-tabs();paint();pick(0,false);sparkNote();
+tabs();paint();pick(0,false);sparkNote();window.lumenReady?.();
 (window.claude?.use?window.claude.use('sample').catch(()=>null):Promise.resolve(null)).then(x=>{sample=x});
 window.claude?.use?.('tts').then(t=>{tts=t}).catch(()=>{});
 }</script>
