@@ -21,6 +21,24 @@ html.still{scroll-behavior:auto}html.still *,html.still *::before,html.still *::
 <body>
 
 <style>
+/* The loading screen: a bulb fills up with light, then fades into the page. */
+#load{position:fixed;inset:0;z-index:50;background:#1b5688;display:grid;place-content:center;justify-items:center;gap:22px;transition:opacity .45s}#load.off{opacity:0;pointer-events:none}
+#load svg{width:min(46vw,38vh,300px);overflow:visible}#load .logo{font:700 clamp(44px,9vw,72px)/1 Outfit,system-ui,sans-serif;-webkit-text-stroke-width:9px}
+#load .juice{animation:fill 1.15s cubic-bezier(.45,.05,.4,1) both}@keyframes fill{from{transform:translateY(74px)}}
+#load .wave{animation:slosh .6s linear infinite}@keyframes slosh{to{transform:translateX(-24px)}}
+#load .rays{transform-origin:50px 32px;animation:burst .4s 1s cubic-bezier(.2,1.7,.4,1) both,glow 1s 1.5s ease-in-out infinite alternate}@keyframes burst{from{opacity:0;transform:scale(.6)}}@keyframes glow{to{transform:scale(1.07)}}
+</style>
+<div id="load" role="status" aria-label="Lumen is loading"><svg viewBox="-16 -20 132 116" aria-hidden="true"><defs><clipPath id="glass"><path d="M35 70Q35 60 27 52A31 31 0 1 1 73 52Q65 60 65 70Z"/></clipPath></defs>
+<g class="rays" stroke="#ffd84d" stroke-width="6" stroke-linecap="round"><path d="M50 -17V-8M12 -6L18 1M88 -6L82 1M-5 32H5M95 32H105M9 66L16 60M91 66L84 60"/></g>
+<g clip-path="url(#glass)"><path d="M0 -10H100V80H0Z" fill="#8fa9bf"/><g class="juice"><path class="wave" d="M-10 -4q6 -5 12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0V90H-10Z" fill="#ffd84d"/></g></g>
+<g fill="none" stroke="#10223a" stroke-linecap="round" stroke-linejoin="round"><path d="M35 70Q35 60 27 52A31 31 0 1 1 73 52Q65 60 65 70Z" stroke-width="6"/><path d="M42 68V50L50 41L58 50V68" stroke-width="4"/><path d="M36 78H64M40 88H60" stroke-width="7"/></g></svg><b class="logo" aria-hidden="true">Lumen</b></div>
+<script>{const began=performance.now();let still=matchMedia('(prefers-reduced-motion:reduce)').matches;try{const m=localStorage.getItem('lumen-motion');if(m)still=m==='off'}catch{}document.documentElement.classList.toggle('still',still);
+const leave=()=>{const l=document.getElementById('load');if(!l)return;l.classList.add('off');setTimeout(()=>l.remove(),still?0:450)};
+// Ready: let the bulb finish filling first. If something goes wrong, the screen still goes away.
+window.lumenReady=()=>setTimeout(leave,Math.max(0,(still?500:1500)-(performance.now()-began)));setTimeout(leave,6000)}</script>
+
+
+<style>
 nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:22px;padding:8px max(16px,calc(50vw - 600px));background:var(--cream);border-bottom:4px solid var(--ink)}
 nav .brand{font:700 26px/1 Outfit,system-ui,sans-serif;text-decoration:none;margin-right:auto;display:flex;flex-direction:column;gap:3px}
 nav .brand small{font:600 13px/1 Inter,system-ui,sans-serif}
@@ -84,7 +102,7 @@ body:not(.lit) #bulb:is(:hover,:focus-visible){background:#c9c08f}body:not(.lit)
 #prog{width:min(360px,100%);height:28px;background:#fff;border:5px solid var(--ink);border-radius:99px;overflow:hidden}#prog i{display:block;height:100%;width:0;background:var(--sun);border-right:5px solid var(--ink);transition:width .3s linear}
 #stage:not(.work) :is(#words,#prog){display:none}#stage.work:not(.words) :is(#sname,#mnote,#lamps p),#stage.work:not(.words)~#talk{position:absolute;width:1px;height:1px;min-height:0;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}#stage.work:not(.words)~#talk #hush{display:none}
 #more{border-top:4px solid var(--ink);margin-top:18px}#more details+details,#more>details{border-bottom:4px solid var(--ink)}#more p{font-size:17px;padding:0 0 14px}#more b{font-family:Outfit,system-ui,sans-serif}#more button{margin-bottom:16px}
-#tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}#tabs button{min-height:48px;padding:8px 18px;font-size:17px}#tabs button[aria-pressed=true]{background:var(--sun)}
+#tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}#tabs button{min-height:48px;padding:8px 18px;font-size:17px}
 .show{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:32px;align-items:start}
 .film{border:6px solid var(--ink);border-radius:30px;overflow:hidden;cursor:pointer;background:var(--pale);padding:0;display:block;width:100%;text-align:left}.film:hover{scale:1.01}
 .film svg{display:block;width:100%;background:var(--pale)}.film span{display:flex;align-items:center;min-height:92px;padding:14px 22px;background:#fff;border-top:6px solid var(--ink);font:600 clamp(20px,2.4vw,26px)/1.2 Outfit,system-ui,sans-serif}
@@ -103,7 +121,7 @@ body:not(.lit) #bulb:is(:hover,:focus-visible){background:#c9c08f}body:not(.lit)
 <p class="sub">Pick one and it plays, out loud. Or have Lumen invent a new one while you watch.</p>
 <div id="maker"><button id="make">Invent</button><p>Takes a minute or two. You need to be signed in to Claude.</p><p id="grown" hidden></p></div>
 <div id="tabs" role="group" aria-label="Pick an idea"></div>
-<div class="show"><div><button class="film" id="film"><svg id="pic" viewBox="0 0 240 160" aria-hidden="true"></svg><span id="cap"></span></button><div class="dots" id="dots" aria-hidden="true"></div><div class="row" style="justify-content:center"><button class="go" id="listen">Play it out loud</button><button id="nexti">Next idea</button></div></div>
+<div class="show"><div><button class="film" id="film"><svg id="pic" viewBox="0 0 240 160" aria-hidden="true"></svg><span id="cap"></span></button><div class="dots" id="dots" aria-hidden="true"></div><div class="row" style="justify-content:center"><button id="back">Previous step</button><button class="go" id="listen">Play it out loud</button><button id="nexti">Next idea</button></div></div>
 <div><h3 id="iname"></h3><p class="pitch" id="ipitch"></p><p id="diff"><b>How it’s different</b><span></span></p>
 <div class="duel" id="duel"><figure class="them"><svg viewBox="0 0 240 160" aria-hidden="true"></svg><figcaption></figcaption></figure><figure class="ours"><svg viewBox="0 0 240 160" aria-hidden="true"></svg><figcaption></figcaption></figure></div>
 <div id="more"><details><summary>Both sides, and the weak point</summary><div id="story"></div></details><details id="pland"><summary>How could it make money?</summary><div id="plan"></div></details></div>
@@ -165,14 +183,14 @@ footer{background:var(--ink);color:#fff;padding:26px max(20px,calc(50vw - 600px)
 #talk{position:fixed;z-index:30;left:50%;bottom:16px;translate:-50% 0;width:min(680px,calc(100% - 24px));background:#fff;color:var(--ink);border:5px solid var(--ink);border-radius:24px;padding:12px 16px;display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center;box-shadow:0 8px 0 var(--ink)}
 #talk svg{width:56px;height:56px;overflow:visible}#talk b{font:600 17px/1.2 Outfit,system-ui,sans-serif;display:block}#talk p{font-size:17px;line-height:1.35}#talk button{min-height:48px;padding:8px 16px;font-size:17px}
 </style>
-<section id="end" class="band"><h2>Where ideas light up.</h2><div class="crowd" id="crowd"></div><button class="go" id="again" style="background:var(--sun);font-size:24px;min-height:72px;padding-inline:36px">Show me an idea</button></section>
+<section id="end" class="band"><h2>Where ideas light up.</h2><div class="crowd" id="crowd"></div><button class="go" id="again" style="--n:#f6ff2e;font-size:24px;min-height:72px;padding-inline:36px">Show me an idea</button></section>
 <style>
 #wear{background:var(--sky);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
 #wear{overflow:clip}#wear>div{position:relative;z-index:1}#wear .row{justify-content:flex-start}#wear p{margin:16px 0 22px;max-width:30em}
 #wear #credit{font-size:15px;margin:18px 0 0}#coat{width:100%;max-width:480px;aspect-ratio:400/420;justify-self:center;position:relative;border:4px solid var(--ink);border-radius:24px;overflow:hidden;background:radial-gradient(circle at 50% 42%,#ffe9b466,#ffe9b41f 48%,#0000 75%),url(stock/wall.jpg) center/cover #22262b}
 #coatpic{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 14px 12px #000a)}
-#goods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:18px;max-width:480px}#goods button{flex-direction:column;gap:4px;padding:8px 2px;font-size:16px;min-height:104px}#goods img{width:100%;height:62px;object-fit:contain;display:block}#goods button[aria-pressed=true]{background:var(--sun)}@media(max-width:430px){#goods{gap:6px}#goods button{font-size:14px}}
-#huesh{font-size:22px;margin:0 0 12px}#hues{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:24px}#hues button{gap:10px;font-size:17px;min-height:52px;padding:8px 18px 8px 10px}#hues i{width:32px;height:32px;border-radius:50%;border:3px solid var(--ink)}#hues button[aria-pressed=true]{background:var(--sun)}
+#goods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:18px;max-width:480px}#goods button{flex-direction:column;gap:4px;padding:8px 2px;font-size:16px;min-height:104px}#goods img{width:100%;height:62px;object-fit:contain;display:block}@media(max-width:430px){#goods{gap:6px}#goods button{font-size:14px}}
+#huesh{font-size:22px;margin:0 0 12px}#hues{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:24px}#hues button{gap:10px;font-size:17px;min-height:52px;padding:8px 18px 8px 10px}#hues i{width:32px;height:32px;border-radius:50%;border:3px solid var(--ink)}
 #hprice{font:700 30px/1.1 Outfit,system-ui,sans-serif;margin:0 0 14px!important}
 @media(max-width:860px){#wear{grid-template-columns:1fr}#coat{order:-1;max-width:340px}}
 </style>
@@ -186,13 +204,18 @@ footer{background:var(--ink);color:#fff;padding:26px max(20px,calc(50vw - 600px)
 #stage h2{font-size:clamp(28px,4.4vw,40px);padding-inline:52px;outline:0}
 #sclose{position:absolute;top:12px;right:12px;width:48px;min-height:48px;padding:0;border-radius:50%;font-size:26px}
 #sfilm{max-width:calc((100vh - 480px)*1.5);min-width:min(100%,300px)}#sfilm span{min-height:76px;font-size:clamp(17px,2.2vw,22px)}
-#stage .row{justify-content:center}
+#stage .row{justify-content:center}#stage .row:not(:last-child) button{padding-inline:17px}
+/* Neon buttons: each one glows in its own color, and brighter when you point at it. The bulb, the films and the helpers keep their own look. */
+button,.btn{--n:#35f2ff}.row .go{--n:#f6ff2e}#make,#snew{--n:#3dff6e}#tabs button[aria-pressed=true],#goods button[aria-pressed=true],#hues button[aria-pressed=true]{--n:#f6ff2e}.tag .btn{--n:#ff9a1f}#sclose,#hush{--n:#ff7ad9}
+:is(button,.btn):not(#bulb,.film,.who){background:var(--n);box-shadow:0 0 16px 1px color-mix(in srgb,var(--n) 80%,transparent),inset 0 0 10px #ffffffb3}
+:is(button,.btn):not(#bulb,.film,.who):is(:hover,:focus-visible){box-shadow:0 0 30px 6px var(--n),inset 0 0 14px #fff}
+:is(.opt[aria-pressed=false],[aria-disabled=true]):not(#bulb,.film,.who){background:#c3ced6;box-shadow:none}[aria-disabled=true]{cursor:default;scale:1!important}
 </style>
 <div id="stage" role="dialog" aria-modal="true" aria-labelledby="sname" hidden><div class="box"><button id="sclose" aria-label="Close">×</button><h2 id="sname" tabindex="-1"></h2>
 <ol id="lamps" aria-live="polite" hidden><li data-k="spark"><div><svg class="face" aria-hidden="true"></svg><svg class="think" viewBox="0 0 130 104" aria-hidden="true"><g fill="#fff" stroke="#10223a" stroke-width="5"><circle cx="12" cy="96" r="5"/><circle cx="27" cy="82" r="8.500"/><path d="M42 66C22 66 18 40 38 36C38 14 66 6 78 20C96 8 120 22 112 42C128 54 116 74 98 70C88 82 54 82 42 66Z" stroke-linejoin="round"/></g><g fill="#10223a"><circle cx="53" cy="46" r="6"/><circle cx="74" cy="46" r="6"/><circle cx="95" cy="46" r="6"/></g></svg></div><p></p></li><li data-k="plug"><div><svg class="face" aria-hidden="true"></svg><svg class="think" viewBox="0 0 130 104" aria-hidden="true"><g fill="#fff" stroke="#10223a" stroke-width="5"><circle cx="12" cy="96" r="5"/><circle cx="27" cy="82" r="8.500"/><path d="M42 66C22 66 18 40 38 36C38 14 66 6 78 20C96 8 120 22 112 42C128 54 116 74 98 70C88 82 54 82 42 66Z" stroke-linejoin="round"/></g><g fill="#10223a"><circle cx="53" cy="46" r="6"/><circle cx="74" cy="46" r="6"/><circle cx="95" cy="46" r="6"/></g></svg></div><p></p></li><li data-k="cop"><div><svg class="face" aria-hidden="true"></svg><svg class="think" viewBox="0 0 130 104" aria-hidden="true"><g fill="#fff" stroke="#10223a" stroke-width="5"><circle cx="12" cy="96" r="5"/><circle cx="27" cy="82" r="8.500"/><path d="M42 66C22 66 18 40 38 36C38 14 66 6 78 20C96 8 120 22 112 42C128 54 116 74 98 70C88 82 54 82 42 66Z" stroke-linejoin="round"/></g><g fill="#10223a"><circle cx="53" cy="46" r="6"/><circle cx="74" cy="46" r="6"/><circle cx="95" cy="46" r="6"/></g></svg></div><p></p></li></ol>
 <div id="prog" role="progressbar" aria-label="New idea progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
 <button class="film" id="sfilm"><svg id="spic" viewBox="0 0 240 160" aria-hidden="true"></svg><span id="scap"></span></button><p id="mnote" role="status"></p>
-<div class="row"><button class="go" id="snew"></button><button id="sready">Show me a ready-made one</button><button id="splay">Play it again</button><button id="smore">Read more</button></div><div class="row"><button class="opt" id="words">Show words</button><button class="opt" data-opt="sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500V14.500H8L13 19V5L8 9.500Z"/><path class="yes" d="M16.500 9Q18.500 12 16.500 15M19 6.500Q22.500 12 19 17.500"/><path class="no" d="M16.500 9.500L21.500 14.500M21.500 9.500L16.500 14.500"/></svg><span><i>Sound </i><b>on</b></span></button><button class="opt" data-opt="motion"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="15.500" cy="12" r="6"/><path class="yes" d="M6.500 7H3M5.500 12H1.500M6.500 17H3"/><path class="no" d="M1.500 9.500L6.500 14.500M6.500 9.500L1.500 14.500"/></svg><span><i>Animation </i><b>on</b></span></button></div></div></div>
+<div class="row"><button class="go" id="snew"></button><button id="sready">Show me a ready-made one</button><button id="sback">Previous step</button><button id="splay">Play it again</button><button id="smore">Read more</button></div><div class="row"><button class="opt" id="words">Show words</button><button class="opt" data-opt="sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500V14.500H8L13 19V5L8 9.500Z"/><path class="yes" d="M16.500 9Q18.500 12 16.500 15M19 6.500Q22.500 12 19 17.500"/><path class="no" d="M16.500 9.500L21.500 14.500M21.500 9.500L16.500 14.500"/></svg><span><i>Sound </i><b>on</b></span></button><button class="opt" data-opt="motion"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="15.500" cy="12" r="6"/><path class="yes" d="M6.500 7H3M5.500 12H1.500M6.500 17H3"/><path class="no" d="M1.500 9.500L6.500 14.500M6.500 9.500L1.500 14.500"/></svg><span><i>Animation </i><b>on</b></span></button></div></div></div>
 <div id="talk" hidden><svg aria-hidden="true"></svg><div><b></b><p role="status"></p></div><button id="hush">Stop</button></div>
 
 <script src="cast.js"></script><script src="pov.js"></script><script src="maker.js"></script>
@@ -232,7 +255,7 @@ let from=null;const staged=()=>!$('stage').hidden;
 const stage=(mode,title,note='')=>{
  if(!staged()){from=document.activeElement;$('stage').hidden=false;document.documentElement.style.overflow='hidden';document.querySelectorAll('body>nav,body>header,body>section,body>footer').forEach(x=>x.inert=true)}
  $('stage').classList.toggle('work',mode==='work');$('sname').textContent=title;$('mnote').textContent=note;$('mnote').hidden=!note;$('lamps').hidden=mode!=='work';$('sfilm').hidden=mode!=='show';
- $('snew').hidden=mode==='work';$('snew').textContent=mode==='show'?'Invent':'Try again';$('sready').hidden=mode!=='oops';$('splay').hidden=$('smore').hidden=mode!=='show';
+ $('snew').hidden=mode==='work';$('snew').textContent=mode==='show'?'Invent':'Try again';$('sready').hidden=mode!=='oops';$('sback').hidden=$('splay').hidden=$('smore').hidden=mode!=='show';
  $('stage').scrollTop=0;$('sname').focus({preventScroll:true})};
 const unstage=()=>{if(!staged())return;job?.abort();job=null;clearInterval(creep);quiet();$('stage').hidden=true;document.documentElement.style.overflow='';document.querySelectorAll('[inert]').forEach(x=>x.inert=false);from?.focus?.({preventScroll:true})};
 $('words').addEventListener('click',()=>{$('words').textContent=$('stage').classList.toggle('words')?'Hide words':'Show words'});
@@ -268,7 +291,7 @@ const draw=(svg,S,play)=>{if(!play||still()){svg.innerHTML=S.map(settle).join(''
 // Apps play in first person. Comics saved before that still play the old way.
 const film=(svg,F,n,play)=>F[n].world?POV.show(svg,F[n],play&&!still(),!F[n-1]?.screen,draw):draw(svg,F[n].shapes,play);
 let at=0,fr=0;const D=()=>IDEAS[at];
-const frame=(n,play)=>{fr=n;const f=D().view.frames[n];for(const[p,c]of[['pic','cap'],['spic','scap']]){film($(p),D().view.frames,n,play);$(c).textContent=f.cap}$('sfilm').setAttribute('aria-label',f.cap+' Tap for the next picture');$('film').setAttribute('aria-label',f.cap+' Tap for the next picture');$('dots').innerHTML=D().view.frames.map((_,i)=>`<i class="${i===n?'on':''}"></i>`).join('')};
+const frame=(n,play)=>{fr=n;for(const id of['back','sback'])$(id).setAttribute('aria-disabled',!n);const f=D().view.frames[n];for(const[p,c]of[['pic','cap'],['spic','scap']]){film($(p),D().view.frames,n,play);$(c).textContent=f.cap}$('sfilm').setAttribute('aria-label',f.cap+' Tap for the next picture');$('film').setAttribute('aria-label',f.cap+' Tap for the next picture');$('dots').innerHTML=D().view.frames.map((_,i)=>`<i class="${i===n?'on':''}"></i>`).join('')};
 // One idea, one person: the hands only change when you move to another idea.
 let whose=null;
 const pick=(i,play)=>{at=(i+IDEAS.length)%IDEAS.length;const d=D();if(d!==whose){whose=d;POV.someone()}[...$('tabs').children].forEach((b,n)=>b.setAttribute('aria-pressed',n===at));$('iname').textContent=d.name;$('ipitch').textContent=d.pitch;const v=d.rival;$('diff').querySelector('b').textContent=v?.found?'How it’s different':'Has it been made?';$('diff').querySelector('span').textContent=v?.found?v.diff:v?'Copy Cop searched and found nothing like it. He can miss things.':'Copy Cop could not check this one.';$('duel').hidden=!d.duel||!v?.found;extras();if(!$('duel').hidden)for(const k of['them','ours']){const f=$('duel').querySelector('.'+k);draw(f.querySelector('svg'),d.duel[k],false);f.querySelector('figcaption').textContent=k==='ours'?d.name:d.rival.name.replace(/\s*\(.*\)/,'')}frame(0,play)};
@@ -349,7 +372,9 @@ const invent=async()=>{
   IDEAS.unshift(d);keep();tabs();pick(0,true);cue('light');shown=true;stage('show',d.name);playIdea()
  }catch(e){if(!signal.aborted){quiet();stage('oops','No new idea this time',WHY[e?.code]||'That one came out scrambled. Press to try again.')}}
  finally{if(job===my){job=null;clearInterval(creep)}}};
-$('make').addEventListener('click',invent);$('nexti').addEventListener('click',invent);$('make2').addEventListener('click',invent);
+$('make').addEventListener('click',invent);$('nexti').addEventListener('click',invent);
+// One picture back. The first picture has nothing before it, so the button rests there.
+for(const id of['back','sback'])$(id).addEventListener('click',()=>{if(!fr)return;quiet();cue('flip');frame(fr-1,true)});
 
 // What's behind the idea, and Play's plan for it.
 const bit=(h,t)=>`<p><b>${esc(h)}</b><br>${esc(t)}</p>`;
@@ -414,7 +439,7 @@ document.querySelectorAll('[data-opt]').forEach(b=>b.addEventListener('click',()
 document.addEventListener('pointerover',e=>{const b=e.target.closest?.('button,.btn');if(e.pointerType==='mouse'&&b&&!b.contains(e.relatedTarget))cue('grow')});
 document.addEventListener('pointerdown',e=>{if(e.target.closest?.('button,.btn'))cue('down')});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)quiet()});
-tabs();paint();pick(0,false);sparkNote();
+tabs();paint();pick(0,false);sparkNote();window.lumenReady?.();
 (window.claude?.use?window.claude.use('sample').catch(()=>null):Promise.resolve(null)).then(x=>{sample=x});
 window.claude?.use?.('tts').then(t=>{tts=t}).catch(()=>{});
 }</script>
