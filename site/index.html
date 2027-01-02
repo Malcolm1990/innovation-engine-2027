@@ -75,9 +75,14 @@ body:not(.lit) #bulb:is(:hover,:focus-visible){background:#c9c08f}body:not(.lit)
 #maker{background:var(--sky);border:6px solid var(--ink);border-radius:30px;padding:clamp(10px,1.4vw,16px);margin-bottom:26px;display:grid;gap:16px;justify-items:center;text-align:center}
 #make,#snew{background:var(--go)}
 #make{width:100%;min-height:clamp(320px,62vh,640px);font-size:clamp(88px,21vw,240px);line-height:1;padding:12px;border-width:6px;border-radius:22px}#make:hover{scale:1.01}#make:active{scale:.98}
-#lamps{list-style:none;margin:0;padding:0;width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}#lamps[hidden]{display:none}
-#lamps li{background:#8fc9e8;border:4px solid var(--ink);border-radius:20px;padding:14px;transition:background .4s}#lamps li.now{background:#fff}#lamps li.done{background:var(--sun)}#lamps svg{width:70px;height:70px;overflow:visible}#lamps li.now svg{animation:hop .5s ease-in-out infinite alternate}#lamps p{font:600 17px/1.25 Outfit,system-ui,sans-serif;overflow-wrap:anywhere}
-@media(max-width:600px){#lamps{grid-template-columns:1fr}#lamps li{display:grid;grid-template-columns:60px minmax(0,1fr);gap:12px;align-items:center;text-align:left;padding:8px 14px}#lamps svg{width:54px;height:54px}}
+/* While an idea is being made: one helper at a time, thinking. The words wait behind a button, and screen readers still get them. */
+#lamps{list-style:none;margin:0;padding:0;width:100%}#lamps[hidden],#lamps li:not(.now){display:none}
+#lamps li{display:grid;justify-items:center;gap:12px;animation:arrive .4s cubic-bezier(.2,1.5,.4,1)}#lamps div{position:relative;width:min(300px,100%);padding-top:64px;display:grid;place-items:center}
+#lamps .face{width:200px;height:200px;overflow:visible;transform-origin:50% 100%;animation:ponder 1.6s ease-in-out infinite alternate}@keyframes ponder{from{transform:rotate(-4deg)}to{transform:rotate(4deg) translateY(-6px)}}
+#lamps .think{position:absolute;top:-4px;right:-16px;width:124px;overflow:visible}#lamps .think g+g circle{animation:dot 1.2s ease-in-out infinite}#lamps .think g+g circle:nth-child(2){animation-delay:.2s}#lamps .think g+g circle:nth-child(3){animation-delay:.4s}@keyframes dot{0%,60%,100%{opacity:.25}30%{opacity:1}}
+#lamps p{font:600 20px/1.3 Outfit,system-ui,sans-serif;overflow-wrap:anywhere}
+#prog{width:min(360px,100%);height:28px;background:#fff;border:5px solid var(--ink);border-radius:99px;overflow:hidden}#prog i{display:block;height:100%;width:0;background:var(--sun);border-right:5px solid var(--ink);transition:width .3s linear}
+#stage:not(.work) :is(#words,#prog){display:none}#stage.work:not(.words) :is(#sname,#mnote,#lamps p),#stage.work:not(.words)~#talk{position:absolute;width:1px;height:1px;min-height:0;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}#stage.work:not(.words)~#talk #hush{display:none}
 #more{border-top:4px solid var(--ink);margin-top:18px}#more details+details,#more>details{border-bottom:4px solid var(--ink)}#more p{font-size:17px;padding:0 0 14px}#more b{font-family:Outfit,system-ui,sans-serif}#more button{margin-bottom:16px}
 #tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}#tabs button{min-height:48px;padding:8px 18px;font-size:17px}#tabs button[aria-pressed=true]{background:var(--sun)}
 .show{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:32px;align-items:start}
@@ -184,9 +189,10 @@ footer{background:var(--ink);color:#fff;padding:26px max(20px,calc(50vw - 600px)
 #stage .row{justify-content:center}
 </style>
 <div id="stage" role="dialog" aria-modal="true" aria-labelledby="sname" hidden><div class="box"><button id="sclose" aria-label="Close">×</button><h2 id="sname" tabindex="-1"></h2>
-<ol id="lamps" hidden><li data-k="spark"><svg aria-hidden="true"></svg><p></p></li><li data-k="plug"><svg aria-hidden="true"></svg><p></p></li><li data-k="cop"><svg aria-hidden="true"></svg><p></p></li></ol>
+<ol id="lamps" aria-live="polite" hidden><li data-k="spark"><div><svg class="face" aria-hidden="true"></svg><svg class="think" viewBox="0 0 130 104" aria-hidden="true"><g fill="#fff" stroke="#10223a" stroke-width="5"><circle cx="12" cy="96" r="5"/><circle cx="27" cy="82" r="8.500"/><path d="M42 66C22 66 18 40 38 36C38 14 66 6 78 20C96 8 120 22 112 42C128 54 116 74 98 70C88 82 54 82 42 66Z" stroke-linejoin="round"/></g><g fill="#10223a"><circle cx="53" cy="46" r="6"/><circle cx="74" cy="46" r="6"/><circle cx="95" cy="46" r="6"/></g></svg></div><p></p></li><li data-k="plug"><div><svg class="face" aria-hidden="true"></svg><svg class="think" viewBox="0 0 130 104" aria-hidden="true"><g fill="#fff" stroke="#10223a" stroke-width="5"><circle cx="12" cy="96" r="5"/><circle cx="27" cy="82" r="8.500"/><path d="M42 66C22 66 18 40 38 36C38 14 66 6 78 20C96 8 120 22 112 42C128 54 116 74 98 70C88 82 54 82 42 66Z" stroke-linejoin="round"/></g><g fill="#10223a"><circle cx="53" cy="46" r="6"/><circle cx="74" cy="46" r="6"/><circle cx="95" cy="46" r="6"/></g></svg></div><p></p></li><li data-k="cop"><div><svg class="face" aria-hidden="true"></svg><svg class="think" viewBox="0 0 130 104" aria-hidden="true"><g fill="#fff" stroke="#10223a" stroke-width="5"><circle cx="12" cy="96" r="5"/><circle cx="27" cy="82" r="8.500"/><path d="M42 66C22 66 18 40 38 36C38 14 66 6 78 20C96 8 120 22 112 42C128 54 116 74 98 70C88 82 54 82 42 66Z" stroke-linejoin="round"/></g><g fill="#10223a"><circle cx="53" cy="46" r="6"/><circle cx="74" cy="46" r="6"/><circle cx="95" cy="46" r="6"/></g></svg></div><p></p></li></ol>
+<div id="prog" role="progressbar" aria-label="New idea progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
 <button class="film" id="sfilm"><svg id="spic" viewBox="0 0 240 160" aria-hidden="true"></svg><span id="scap"></span></button><p id="mnote" role="status"></p>
-<div class="row"><button class="go" id="snew"></button><button id="sready">Show me a ready-made one</button><button id="splay">Play it again</button><button id="smore">Read more</button></div><div class="row"><button class="opt" data-opt="sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500V14.500H8L13 19V5L8 9.500Z"/><path class="yes" d="M16.500 9Q18.500 12 16.500 15M19 6.500Q22.500 12 19 17.500"/><path class="no" d="M16.500 9.500L21.500 14.500M21.500 9.500L16.500 14.500"/></svg><span><i>Sound </i><b>on</b></span></button><button class="opt" data-opt="motion"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="15.500" cy="12" r="6"/><path class="yes" d="M6.500 7H3M5.500 12H1.500M6.500 17H3"/><path class="no" d="M1.500 9.500L6.500 14.500M6.500 9.500L1.500 14.500"/></svg><span><i>Animation </i><b>on</b></span></button></div></div></div>
+<div class="row"><button class="go" id="snew"></button><button id="sready">Show me a ready-made one</button><button id="splay">Play it again</button><button id="smore">Read more</button></div><div class="row"><button class="opt" id="words">Show words</button><button class="opt" data-opt="sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500V14.500H8L13 19V5L8 9.500Z"/><path class="yes" d="M16.500 9Q18.500 12 16.500 15M19 6.500Q22.500 12 19 17.500"/><path class="no" d="M16.500 9.500L21.500 14.500M21.500 9.500L16.500 14.500"/></svg><span><i>Sound </i><b>on</b></span></button><button class="opt" data-opt="motion"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="15.500" cy="12" r="6"/><path class="yes" d="M6.500 7H3M5.500 12H1.500M6.500 17H3"/><path class="no" d="M1.500 9.500L6.500 14.500M6.500 9.500L1.500 14.500"/></svg><span><i>Animation </i><b>on</b></span></button></div></div></div>
 <div id="talk" hidden><svg aria-hidden="true"></svg><div><b></b><p role="status"></p></div><button id="hush">Stop</button></div>
 
 <script src="cast.js"></script><script src="pov.js"></script><script src="maker.js"></script>
@@ -225,10 +231,11 @@ const lit=()=>{if(document.body.classList.contains('lit'))return;document.body.c
 let from=null;const staged=()=>!$('stage').hidden;
 const stage=(mode,title,note='')=>{
  if(!staged()){from=document.activeElement;$('stage').hidden=false;document.documentElement.style.overflow='hidden';document.querySelectorAll('body>nav,body>header,body>section,body>footer').forEach(x=>x.inert=true)}
- $('sname').textContent=title;$('mnote').textContent=note;$('mnote').hidden=!note;$('lamps').hidden=mode!=='work';$('sfilm').hidden=mode!=='show';
+ $('stage').classList.toggle('work',mode==='work');$('sname').textContent=title;$('mnote').textContent=note;$('mnote').hidden=!note;$('lamps').hidden=mode!=='work';$('sfilm').hidden=mode!=='show';
  $('snew').hidden=mode==='work';$('snew').textContent=mode==='show'?'Invent':'Try again';$('sready').hidden=mode!=='oops';$('splay').hidden=$('smore').hidden=mode!=='show';
  $('stage').scrollTop=0;$('sname').focus({preventScroll:true})};
-const unstage=()=>{if(!staged())return;job?.abort();job=null;quiet();$('stage').hidden=true;document.documentElement.style.overflow='';document.querySelectorAll('[inert]').forEach(x=>x.inert=false);from?.focus?.({preventScroll:true})};
+const unstage=()=>{if(!staged())return;job?.abort();job=null;clearInterval(creep);quiet();$('stage').hidden=true;document.documentElement.style.overflow='';document.querySelectorAll('[inert]').forEach(x=>x.inert=false);from?.focus?.({preventScroll:true})};
+$('words').addEventListener('click',()=>{$('words').textContent=$('stage').classList.toggle('words')?'Hide words':'Show words'});
 const go=el=>el.scrollIntoView({behavior:still()?'auto':'smooth',block:el.offsetHeight>innerHeight-90?'start':'center'});
 
 // ---- The ideas, drawn with the same drawing words Lumen uses ----
@@ -303,35 +310,41 @@ const sparkNote=()=>{const w=spark.made.at(-1);$('grown').hidden=!w;if(w)$('grow
 const upgrade=async(old,leap,signal)=>{const names=ways().map(w=>w.name);let w=null;
  try{await ask(M.upgradePrompt(old,leap,spark.clue,names),{signal},v=>!!(w=M.cleanWay(v,names)))}catch(e){if(signal.aborted||e?.code!=='bad_answer')throw e}
  return w?{...w,from:old.name,level:old.level+1,path:[...(old.path||[old.name]),w.name].slice(-6)}:old};
-const lamp=(n,c,t)=>{const l=$('lamps').children[n];if(c==='done'&&l.className!=='done')cue('step');l.className=c;if(t!=null)l.querySelector('p').textContent=t};
+const lamp=(n,c,t)=>{const l=$('lamps').children[n],was=l.className;if(c==='done'&&was!=='done')cue('step');l.className=c;if(c==='now'&&was!=='now')face(l.querySelector('svg'),l.dataset.k);if(t!=null)l.querySelector('p').textContent=t};
+// The bar jumps ahead when a step is really finished, and creeps in between because nobody knows how long a step takes.
+// It never goes back, and it only fills up when the idea is ready.
+const PARTS=[[2,20,15],[22,45,20],[47,65,20],[67,96,40]];let far=0,creep=0;
+const showFar=v=>{far=v;$('prog').firstElementChild.style.width=v+'%';$('prog').setAttribute('aria-valuenow',Math.round(v))};
+const part=n=>{clearInterval(creep);const[from,to,secs]=PARTS[n];showFar(n?Math.max(far,from):from);creep=setInterval(()=>{if(far<to)showFar(far+(to-far)*.25/secs)},250)};
 const ask=async(q,o,ok)=>{for(let i=0;;i++){const v=await sample.json(q,{cache:false,...o});if(ok(v))return v;if(i)throw{code:'bad_answer'}}};
 const WHY={not_granted:'To invent a new one, Claude needs your OK first. Press again and say yes.',rate_limited:'You’ve used up your Claude for now. Try again later.',all_taken:'Three ideas in a row already existed, so Copy Cop threw them out. Press again!'};
 const ready=async()=>{for(let i=0;i<12&&sample===undefined;i++)await wait(300);return sample};
 const invent=async()=>{
  if(job)return;
- lit();quiet();stage('work','Inventing something new','Waking up.');[...$('lamps').children].forEach((l,i)=>{lamp(i,'',['Finding a better way to think','Waiting','Waiting'][i]);face(l.querySelector('svg'),l.dataset.k)});
+ lit();quiet();stage('work','Inventing something new','Waking up.');[...$('lamps').children].forEach((l,i)=>{lamp(i,'',['Finding a better way to think','Waiting','Waiting'][i])});lamp(0,'now');part(0);
  const my=job=new AbortController(),signal=my.signal,stop=()=>{if(signal.aborted)throw{code:'stopped'}};
  try{
   const can=await ready();stop();if(!can){readyMade('Brand-new ideas need you to be signed in to Claude. Here’s one Lumen made earlier.');return}
-  lamp(0,'now');$('mnote').textContent='This takes a minute or two.';
+  $('mnote').textContent='This takes a minute or two.';
   const seen=[...M.K.made,...IDEAS.map(d=>`${d.name}: ${d.pitch.slice(0,90)}`)];let p=null,rival=null,last=null;
   for(let t=0;t<3&&!p;t++){
    const area=any(M.AREAS),c=last?{way:last,leap:true}:M.choose(ways());lamp(0,'now',`Upgrading ${c.way.name}`);if(t){lamp(1,'','Waiting');lamp(2,'','Waiting')}
-   const up=await upgrade(c.way,c.leap,signal);stop();lamp(0,'done',up.name);lamp(1,'now',t?'Trying a different idea':'Thinking hard');lamp(2,'','Waiting');line('spark',up.better||`I pick ${up.name}.`);
+   const up=await upgrade(c.way,c.leap,signal);stop();lamp(0,'done',up.name);lamp(1,'now',t?'Trying a different idea':'Thinking hard');part(1);lamp(2,'','Waiting');line('spark',up.better||`I pick ${up.name}.`);
    const v=await ask(M.inventPrompt(up,area,seen.map(x=>'- '+x).join('\n')),{signal},M.okIdea);stop();
    p={name:M.str(v.name,40),area,method:up.name,...(up.from?{grew:{path:up.path,weak:up.weak,better:up.better,next:up.next}}:{}),tags:[]};for(const[k,n]of[['pitch',300],['save',220],['spark',300],['plug',300],['how',500],['catch',300]])p[k]=M.str(v[k],n);
    if(IDEAS.some(d=>d.name.toLowerCase()===p.name.toLowerCase())){seen.push(p.name);p=null;continue}
-   lamp(1,'done',p.name);lamp(2,'now','Looking for one like it');line('plug',`I made ${p.name}!`);rival=null;let useful=NaN;
+   lamp(1,'done',p.name);lamp(2,'now','Looking for one like it');part(2);line('plug',`I made ${p.name}!`);rival=null;let useful=NaN;
    let web=false;try{web=!!(await sample.limits()).webSearch}catch{}
    if(web)try{const q=await sample.json(M.checkPrompt(p),{signal,cache:false,webSearch:true});useful=Number(q?.useful??NaN);rival=q?.found&&q.name?{found:true,name:M.str(q.name,60),url:/^https:\/\//.test(q.url||'')?M.str(q.url,400):'',same:Number(q.same)||0,diff:M.str(q.diff,400)}:q?.found===false?{found:false}:null}catch(e){if(signal.aborted||e?.code==='rate_limited')throw e}
    stop();learn(up,p,rival,useful);last={...up,level:up.level||0,runs:spark.runs[up.name]};if(rival?.found&&rival.same>=8){lamp(2,'now',`Too close to ${rival.name}. Out it goes!`);cue('bye');line('cop','Hold it! Somebody made that already.');seen.push(`${p.name}: ${p.pitch.slice(0,90)}`);p=null}}
   if(!p)throw{code:'all_taken'};
-  lamp(2,'done',rival?.found?'It’s different enough':rival?'Nothing like it found':'Could not check');lamp(1,'now',`Drawing ${p.name}`);if(rival)line('cop',rival.found?'I checked. Ours is different.':'I checked. I found nothing like it.');
+  lamp(2,'done',rival?.found?'It’s different enough':rival?'Nothing like it found':'Could not check');lamp(1,'now',`Drawing ${p.name}`);part(3);if(rival)line('cop',rival.found?'I checked. Ours is different.':'I checked. I found nothing like it.');
   const[drawn,duel]=await Promise.all([ask(M.drawPrompt(p),{signal},v=>!!M.cleanFrames(v)),rival?.found?sample.json(M.duelPrompt(p,rival),{signal,cache:false}).then(M.cleanDuel).catch(()=>null):null]);stop();
   const d={...p,mine:1,born:Date.now(),rival,duel,view:{frames:M.cleanFrames(drawn)}};
+  clearInterval(creep);showFar(100);await wait(400);stop();
   IDEAS.unshift(d);keep();tabs();pick(0,true);cue('light');shown=true;stage('show',d.name);playIdea()
  }catch(e){if(!signal.aborted){quiet();stage('oops','No new idea this time',WHY[e?.code]||'That one came out scrambled. Press to try again.')}}
- finally{if(job===my)job=null}};
+ finally{if(job===my){job=null;clearInterval(creep)}}};
 $('make').addEventListener('click',invent);$('make2').addEventListener('click',invent);
 
 // What's behind the idea, and Play's plan for it.
@@ -388,12 +401,12 @@ $('tour').addEventListener('click',()=>$('tour').textContent==='Stop the tour'?q
 $('hush').addEventListener('click',()=>{quiet();cue('bye')});
 for(const e of['wheel','touchmove'])addEventListener(e,()=>{if(!$('talk').hidden&&!staged())quiet()},{passive:true});
 // The Sound and Animation switches: one pair at the top of the page, one in the pop-up, always in step.
-const paint=()=>document.querySelectorAll('.opt').forEach(b=>{const yes=b.dataset.opt==='sound'?on:moving;b.setAttribute('aria-pressed',yes);b.querySelector('b').textContent=yes?'on':'off'});
+const paint=()=>document.querySelectorAll('[data-opt]').forEach(b=>{const yes=b.dataset.opt==='sound'?on:moving;b.setAttribute('aria-pressed',yes);b.querySelector('b').textContent=yes?'on':'off'});
 const remember=(k,v)=>{try{localStorage.setItem(k,v?'on':'off')}catch{}};
 const flipSound=()=>{on=!on;remember('lumen-sound',on);if(on)cue('ours');else{try{tts?.stop()}catch{}try{speechSynthesis.cancel()}catch{}}};
 // Redraws whatever is showing, so the switch works right away, even halfway through an idea.
 const flipMotion=()=>{moving=!moving;remember('lumen-motion',moving);document.documentElement.classList.toggle('still',!moving);const side=$('duel').dataset.on;if(side)for(const v of[$('duel').querySelector(`.${side} svg`),$('spic')])draw(v,D().duel[side],true);else frame(fr,true);cue('ours')};
-document.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{b.dataset.opt==='sound'?flipSound():flipMotion();paint()}));
+document.querySelectorAll('[data-opt]').forEach(b=>b.addEventListener('click',()=>{b.dataset.opt==='sound'?flipSound():flipMotion();paint()}));
 document.addEventListener('pointerover',e=>{const b=e.target.closest?.('button,.btn');if(e.pointerType==='mouse'&&b&&!b.contains(e.relatedTarget))cue('grow')});
 document.addEventListener('pointerdown',e=>{if(e.target.closest?.('button,.btn'))cue('down')});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)quiet()});
