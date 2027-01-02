@@ -166,7 +166,7 @@ Colours: ink, sky, hot, white, grey, green, sand, gold, pale. hot is for the inv
 Helpers, at most one in a picture: dreamer, builder, breezy, cop, contrarian, guardian (only for safety or permission).
 Movement, written after a shape, times in seconds from 0 to 5: "@from dx dy t0 t1" slides in from an offset, "@to dx dy t0 t1" slides away by an offset, "@show t" appears, "@hide t" disappears. In every picture give 2 to 6 shapes a movement, so it acts out its sentence. A hand gets the same movement as the thing it holds. Never move the ground. On a screen, things appear after the tap that causes them.
 "tap" is where your finger taps the screen: [x, y, time], 0 to 2 taps, time 2 to 4, always on a button or thing you drew.
-Make each thing big and easy to recognise. Nothing may overlap by accident. The words under a picture are one sentence of at most 60 characters, said to "you". ${RULES}
+Make each thing big and easy to recognise. Every rect, circle, poly, sun and arrow gets a dark outline by itself, so draw each part as one whole shape, never as pieces of the same colour side by side. Nothing may overlap by accident. The words under a picture are one sentence of at most 60 characters, said to "you". ${RULES}
 Answer only with JSON: {"frames":[{"cap":"one sentence","world":["rect 0 108 240 52 0 sand","..."]},{"cap":"one sentence","world":["..."],"screen":["..."],"tap":[[50,110,2]]}]}`;
 
 const duelPrompt=(p,v)=>`Draw two small moving pictures that show the difference between a real product and our new invention.
@@ -179,7 +179,7 @@ rect x y w h radius colour | circle x y r colour | sun x y r colour (a sun with 
 Colours: ink, sky, hot, white, grey, green, sand, gold. Use hot only in "ours". Draw every sun with the word sun, never as a circle, and gold (yellow), like "sun 206 32 15 gold", unless the idea itself needs another colour, such as a red sunset. A phone is "rect 60 30 50 90 8 ink" with "rect 65 38 40 72 4 white" on it.
 Helpers (dreamer, builder, breezy, cop, contrarian): at most one a picture, size 40 to 48, x between 32 and 208.
 Movement, written after a shape, times in seconds from 0 to 4: "@from dx dy t0 t1" slides in from an offset, "@to dx dy t0 t1" slides away by an offset, "@show t" appears, "@hide t" disappears. Give 2 to 5 shapes a movement, so the picture tells what happens. Example: "circle 120 60 12 hot @from -80 0 0.5 2".
-Nothing may overlap by accident. No brand names in the pictures. ${RULES}
+Every rect, circle, poly, sun and arrow gets a dark outline by itself, so draw each part as one whole shape, never as pieces of the same colour side by side. Nothing may overlap by accident. No brand names in the pictures. ${RULES}
 Answer only with JSON: {"them":["rect 0 128 240 32 0 sand","..."],"ours":["rect 0 128 240 32 0 sand","..."]}`;
 const cleanDuel=v=>{const f=k=>Array.isArray(v?.[k])&&v[k].length>2?shine(neat(v[k].slice(0,20).map(x=>str(x,160)),false,true)):null,a=f('them'),b=f('ours');return a&&b?{them:a,ours:b}:null};
 // A sun always has rays. A gold ball up in a corner of the sky is a sun too, even if it was drawn as a plain circle.
