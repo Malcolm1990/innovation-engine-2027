@@ -4,23 +4,26 @@
 {const INK='#10223a',SKIN='var(--skin)',SLEEVE='#3a6fe0',LINE=`stroke="var(--crease)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"`;
 const SX=70,SY=16; // where the phone's screen sits in the picture
 const time=x=>Math.max(0,Math.min(7,(Number(x)||0)*.7))*1000;
-const limb=(x1,y1,x2,y2,w,c)=>`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${INK}" stroke-width="${w+6}" stroke-linecap="round"/><path d="M${x1} ${y1}L${x2} ${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
-// Every hand gets the same dark edge, whatever lines are inside it.
-const skin=body=>`<g fill="${INK}" stroke="${INK}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">${body}</g><g fill="${SKIN}" ${LINE}>${body}</g>`;
+const bar=(x1,y1,x2,y2,w,c)=>`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" fill="none"/>`;
+// An arm and its hand share one dark edge, so no line crosses where the back of the hand meets the wrist.
+// "arm" and "sleeve" are x1 y1 x2 y2 width. "at" places the hand.
+const limb=(arm,sleeve,at,body)=>{const[a,b,c,d,w]=arm,[e,f,g,h,v]=sleeve;
+ return bar(a,b,c,d,w+6,INK)+`<g transform="${at}" fill="${INK}" stroke="${INK}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">${body.replaceAll('stroke-opacity="0"','')}</g>`+bar(a,b,c,d,w,SKIN)+bar(e,f,g,h,v+6,INK)+bar(e,f,g,h,v,SLEEVE)+`<g transform="${at}" fill="${SKIN}" ${LINE}>${body}</g>`};
 const nail=(x,y,turn,k=1)=>`<rect x="${-2.9*k}" y="${-3.6*k}" width="${5.8*k}" height="${7.2*k}" rx="${2.7*k}" transform="translate(${x} ${y}) rotate(${turn})" fill="var(--nail)" stroke="none"/>`;
 const digit=(x,y,w,h,turn=0)=>`<rect x="${-w/2}" y="0" width="${w}" height="${h}" rx="${Math.min(w,h)/2}" transform="translate(${x} ${y}) rotate(${turn})"/>`;
+// A finger with no line at its root, so it grows out of the back of the hand.
+const root=(x,y,w,h)=>`<path d="M${x-w/2} ${y+h}V${y+w/2}A${w/2} ${w/2} 0 0 1 ${x+w/2} ${y+w/2}V${y+h}"/>`;
 // One of your own hands. Holding: x y is the edge of the thing, with your thumb in front and your fingers behind it.
 // Reaching: x y is the tip of the middle finger.
 const hand=(side,x,y,pose)=>{const s=side==='right'?-1:1,reach=pose==='reach',wx=x-s*(reach?4:13),wy=y+(reach?56:36),ex=wx-s*(reach?26:24),ey=Math.max(200,wy+44),mid=.32;
- return limb(ex,ey,wx,wy,19,SKIN)+limb(ex,ey,wx+(ex-wx)*mid,wy+(ey-wy)*mid,25,SLEEVE)+`<g transform="translate(${x} ${y}) scale(${s} 1)">${skin(reach
- ?`${digit(18,31,9.5,25,38)}${digit(-15,9,8,30,-14)}${digit(-7.5,2,8.5,34,-6)}${digit(1,0,8.5,35,1)}${digit(9,4,8.5,32,8)}<path d="M-12 30Q-12 24 -6 25H4Q11 25 10 33L7 50Q5 58 -3 58Q-11 58 -12 49Z"/><path d="M-10.500 31Q-8 24.500 0 24.500Q7 24.500 8.500 31L9 40H-10Z" stroke="none"/>${nail(-14,13.5,-14,.85)}${nail(-7,6.5,-6,.9)}${nail(1,4.5,1,.9)}${nail(8.5,8.5,8,.9)}`
- :`${[0,8.2,16.4,24].map((q,i)=>`<path d="M5 ${q}H${[-9,-13,-13,-9][i]}a4.700 4.700 0 0 0 0 9.400H5Z"/>`).join('')}<path d="M-20 30Q-18 20 -8 20Q0 17 5 9Q9 2 14.500 4.500Q20 8 16 15Q10 27 4 35Q0 44 -9 45Q-21 44 -20 30Z"/>${nail(13.4,9.4,30)}`)}</g>`};
+ return limb([ex,ey,wx,wy,19],[ex,ey,wx+(ex-wx)*mid,wy+(ey-wy)*mid,25],`translate(${x} ${y}) scale(${s} 1)`,reach
+ ?`${digit(18,31,9.5,25,38)}${digit(-15,9,8,30,-14)}${digit(-7.5,2,8.5,34,-6)}${digit(1,0,8.5,35,1)}${digit(9,4,8.5,32,8)}<path d="M-12 30Q-12 24 -6 25H4Q11 25 10 33L7 50Q5 58 -3 58Q-11 58 -12 49Z" stroke-opacity="0"/>${nail(-14,13.5,-14,.85)}${nail(-7,6.5,-6,.9)}${nail(1,4.5,1,.9)}${nail(8.5,8.5,8,.9)}`
+ :`${[0,8.2,16.4,24].map((q,i)=>`<path d="M5 ${q}H${[-9,-13,-13,-9][i]}a4.700 4.700 0 0 0 0 9.400H5Z"/>`).join('')}<path d="M-20 30Q-18 20 -8 20Q0 17 5 9Q9 2 14.500 4.500Q20 8 16 15Q10 27 4 35Q0 44 -9 45Q-21 44 -20 30Z" stroke-opacity="0"/><path d="M-9 20Q0 17 5 9Q9 2 14.500 4.500" fill="none"/>${nail(13.4,9.4,30)}`)};
 // The hand that holds the phone: the thumb comes over the front, the fingers wrap round from behind.
-const phoneBack=`${limb(20,216,50,160,28,SKIN)}${limb(12,228,37,184,34,SLEEVE)}`;
 const WRAP=[[83,170],[96.5,168.5],[110,169],[123,171]];
-const phoneFront=`<g transform="translate(-4 0)">${skin(`<path d="M36 190C36 162 45 142 54 122C59 109 63 98 71 98C80 98 82 107 78 115C72 128 71 142 71 190Z"/>${nail(73,105,24,1.35)}`)}</g>${skin(WRAP.map(([y,x])=>`<rect x="${x}" y="${y}" width="${189-x-(y>120?3:0)}" height="13.500" rx="6.700"/>${nail(x+5.6,y+6.8,90,1)}`).join(''))}`;
+const phoneHand=`${limb([20,216,50,160,28],[12,228,37,184,34],'translate(-4 0)',`<path d="M36 190C36 162 45 142 54 122C59 109 63 98 71 98C80 98 82 107 78 115C72 128 71 142 71 190Z" stroke-opacity="0"/>${nail(73,105,24,1.35)}`)}${[[INK,`stroke="${INK}" stroke-width="6" stroke-linejoin="round"`],[SKIN,LINE]].map(([c,l])=>`<g fill="${c}" ${l}>${WRAP.map(([y,x])=>`<rect x="${x}" y="${y}" width="${189-x-(y>120?3:0)}" height="13.500" rx="6.700"/>${nail(x+5.6,y+6.8,90,1)}`).join('')}</g>`).join('')}`;
 // The tip of the pointing finger is at 0 0. The other fingers are curled in.
-const finger=`${limb(86,122,42,66,26,SKIN)}${limb(94,134,59,89,33,SLEEVE)}<g transform="rotate(-33)">${skin(`${digit(-15,39,11,30,-24)}<path d="M-7 42Q-7 36 0 36H22Q33 38 33 50V64Q31 80 13 80Q-7 80 -7 62Z"/>${digit(28,38,9.5,20)}${digit(19.5,34,10,23)}${digit(10.5,32,10.5,25)}<path d="M-6.200 58V5.500Q-6.200 -1.500 0 -1.500Q6.200 -1.500 6.200 5.500V50"/>${nail(0,5,0,1.15)}`)}</g>`;
+const finger=limb([86,122,42,66,26],[94,134,59,89,33],'rotate(-33)',`${digit(-15,39,11,30,-24)}<path d="M-7 42Q-7 36 0 36H22Q33 38 33 50V64Q31 80 13 80Q-7 80 -7 62Z" stroke-opacity="0"/>${root(28,38,9.5,13)}${root(19.5,34,10,17)}${root(10.5,32,10.5,19)}${root(0,-1.5,12.4,50)}${nail(0,5,0,1.15)}`);
 // The hands can be anyone's. Ten tones based on the Monk Skin Tone scale, and every one is equally likely.
 // On the darkest ones the finger lines are lighter than the skin, so those hands are just as easy to see.
 const TONES=['#f6ede4','#f3e7db','#f7ead0','#eadaba','#d7bd96','#a07e56','#825c43','#643f31','#4b3027','#382219'];
@@ -32,7 +35,7 @@ const wide=s=>{const m=/^rect (-?[\d.]+) (-?[\d.]+) ([\d.]+) ([\d.]+) (.*)$/.exe
 
 const show=(svg,f,play,rise,draw)=>{
  const app=Array.isArray(f.screen),taps=app&&Array.isArray(f.tap)?f.tap:[];
- svg.innerHTML=`<g class="world"></g>${app?`<g class="held"><g class="bob">${phoneBack}<rect x="65" y="7" width="110" height="176" rx="13" fill="${INK}"/><svg x="${SX}" y="${SY}" width="100" height="160" viewBox="0 0 100 160"><rect width="100" height="160" rx="5" fill="#fff"/><g class="app"></g></svg>${phoneFront}</g></g>`:''}${play&&taps.length?`${taps.map(t=>`<g transform="translate(${SX+t[0]} ${SY+t[1]})"><circle class="ring" r="12" fill="none" stroke="#ff7a1a" stroke-width="4" opacity="0"/></g>`).join('')}<g class="finger">${finger}</g>`:''}${play?`<path class="lid up" d="M-20 -40H260V76Q120 104 -20 76Z" fill="${INK}"/><path class="lid low" d="M-20 200H260V76Q120 104 -20 76Z" fill="${INK}"/>`:''}`;
+ svg.innerHTML=`<g class="world"></g>${app?`<g class="held"><g class="bob"><rect x="65" y="7" width="110" height="176" rx="13" fill="${INK}"/><svg x="${SX}" y="${SY}" width="100" height="160" viewBox="0 0 100 160"><rect width="100" height="160" rx="5" fill="#fff"/><g class="app"></g></svg>${phoneHand}</g></g>`:''}${play&&taps.length?`${taps.map(t=>`<g transform="translate(${SX+t[0]} ${SY+t[1]})"><circle class="ring" r="12" fill="none" stroke="#ff7a1a" stroke-width="4" opacity="0"/></g>`).join('')}<g class="finger">${finger}</g>`:''}${play?`<path class="lid up" d="M-20 -40H260V76Q120 104 -20 76Z" fill="${INK}"/><path class="lid low" d="M-20 200H260V76Q120 104 -20 76Z" fill="${INK}"/>`:''}`;
  const q=c=>svg.querySelector('.'+c);
  draw(q('world'),f.world.map(wide),play);if(app)draw(q('app'),f.screen.map(s=>s.replace(/^rect 0 0 100 140 /,'rect 0 0 100 160 ')),play);
  if(!play)return;
