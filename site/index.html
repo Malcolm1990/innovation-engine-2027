@@ -16,7 +16,7 @@ button:hover,.btn:hover{scale:1.05;box-shadow:0 6px 0 var(--ink)}button:active,.
 :focus-visible{outline:4px solid var(--hot);outline-offset:3px}
 .band{padding:clamp(56px,8vw,104px) max(20px,calc(50vw - 600px))}
 [hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+html.still{scroll-behavior:auto}html.still *,html.still *::before,html.still *::after{animation:none!important;transition:none!important}
 </style></head>
 <body>
 
@@ -26,11 +26,12 @@ nav .brand{font:700 26px/1 Outfit,system-ui,sans-serif;text-decoration:none;marg
 nav .brand small{font:600 13px/1 Inter,system-ui,sans-serif}
 .logo{color:#fff;-webkit-text-stroke:5px #000;paint-order:stroke fill;stroke-linejoin:round;letter-spacing:.05em}nav .logo{font-size:30px;padding-left:2px}
 nav a.l{font-weight:600;text-decoration:none;min-height:44px;display:flex;align-items:center}nav a.l:hover{text-decoration:underline;text-decoration-thickness:4px;text-decoration-color:var(--hot);text-underline-offset:6px}
-#sound{min-height:48px;padding:6px 16px;font-size:17px;gap:8px;white-space:nowrap}#sound svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.opt{min-height:48px;padding:6px 16px;font-size:17px;gap:8px;white-space:nowrap}.opt svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.opt i,.opt b{font:inherit}.opt[aria-pressed=false]{background:#d5dde3}.opt[aria-pressed=true] .no,.opt[aria-pressed=false] .yes{display:none}nav .opts{display:flex;gap:8px}
+@media(max-width:980px){nav .opt i{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}nav .opt{padding:6px 11px}}
 @media(max-width:760px){nav a.l{display:none}}
 </style>
 <nav><a class="brand" href="#top"><span class="logo">Lumen</span><small>Where ideas light up.</small></a><a class="l" href="#ideas">See ideas</a><a class="l" href="#how">How it works</a><a class="l" href="#free">It’s free</a><a class="l" href="#wear">Clothes</a>
-<button id="sound" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500V14.500H8L13 19V5L8 9.500Z"/><path id="waves" d="M16.500 9Q18.500 12 16.500 15M19 6.500Q22.500 12 19 17.500"/></svg><span>Sound on</span></button></nav>
+<div class="opts"><button class="opt" data-opt="sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500V14.500H8L13 19V5L8 9.500Z"/><path class="yes" d="M16.500 9Q18.500 12 16.500 15M19 6.500Q22.500 12 19 17.500"/><path class="no" d="M16.500 9.500L21.500 14.500M21.500 9.500L16.500 14.500"/></svg><span><i>Sound </i><b>on</b></span></button><button class="opt" data-opt="motion"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="15.500" cy="12" r="6"/><path class="yes" d="M6.500 7H3M5.500 12H1.500M6.500 17H3"/><path class="no" d="M1.500 9.500L6.500 14.500M6.500 9.500L1.500 14.500"/></svg><span><i>Animation </i><b>on</b></span></button></div></nav>
 
 <style>
 #top{position:relative;overflow:hidden;background:#1d5b8c;color:#fff;transition:background 1s,color .6s;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:24px;align-items:center;min-height:min(780px,calc(100vh - 68px));padding-block:40px 190px}
@@ -185,13 +186,15 @@ footer{background:var(--ink);color:#fff;padding:26px max(20px,calc(50vw - 600px)
 <div id="stage" role="dialog" aria-modal="true" aria-labelledby="sname" hidden><div class="box"><button id="sclose" aria-label="Close">×</button><h2 id="sname" tabindex="-1"></h2>
 <ol id="lamps" hidden><li data-k="spark"><svg aria-hidden="true"></svg><p></p></li><li data-k="plug"><svg aria-hidden="true"></svg><p></p></li><li data-k="cop"><svg aria-hidden="true"></svg><p></p></li></ol>
 <button class="film" id="sfilm"><svg id="spic" viewBox="0 0 240 160" aria-hidden="true"></svg><span id="scap"></span></button><p id="mnote" role="status"></p>
-<div class="row"><button class="go" id="snew"></button><button id="sready">Show me a ready-made one</button><button id="splay">Play it again</button><button id="smore">Read more</button></div></div></div>
+<div class="row"><button class="go" id="snew"></button><button id="sready">Show me a ready-made one</button><button id="splay">Play it again</button><button id="smore">Read more</button></div><div class="row"><button class="opt" data-opt="sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500V14.500H8L13 19V5L8 9.500Z"/><path class="yes" d="M16.500 9Q18.500 12 16.500 15M19 6.500Q22.500 12 19 17.500"/><path class="no" d="M16.500 9.500L21.500 14.500M21.500 9.500L16.500 14.500"/></svg><span><i>Sound </i><b>on</b></span></button><button class="opt" data-opt="motion"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="15.500" cy="12" r="6"/><path class="yes" d="M6.500 7H3M5.500 12H1.500M6.500 17H3"/><path class="no" d="M1.500 9.500L6.500 14.500M6.500 9.500L1.500 14.500"/></svg><span><i>Animation </i><b>on</b></span></button></div></div></div>
 <div id="talk" hidden><svg aria-hidden="true"></svg><div><b></b><p role="status"></p></div><button id="hush">Stop</button></div>
 
 <script src="cast.js"></script><script src="pov.js"></script><script src="maker.js"></script>
 <script>{
 
-const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),still=()=>matchMedia('(prefers-reduced-motion:reduce)').matches,wait=ms=>new Promise(r=>setTimeout(r,ms));
+// Animation starts off for anyone whose device asks for less motion, until they switch it on here.
+let moving=!matchMedia('(prefers-reduced-motion:reduce)').matches;try{const m=localStorage.getItem('lumen-motion');if(m)moving=m!=='off'}catch{}document.documentElement.classList.toggle('still',!moving);
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),still=()=>!moving,wait=ms=>new Promise(r=>setTimeout(r,ms));
 const face=(svg,k)=>{svg.innerHTML=CAST[k];const b=svg.getBBox();if(b.width)svg.setAttribute('viewBox',`${b.x-4} ${b.y-4} ${b.width+8} ${b.height+8}`)};
 
 // Everyone's voice. Claude's voices where they're offered, the visitor's own browser voice everywhere else.
@@ -371,8 +374,13 @@ const tour=async()=>{const me=quiet();$('tour').textContent='Stop the tour';lit(
 $('tour').addEventListener('click',()=>$('tour').textContent==='Stop the tour'?quiet():tour());
 $('hush').addEventListener('click',()=>{quiet();cue('bye')});
 for(const e of['wheel','touchmove'])addEventListener(e,()=>{if(!$('talk').hidden&&!staged())quiet()},{passive:true});
-const paint=()=>{$('sound').setAttribute('aria-pressed',on);$('sound').querySelector('span').textContent=on?'Sound on':'Sound off';$('waves').setAttribute('d',on?'M16.5 9Q18.5 12 16.5 15M19 6.5Q22.5 12 19 17.5':'M16.5 9.5L21.5 14.5M21.5 9.5L16.5 14.5')};
-$('sound').addEventListener('click',()=>{on=!on;try{localStorage.setItem('lumen-sound',on?'on':'off')}catch{}paint();if(on)cue('ours');else{try{tts?.stop()}catch{}try{speechSynthesis.cancel()}catch{}}});
+// The Sound and Animation switches: one pair at the top of the page, one in the pop-up, always in step.
+const paint=()=>document.querySelectorAll('.opt').forEach(b=>{const yes=b.dataset.opt==='sound'?on:moving;b.setAttribute('aria-pressed',yes);b.querySelector('b').textContent=yes?'on':'off'});
+const remember=(k,v)=>{try{localStorage.setItem(k,v?'on':'off')}catch{}};
+const flipSound=()=>{on=!on;remember('lumen-sound',on);if(on)cue('ours');else{try{tts?.stop()}catch{}try{speechSynthesis.cancel()}catch{}}};
+// Redraws whatever is showing, so the switch works right away, even halfway through an idea.
+const flipMotion=()=>{moving=!moving;remember('lumen-motion',moving);document.documentElement.classList.toggle('still',!moving);const side=$('duel').dataset.on;if(side)for(const v of[$('duel').querySelector(`.${side} svg`),$('spic')])draw(v,D().duel[side],true);else frame(fr,true);cue('ours')};
+document.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{b.dataset.opt==='sound'?flipSound():flipMotion();paint()}));
 document.addEventListener('pointerover',e=>{const b=e.target.closest?.('button,.btn');if(e.pointerType==='mouse'&&b&&!b.contains(e.relatedTarget))cue('grow')});
 document.addEventListener('pointerdown',e=>{if(e.target.closest?.('button,.btn'))cue('down')});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)quiet()});
