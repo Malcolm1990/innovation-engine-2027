@@ -190,7 +190,7 @@ footer{background:var(--ink);color:#fff;padding:26px max(20px,calc(50vw - 600px)
 #wear #credit{font-size:15px;margin:18px 0 0}#coat{width:100%;max-width:480px;aspect-ratio:400/420;justify-self:center;position:relative;border:4px solid var(--ink);border-radius:24px;overflow:hidden;background:radial-gradient(circle at 50% 42%,#ffe9b466,#ffe9b41f 48%,#0000 75%),url(stock/wall.jpg) center/cover #22262b}
 #coatpic{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 14px 12px #000a)}
 #goods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:18px;max-width:480px}#goods button{flex-direction:column;gap:4px;padding:8px 2px;font-size:16px;min-height:104px}#goods img{width:100%;height:62px;object-fit:contain;display:block}@media(max-width:430px){#goods{gap:6px}#goods button{font-size:14px}}
-#huesh{font-size:22px;margin:0 0 12px}#hues{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:24px}#hues button{gap:10px;font-size:17px;min-height:52px;padding:8px 18px 8px 10px}#hues i{width:32px;height:32px;border-radius:50%;border:3px solid var(--ink)}
+#huesh{font-size:22px;margin:0 0 12px}#hues{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:24px}#hues button{gap:10px;font-size:17px;min-height:52px;padding:8px 18px 8px 10px}#hues i{width:32px;height:32px;border-radius:50%;border:3px solid var(--ink);box-shadow:0 0 0 3px #fff}
 #hprice{font:700 30px/1.1 Outfit,system-ui,sans-serif;margin:0 0 14px!important}
 @media(max-width:860px){#wear{grid-template-columns:1fr}#coat{order:-1;max-width:340px}}
 </style>
@@ -206,10 +206,11 @@ footer{background:var(--ink);color:#fff;padding:26px max(20px,calc(50vw - 600px)
 #sfilm{max-width:calc((100vh - 480px)*1.5);min-width:min(100%,300px)}#sfilm span{min-height:76px;font-size:clamp(17px,2.2vw,22px)}
 #stage .row{justify-content:center}#stage .row:not(:last-child) button{padding-inline:17px}
 /* Neon buttons: each one glows in its own color, and brighter when you point at it. The bulb, the films and the helpers keep their own look. */
-button,.btn{--n:#35f2ff}.row .go{--n:#f6ff2e}#make,#snew{--n:#3dff6e}#tabs button[aria-pressed=true],#goods button[aria-pressed=true],#hues button[aria-pressed=true]{--n:#f6ff2e}.tag .btn{--n:#ff9a1f}#sclose,#hush{--n:#ff7ad9}
-:is(button,.btn):not(#bulb,.film,.who){background:var(--n);box-shadow:0 0 16px 1px color-mix(in srgb,var(--n) 80%,transparent),inset 0 0 10px #ffffffb3}
-:is(button,.btn):not(#bulb,.film,.who):is(:hover,:focus-visible){box-shadow:0 0 30px 6px var(--n),inset 0 0 14px #fff}
-:is(.opt[aria-pressed=false],[aria-disabled=true]):not(#bulb,.film,.who){background:#c3ced6;box-shadow:none}#back,#sback{gap:8px}:is(#back,#sback) svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}[aria-disabled=true]{cursor:default;scale:1!important}
+/* Most buttons are dark with a neon edge, because dark is what stands out on the blue, cream and white sections. The special ones are filled with their own color. */
+button,.btn{--n:#c58bff;--fill:var(--ink);--words:#fff;--edge:var(--n);--shine:var(--n)}.go,#make,#snew,.tag .btn,#sclose,#hush,:is(#tabs,#goods,#hues) button[aria-pressed=true]{--fill:var(--n);--words:var(--ink);--edge:var(--ink);--shine:#fff}.row .go{--n:#f6ff2e}#make,#snew{--n:#3dff6e}#tabs button[aria-pressed=true],#goods button[aria-pressed=true],#hues button[aria-pressed=true]{--n:#f6ff2e}.tag .btn{--n:#ff9a1f}#sclose,#hush{--n:#ff7ad9}
+:is(button,.btn):not(#bulb,.film,.who){background:var(--fill);color:var(--words);border-color:var(--edge);box-shadow:0 0 16px 1px color-mix(in srgb,var(--n) 80%,transparent),inset 0 0 10px color-mix(in srgb,var(--shine) 70%,transparent)}
+:is(button,.btn):not(#bulb,.film,.who):is(:hover,:focus-visible){box-shadow:0 0 30px 6px var(--n),inset 0 0 14px var(--shine)}
+:is(.opt[aria-pressed=false],[aria-disabled=true]):not(#bulb,.film,.who){background:#c3ced6;color:var(--ink);border-color:var(--ink);box-shadow:none}#back,#sback{gap:8px}:is(#back,#sback) svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}[aria-disabled=true]{cursor:default;scale:1!important}
 /* On a phone the row stays on one line, so Previous is always the one on the far right. */
 @media (max-width:620px){.row:has(>#back),.row:has(>#sback){flex-wrap:nowrap;gap:6px;width:100%}.row:has(>#back) button,#stage .row:has(>#sback) button{font-size:15px;padding-inline:7px}:is(#back,#sback){gap:4px}:is(#back,#sback) svg{width:18px;height:18px;flex:none}#sback{flex-direction:column;gap:0}#snew,#back,#sback{flex:none}}
 @media (max-width:350px){.row:has(>#back) button,#stage .row:has(>#sback) button{font-size:13px;padding-inline:3px}}
