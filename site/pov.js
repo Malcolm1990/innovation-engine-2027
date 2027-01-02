@@ -1,23 +1,32 @@
 // First-person view: you look through your own eyes, hold the phone, and tap it.
 // A picture has a "world" (240 by 160, what is around you) and can have a "screen" (100 by 140, the app on your phone)
 // with "tap" points on it: [across, down, when].
-{const INK='#10223a',SKIN='#b9784f',SLEEVE='#3a6fe0',LINE=`stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"`;
+{const INK='#10223a',SKIN='var(--skin)',SLEEVE='#3a6fe0',LINE=`stroke="var(--crease)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"`;
 const SX=70,SY=16; // where the phone's screen sits in the picture
 const time=x=>Math.max(0,Math.min(7,(Number(x)||0)*.7))*1000;
 const limb=(x1,y1,x2,y2,w,c)=>`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${INK}" stroke-width="${w+6}" stroke-linecap="round"/><path d="M${x1} ${y1}L${x2} ${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
-const nail=(x,y,turn,k=1)=>`<rect x="${-2.9*k}" y="${-3.6*k}" width="${5.8*k}" height="${7.2*k}" rx="${2.7*k}" transform="translate(${x} ${y}) rotate(${turn})" fill="#e3b08c" stroke="none"/>`;
+// Every hand gets the same dark edge, whatever lines are inside it.
+const skin=body=>`<g fill="${INK}" stroke="${INK}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">${body}</g><g fill="${SKIN}" ${LINE}>${body}</g>`;
+const nail=(x,y,turn,k=1)=>`<rect x="${-2.9*k}" y="${-3.6*k}" width="${5.8*k}" height="${7.2*k}" rx="${2.7*k}" transform="translate(${x} ${y}) rotate(${turn})" fill="var(--nail)" stroke="none"/>`;
 const digit=(x,y,w,h,turn=0)=>`<rect x="${-w/2}" y="0" width="${w}" height="${h}" rx="${Math.min(w,h)/2}" transform="translate(${x} ${y}) rotate(${turn})"/>`;
 // One of your own hands. Holding: x y is the edge of the thing, with your thumb in front and your fingers behind it.
 // Reaching: x y is the tip of the middle finger.
 const hand=(side,x,y,pose)=>{const s=side==='right'?-1:1,reach=pose==='reach',wx=x-s*(reach?4:13),wy=y+(reach?56:36),ex=wx-s*(reach?26:24),ey=Math.max(200,wy+44),mid=.32;
- return limb(ex,ey,wx,wy,19,SKIN)+limb(ex,ey,wx+(ex-wx)*mid,wy+(ey-wy)*mid,25,SLEEVE)+`<g transform="translate(${x} ${y}) scale(${s} 1)" fill="${SKIN}" ${LINE}>${reach
+ return limb(ex,ey,wx,wy,19,SKIN)+limb(ex,ey,wx+(ex-wx)*mid,wy+(ey-wy)*mid,25,SLEEVE)+`<g transform="translate(${x} ${y}) scale(${s} 1)">${skin(reach
  ?`${digit(18,31,9.5,25,38)}${digit(-15,9,8,30,-14)}${digit(-7.5,2,8.5,34,-6)}${digit(1,0,8.5,35,1)}${digit(9,4,8.5,32,8)}<path d="M-12 30Q-12 24 -6 25H4Q11 25 10 33L7 50Q5 58 -3 58Q-11 58 -12 49Z"/><path d="M-10.500 31Q-8 24.500 0 24.500Q7 24.500 8.500 31L9 40H-10Z" stroke="none"/>${nail(-14,13.5,-14,.85)}${nail(-7,6.5,-6,.9)}${nail(1,4.5,1,.9)}${nail(8.5,8.5,8,.9)}`
- :`${[0,8.2,16.4,24].map((q,i)=>`<path d="M5 ${q}H${[-9,-13,-13,-9][i]}a4.700 4.700 0 0 0 0 9.400H5Z"/>`).join('')}<path d="M-20 30Q-18 20 -8 20Q0 17 5 9Q9 2 14.500 4.500Q20 8 16 15Q10 27 4 35Q0 44 -9 45Q-21 44 -20 30Z"/>${nail(13.4,9.4,30)}`}</g>`};
+ :`${[0,8.2,16.4,24].map((q,i)=>`<path d="M5 ${q}H${[-9,-13,-13,-9][i]}a4.700 4.700 0 0 0 0 9.400H5Z"/>`).join('')}<path d="M-20 30Q-18 20 -8 20Q0 17 5 9Q9 2 14.500 4.500Q20 8 16 15Q10 27 4 35Q0 44 -9 45Q-21 44 -20 30Z"/>${nail(13.4,9.4,30)}`)}</g>`};
 // The hand that holds the phone: the thumb comes over the front, the fingers wrap round from behind.
 const phoneBack=`${limb(20,216,50,160,28,SKIN)}${limb(12,228,37,184,34,SLEEVE)}`;
-const phoneFront=`<g transform="translate(-4 0)"><path d="M36 190C36 162 45 142 54 122C59 109 63 98 71 98C80 98 82 107 78 115C72 128 71 142 71 190Z" fill="${SKIN}" ${LINE}/>${nail(73,105,24,1.35)}</g><g fill="${SKIN}" ${LINE}>${[[83,170],[96.5,168.5],[110,169],[123,171]].map(([y,x])=>`<rect x="${x}" y="${y}" width="${189-x-(y>120?3:0)}" height="13.500" rx="6.700"/>`).join('')}</g>${[[83,170],[96.5,168.5],[110,169],[123,171]].map(([y,x])=>nail(x+5.6,y+6.8,90,1)).join('')}`;
+const WRAP=[[83,170],[96.5,168.5],[110,169],[123,171]];
+const phoneFront=`<g transform="translate(-4 0)">${skin(`<path d="M36 190C36 162 45 142 54 122C59 109 63 98 71 98C80 98 82 107 78 115C72 128 71 142 71 190Z"/>${nail(73,105,24,1.35)}`)}</g>${skin(WRAP.map(([y,x])=>`<rect x="${x}" y="${y}" width="${189-x-(y>120?3:0)}" height="13.500" rx="6.700"/>${nail(x+5.6,y+6.8,90,1)}`).join(''))}`;
 // The tip of the pointing finger is at 0 0. The other fingers are curled in.
-const finger=`${limb(86,122,42,66,26,SKIN)}${limb(94,134,59,89,33,SLEEVE)}<g transform="rotate(-33)" fill="${SKIN}" ${LINE}>${digit(-15,39,11,30,-24)}<path d="M-7 42Q-7 36 0 36H22Q33 38 33 50V64Q31 80 13 80Q-7 80 -7 62Z"/>${digit(28,38,9.5,20)}${digit(19.5,34,10,23)}${digit(10.5,32,10.5,25)}<path d="M-6.200 58V5.500Q-6.200 -1.500 0 -1.500Q6.200 -1.500 6.200 5.500V50"/>${nail(0,5,0,1.15)}</g>`;
+const finger=`${limb(86,122,42,66,26,SKIN)}${limb(94,134,59,89,33,SLEEVE)}<g transform="rotate(-33)">${skin(`${digit(-15,39,11,30,-24)}<path d="M-7 42Q-7 36 0 36H22Q33 38 33 50V64Q31 80 13 80Q-7 80 -7 62Z"/>${digit(28,38,9.5,20)}${digit(19.5,34,10,23)}${digit(10.5,32,10.5,25)}<path d="M-6.200 58V5.500Q-6.200 -1.500 0 -1.500Q6.200 -1.500 6.200 5.500V50"/>${nail(0,5,0,1.15)}`)}</g>`;
+// The hands can be anyone's. Ten tones based on the Monk Skin Tone scale, and every one is equally likely.
+// On the darkest ones the finger lines are lighter than the skin, so those hands are just as easy to see.
+const TONES=['#f6ede4','#f3e7db','#f7ead0','#eadaba','#d7bd96','#a07e56','#825c43','#643f31','#4b3027','#382219'];
+// Picks somebody at random. The same tone can come up again.
+const someone=(i=Math.floor(Math.random()*TONES.length))=>{const r=document.documentElement.style;r.setProperty('--skin',TONES[i]);r.setProperty('--crease',['#a9796a','#9a6b5c','#8a5d4f'][9-i]||INK);r.setProperty('--nail',`color-mix(in srgb,${TONES[i]} 62%,#ffc4ae)`)};
+someone();
 // Grounds and walls run past the edges, so turning your head never shows a gap.
 const wide=s=>{const m=/^rect (-?[\d.]+) (-?[\d.]+) ([\d.]+) ([\d.]+) (.*)$/.exec(s);if(!m||+m[1]>0||+m[3]<240)return s;const top=+m[2]<=0?30:0,low=+m[2]+ +m[4]>=160?30:0;return `rect -30 ${+m[2]-top} 300 ${+m[4]+top+low} ${m[5]}`};
 
@@ -92,4 +101,4 @@ const FRAMES={
   screen:['rect 0 0 100 140 0 pale','rect 0 90 100 6 0 grey','rect 8 50 20 40 5 sky','rect 72 50 20 40 5 green','circle 50 68 27 hot @show 1.5','circle 50 68 22 white @show 1.5','rect 40 50 20 36 5 sand',...button(3,106,94,'Same taste','hot','@show 3')]},
  {cap:'Read the label yourself. Then go home and cook!',world:['rect 0 110 240 50 0 sand','rect 22 76 84 44 10 ink','rect 30 66 68 14 5 grey','line 50 54 50 38 4 grey @show 1','line 66 54 66 32 4 grey @show 1.5','line 82 54 82 38 4 grey @show 2','rect 142 36 52 96 9 sand @from 0 110 1 2.5','rect 142 60 52 44 0 white @from 0 110 1 2.5','text 168 79 13 Tomato @from 0 110 1 2.5','line 152 90 184 90 3 grey @from 0 110 1 2.5','hand right 193 100 @from 0 110 1 2.5']}]};
 for(const d of window.IDEAS)if(FRAMES[d.name])d.view={...d.view,frames:FRAMES[d.name]};
-window.POV={show,hand};}
+window.POV={show,hand,someone,TONES};}

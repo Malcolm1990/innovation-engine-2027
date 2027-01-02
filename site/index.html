@@ -246,7 +246,7 @@ const draw=(svg,S,play)=>{if(!play||still()){svg.innerHTML=S.map(settle).join(''
 const film=(svg,F,n,play)=>F[n].world?POV.show(svg,F[n],play&&!still(),!F[n-1]?.screen,draw):draw(svg,F[n].shapes,play);
 let at=0,fr=0;const D=()=>IDEAS[at];
 const frame=(n,play)=>{fr=n;const f=D().view.frames[n];for(const[p,c]of[['pic','cap'],['spic','scap']]){film($(p),D().view.frames,n,play);$(c).textContent=f.cap}$('sfilm').setAttribute('aria-label',f.cap+' Tap for the next picture');$('film').setAttribute('aria-label',f.cap+' Tap for the next picture');$('dots').innerHTML=D().view.frames.map((_,i)=>`<i class="${i===n?'on':''}"></i>`).join('')};
-const pick=(i,play)=>{at=(i+IDEAS.length)%IDEAS.length;const d=D();[...$('tabs').children].forEach((b,n)=>b.setAttribute('aria-pressed',n===at));$('iname').textContent=d.name;$('ipitch').textContent=d.pitch;const v=d.rival;$('diff').querySelector('b').textContent=v?.found?'How it’s different':'Has it been made?';$('diff').querySelector('span').textContent=v?.found?v.diff:v?'Copy Cop searched and found nothing like it. He can miss things.':'Copy Cop could not check this one.';$('duel').hidden=!d.duel||!v?.found;extras();if(!$('duel').hidden)for(const k of['them','ours']){const f=$('duel').querySelector('.'+k);draw(f.querySelector('svg'),d.duel[k],false);f.querySelector('figcaption').textContent=k==='ours'?d.name:d.rival.name.replace(/\s*\(.*\)/,'')}frame(0,play)};
+const pick=(i,play)=>{POV.someone();at=(i+IDEAS.length)%IDEAS.length;const d=D();[...$('tabs').children].forEach((b,n)=>b.setAttribute('aria-pressed',n===at));$('iname').textContent=d.name;$('ipitch').textContent=d.pitch;const v=d.rival;$('diff').querySelector('b').textContent=v?.found?'How it’s different':'Has it been made?';$('diff').querySelector('span').textContent=v?.found?v.diff:v?'Copy Cop searched and found nothing like it. He can miss things.':'Copy Cop could not check this one.';$('duel').hidden=!d.duel||!v?.found;extras();if(!$('duel').hidden)for(const k of['them','ours']){const f=$('duel').querySelector('.'+k);draw(f.querySelector('svg'),d.duel[k],false);f.querySelector('figcaption').textContent=k==='ours'?d.name:d.rival.name.replace(/\s*\(.*\)/,'')}frame(0,play)};
 const tell=async me=>{const d=D();$('listen').textContent='Stop';if(!await speak('plug',`${d.name}. ${d.pitch}`,me))return false;
  for(let i=0;i<d.view.frames.length;i++){cue('flip');frame(i,true);if(!await speak('spark',d.view.frames[i].cap,me))return false}
  let side='them';if(!d.rival?.found||!d.duel)return speak('cop',$('diff').querySelector('span').textContent,me);
@@ -256,13 +256,13 @@ const playIdea=async()=>{const me=quiet();if(await tell(me))quiet()};
 const tabs=()=>{$('tabs').innerHTML=IDEAS.map((d,i)=>`<button data-i="${i}">${esc(d.name)}</button>`).join('')};
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pick(+b.dataset.i,true);playIdea()}});
 $('film').addEventListener('click',()=>{quiet();cue('flip');fr+1<D().view.frames.length?frame(fr+1,true):pick(at+1,true)});
-$('listen').addEventListener('click',()=>$('listen').textContent==='Stop'?quiet():playIdea());$('nexti').addEventListener('click',()=>{pick(at+1,true);playIdea()});
+$('listen').addEventListener('click',()=>$('listen').textContent==='Stop'?quiet():(POV.someone(),playIdea()));$('nexti').addEventListener('click',()=>{pick(at+1,true);playIdea()});
 // A ready-made idea, in the pop-up.
 let shown=false;const readyMade=note=>{lit();pick(shown?at+1:at,true);shown=true;stage('show',D().name,note);playIdea()};
 for(const i of['press','bulb'])$(i).addEventListener('click',()=>document.body.classList.contains('lit')?invent():lit());
 $('again').addEventListener('click',()=>readyMade());$('sready').addEventListener('click',()=>readyMade());
-$('snew').addEventListener('click',()=>invent());$('splay').addEventListener('click',playIdea);
-$('sfilm').addEventListener('click',()=>{quiet();cue('flip');frame((fr+1)%D().view.frames.length,true)});
+$('snew').addEventListener('click',()=>invent());$('splay').addEventListener('click',()=>{POV.someone();playIdea()});
+$('sfilm').addEventListener('click',()=>{quiet();cue('flip');const next=(fr+1)%D().view.frames.length;if(!next)POV.someone();frame(next,true)});
 $('sclose').addEventListener('click',()=>{unstage();cue('bye')});$('smore').addEventListener('click',()=>{unstage();go($('film'))});
 addEventListener('keydown',e=>{if(e.key==='Escape')unstage()});
 
