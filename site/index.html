@@ -188,7 +188,7 @@ footer{background:var(--ink);color:#fff;padding:26px max(20px,calc(50vw - 600px)
 <div class="row"><button class="go" id="snew"></button><button id="sready">Show me a ready-made one</button><button id="splay">Play it again</button><button id="smore">Read more</button></div></div></div>
 <div id="talk" hidden><svg aria-hidden="true"></svg><div><b></b><p role="status"></p></div><button id="hush">Stop</button></div>
 
-<script src="cast.js"></script><script src="maker.js"></script>
+<script src="cast.js"></script><script src="pov.js"></script><script src="maker.js"></script>
 <script>{
 
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),still=()=>matchMedia('(prefers-reduced-motion:reduce)').matches,wait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -229,20 +229,23 @@ const unstage=()=>{if(!staged())return;job?.abort();job=null;quiet();$('stage').
 const go=el=>el.scrollIntoView({behavior:still()?'auto':'smooth',block:el.offsetHeight>innerHeight-90?'start':'center'});
 
 // ---- The ideas, drawn with the same drawing words Lumen uses ----
-const HELP=['dreamer','builder','guardian','breezy','cop','contrarian'],COL={ink:'#10223a',sky:'#4fb3e8',hot:'#ff7a1a',white:'#ffffff',grey:'#94a9ba',green:'#6cc47c',sand:'#e0bd86',red:'#e8433f',gold:'#ffd84d'},col=c=>COL[c]||COL.ink,num=x=>Math.max(-60,Math.min(300,Number(x)||0));
+const HELP=['dreamer','builder','guardian','breezy','cop','contrarian'],COL={ink:'#10223a',sky:'#4fb3e8',hot:'#ff7a1a',white:'#ffffff',grey:'#94a9ba',green:'#6cc47c',sand:'#e0bd86',red:'#e8433f',gold:'#ffd84d',pale:'#e3f3fc'},col=c=>COL[c]||COL.ink,num=x=>Math.max(-60,Math.min(300,Number(x)||0));
 const chibi=(w,x,y,s)=>{const f=s/266,b=w==='breezy',left=!b&&(x>120&&s<45||x>240),side=b||left?-1:1;return `<g transform="translate(${x} ${y}) scale(${left?-f:f} ${f}) translate(-149 -109)">${CAST[w]}</g><g transform="translate(${x+side*s*(b?.52:.46)} ${y-s*(b?.46:.36)}) scale(${s*.013})">${SIGN[HELP.indexOf(w)]||''}</g>`};
 const shape=s=>{const[k,...a]=String(s).split('@')[0].trim().split(/\s+/),n=a.map(num);
  if(k==='rect')return `<rect x="${n[0]}" y="${n[1]}" width="${Math.max(0,n[2])}" height="${Math.max(0,n[3])}" rx="${Math.max(0,n[4])}" fill="${col(a[5])}"/>`;
  if(k==='circle')return `<circle cx="${n[0]}" cy="${n[1]}" r="${Math.max(0,n[2])}" fill="${col(a[3])}"/>`;
  if(k==='line')return `<line x1="${n[0]}" y1="${n[1]}" x2="${n[2]}" y2="${n[3]}" stroke-width="${Math.max(1,n[4])}" stroke="${col(a[5])}" stroke-linecap="round"/>`;
  if(k==='arrow'){const t=Math.atan2(n[3]-n[1],n[2]-n[0]),q=d=>`${n[2]-13*Math.cos(t+d)},${n[3]-13*Math.sin(t+d)}`;return `<line x1="${n[0]}" y1="${n[1]}" x2="${n[2]-9*Math.cos(t)}" y2="${n[3]-9*Math.sin(t)}" stroke-width="5" stroke="${col(a[4])}" stroke-linecap="round"/><polygon points="${n[2]},${n[3]} ${q(.6)} ${q(-.6)}" fill="${col(a[4])}"/>`}
+ if(k==='hand')return POV.hand(a[0],n[1],n[2],a[3]);
  if(k==='who')return HELP.includes(a[0])?chibi(a[0],n[1],n[2],Math.max(24,Math.min(60,n[3]||36))):'';
  if(k==='poly')return `<polygon points="${a.slice(1).map(p=>p.split(',').slice(0,2).map(num).join(',')).join(' ')}" fill="${col(a[0])}"/>`;
  if(k==='text')return `<text x="${n[0]}" y="${n[1]}" font-family="Outfit,Inter,sans-serif" font-weight="600" font-size="${Math.max(11,Math.min(24,n[2]))}" text-anchor="middle" fill="#10223a">${esc(a.slice(3).join(' ').slice(0,24))}</text>`;return ''};
 const settle=s=>{const c=String(s).split('@').slice(1).map(x=>x.trim().split(/\s+/));if(c.some(q=>q[0]==='hide'))return '';let x=0,y=0;for(const q of c)if(q[0]==='to'){x+=num(q[1]);y+=num(q[2])}return `<g transform="translate(${x} ${y})">${shape(s)}</g>`};
 const draw=(svg,S,play)=>{if(!play||still()){svg.innerHTML=S.map(settle).join('');return}svg.innerHTML=S.map(x=>`<g>${shape(x)}</g>`).join('');[...svg.children].forEach((g,i)=>{const t=x=>Math.max(0,Math.min(7,(Number(x)||0)*.7))*1000;for(const c of String(S[i]).split('@').slice(1)){const q=c.trim().split(/\s+/),k=q[0];try{if(k==='from'||k==='to'){const a=t(q[3]),b=Math.max(a+200,t(q[4])),off=`translate(${num(q[1])}px,${num(q[2])}px)`,o='translate(0px,0px)';g.animate([{transform:k==='from'?off:o},{transform:k==='from'?o:off}],{delay:a,duration:b-a,easing:'ease-in-out',fill:'both',composite:'add'})}if(k==='show')g.animate([{opacity:0},{opacity:1}],{delay:t(q[1]),duration:250,fill:'both'});if(k==='hide')g.animate([{opacity:1},{opacity:0}],{delay:t(q[1]),duration:250,fill:'forwards'})}catch{}}})};
+// Apps play in first person. Comics saved before that still play the old way.
+const film=(svg,F,n,play)=>F[n].world?POV.show(svg,F[n],play&&!still(),!F[n-1]?.screen,draw):draw(svg,F[n].shapes,play);
 let at=0,fr=0;const D=()=>IDEAS[at];
-const frame=(n,play)=>{fr=n;const f=D().view.frames[n];for(const[p,c]of[['pic','cap'],['spic','scap']]){draw($(p),f.shapes,play);$(c).textContent=f.cap}$('sfilm').setAttribute('aria-label',f.cap+' Tap for the next picture');$('film').setAttribute('aria-label',f.cap+' Tap for the next picture');$('dots').innerHTML=D().view.frames.map((_,i)=>`<i class="${i===n?'on':''}"></i>`).join('')};
+const frame=(n,play)=>{fr=n;const f=D().view.frames[n];for(const[p,c]of[['pic','cap'],['spic','scap']]){film($(p),D().view.frames,n,play);$(c).textContent=f.cap}$('sfilm').setAttribute('aria-label',f.cap+' Tap for the next picture');$('film').setAttribute('aria-label',f.cap+' Tap for the next picture');$('dots').innerHTML=D().view.frames.map((_,i)=>`<i class="${i===n?'on':''}"></i>`).join('')};
 const pick=(i,play)=>{at=(i+IDEAS.length)%IDEAS.length;const d=D();[...$('tabs').children].forEach((b,n)=>b.setAttribute('aria-pressed',n===at));$('iname').textContent=d.name;$('ipitch').textContent=d.pitch;const v=d.rival;$('diff').querySelector('b').textContent=v?.found?'How it’s different':'Has it been made?';$('diff').querySelector('span').textContent=v?.found?v.diff:v?'Copy Cop searched and found nothing like it. He can miss things.':'Copy Cop could not check this one.';$('duel').hidden=!d.duel||!v?.found;extras();if(!$('duel').hidden)for(const k of['them','ours']){const f=$('duel').querySelector('.'+k);draw(f.querySelector('svg'),d.duel[k],false);f.querySelector('figcaption').textContent=k==='ours'?d.name:d.rival.name.replace(/\s*\(.*\)/,'')}frame(0,play)};
 const tell=async me=>{const d=D();$('listen').textContent='Stop';if(!await speak('plug',`${d.name}. ${d.pitch}`,me))return false;
  for(let i=0;i<d.view.frames.length;i++){cue('flip');frame(i,true);if(!await speak('spark',d.view.frames[i].cap,me))return false}
@@ -309,7 +312,7 @@ const invent=async()=>{
   if(!p)throw{code:'all_taken'};
   lamp(2,'done',rival?.found?'It’s different enough':rival?'Nothing like it found':'Could not check');lamp(1,'now',`Drawing ${p.name}`);if(rival)line('cop',rival.found?'I checked. Ours is different.':'I checked. I found nothing like it.');
   const[drawn,duel]=await Promise.all([ask(M.drawPrompt(p),{signal},v=>!!M.cleanFrames(v)),rival?.found?sample.json(M.duelPrompt(p,rival),{signal,cache:false}).then(M.cleanDuel).catch(()=>null):null]);stop();
-  const d={...p,mine:1,born:Date.now(),rival,duel,view:{frames:M.cleanFrames(drawn).map(f=>({...f,shapes:M.neat(f.shapes,false,true)}))}};
+  const d={...p,mine:1,born:Date.now(),rival,duel,view:{frames:M.cleanFrames(drawn)}};
   IDEAS.unshift(d);keep();tabs();pick(0,true);cue('light');shown=true;stage('show',d.name);playIdea()
  }catch(e){if(!signal.aborted){quiet();stage('oops','No new idea this time',WHY[e?.code]||'That one came out scrambled. Press to try again.')}}
  finally{if(job===my)job=null}};

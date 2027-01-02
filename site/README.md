@@ -5,6 +5,7 @@ A free page for anyone. Press the light bulb and the town lights up, then a real
 - `index.html`: the page, its sounds, the tour, and the button that invents a brand-new idea.
 - `cast.js`: the characters, and the six ideas anyone can play.
 - `maker.js`: the questions Lumen asks Claude, and the code that tidies its drawings.
+- `pov.js`: the first-person view (your hands, the phone, the tapping finger) and the six ideas drawn that way.
 
 **No account needed:** the six ideas, the tour and the crew.
 

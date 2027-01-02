@@ -159,13 +159,15 @@ Answer only with JSON: {"weak":"one short sentence: what was weak about the old 
 const cleanWay=(v,names)=>{if(!v||!['weak','name','idea','better','next'].every(k=>typeof v[k]==='string'&&v[k].trim()))return null;
  const w={name:str(v.name,40),idea:str(v.idea,400),weak:str(v.weak,200),better:str(v.better,200),next:str(v.next,200)};return names.some(n=>n.toLowerCase()===w.name.toLowerCase())?null:w};
 const checkPrompt=p=>`Search the web for the real product that is closest to this invention. Be a strict detective.\n\n${JSON.stringify({name:p.name,pitch:p.pitch,how:p.how})}\n\nOnly name a product and address you really found in the search. "same" is 0 to 10: 10 means it already does the same job in the same way. "useful" is 0 to 10, scored like a sceptical critic: would people really need our invention often? Most ideas deserve 4 to 6. ${RULES.replace('no brand names, ','')}\nAnswer only with JSON: {"found":true,"name":"the product","url":"https://...","same":4,"useful":5,"diff":"one or two sentences: what that product does, and what is different about ours"} or {"found":false,"useful":5} if nothing close turned up.`;
-const drawPrompt=p=>`Draw this invention as a moving comic of exactly 4 pictures: the annoying moment, what you do, how it helps, the happy end.\n\n${JSON.stringify({name:p.name,pitch:p.pitch,how:p.how,catch:p.catch})}\n\nEach picture is 240 wide and 160 high, made of 6 to 16 shapes. Later shapes are on top. Start each with a ground: "rect 0 128 240 32 0 sand". Shape words:
-rect x y w h radius colour | circle x y r colour | line x1 y1 x2 y2 thickness colour | arrow x1 y1 x2 y2 colour | poly colour x,y x,y x,y | text x y size words (x is the middle of the words; at most 12 letters, or they won't fit on a phone screen; put a word on a thing only if it fits there, else above it) | who helper x y size (x y is the middle of the helper, so keep x between 32 and 208)
-Colours: ink, sky, hot, white, grey, green, sand, gold. hot is for the invention only. A sun is always gold (yellow), like "circle 206 30 16 gold", unless the idea itself needs another colour, such as a red sunset. The background is pale blue. A phone is "rect 60 30 50 90 8 ink" with "rect 65 38 40 72 4 white" on it.
-Helpers, one or two in each picture, size 40 to 50, near the side and never on top of something: dreamer wonders, builder makes, breezy is the customer, cop finds and checks, contrarian shows the opposite, guardian only for safety or permission.
-Movement, written after a shape, times in seconds from 0 to 4: "@from dx dy t0 t1" slides in from an offset, "@to dx dy t0 t1" slides away by an offset, "@show t" appears, "@hide t" disappears. In every picture give 2 to 5 shapes a movement, so it acts out its sentence. Parts that belong together get the same movement. Never move the ground. Example: "circle 120 60 12 hot @from -80 0 0.5 2".
-Make each thing big and easy to recognise. Nothing may overlap by accident, and everything stays inside the picture. The words under a picture are one sentence of at most 60 characters. ${RULES}
-Answer only with JSON: {"frames":[{"cap":"one sentence","shapes":["rect 0 128 240 32 0 sand","..."]}]}`;
+const drawPrompt=p=>`Draw this app as a moving film of exactly 4 pictures, seen in FIRST PERSON, through the eyes of the person using it: the annoying moment, what you do in the app, how it helps, the happy end.\n\n${JSON.stringify({name:p.name,pitch:p.pitch,how:p.how,catch:p.catch})}\n\nNever draw the person using it: you only see what they see, and their own hands. Each picture has a "world": what is in front of your eyes, 240 wide and 160 high. Pictures 2 and 3 also have a "screen": the app on the phone you hold, 100 wide and 140 high. Pictures 1 and 4 have no screen, unless the idea needs it. The phone, the hand holding it and the tapping finger are drawn for you, so never draw a phone.
+The world has 4 to 14 shapes. Later shapes are on top. Start with a ground or a table that reaches the bottom: "rect 0 108 240 52 0 sand". Near things are big and low, far things are small and high. With a screen, the phone covers x 46 to 184, so put world things only at x 0 to 44 or 190 to 240. The screen has 4 to 14 shapes: big, simple buttons, pictures and words that show this app really working. Shape words:
+rect x y w h radius colour | circle x y r colour | line x1 y1 x2 y2 thickness colour | arrow x1 y1 x2 y2 colour | poly colour x,y x,y x,y | text x y size words (x is the middle of the words; at most 12 letters; on the screen size 11 to 16, and at most 9 letters on a button) | who helper x y size (world only: somebody you look at, x y is the middle, size 48 to 60) | hand left x y, hand right x y (world only, never with a screen: your own hand holding something, x y is on the left edge of the thing for the left hand and on its right edge for the right hand, y 70 to 120, drawn after the thing it holds; add the word reach, like "hand right 124 66 reach", for an open hand that reaches or points, x y is then its fingertip)
+Colours: ink, sky, hot, white, grey, green, sand, gold, pale. hot is for the invention only. A sun is always gold. The world's background is pale blue, the screen's is white.
+Helpers, at most one in a picture: dreamer, builder, breezy, cop, contrarian, guardian (only for safety or permission).
+Movement, written after a shape, times in seconds from 0 to 5: "@from dx dy t0 t1" slides in from an offset, "@to dx dy t0 t1" slides away by an offset, "@show t" appears, "@hide t" disappears. In every picture give 2 to 6 shapes a movement, so it acts out its sentence. A hand gets the same movement as the thing it holds. Never move the ground. On a screen, things appear after the tap that causes them.
+"tap" is where your finger taps the screen: [x, y, time], 0 to 2 taps, time 2 to 4, always on a button or thing you drew.
+Make each thing big and easy to recognise. Nothing may overlap by accident. The words under a picture are one sentence of at most 60 characters, said to "you". ${RULES}
+Answer only with JSON: {"frames":[{"cap":"one sentence","world":["rect 0 108 240 52 0 sand","..."]},{"cap":"one sentence","world":["..."],"screen":["..."],"tap":[[50,110,2]]}]}`;
 
 const duelPrompt=(p,v)=>`Draw two small moving pictures that show the difference between a real product and our new invention.
 
@@ -181,21 +183,27 @@ Nothing may overlap by accident. No brand names in the pictures. ${RULES}
 Answer only with JSON: {"them":["rect 0 128 240 32 0 sand","..."],"ours":["rect 0 128 240 32 0 sand","..."]}`;
 const cleanDuel=v=>{const f=k=>Array.isArray(v?.[k])&&v[k].length>2?neat(v[k].slice(0,20).map(x=>str(x,160)),false,true):null,a=f('them'),b=f('ours');return a&&b?{them:a,ours:b}:null};
 const okIdea=v=>v&&['name','pitch','save','spark','plug','how','catch'].every(k=>typeof v[k]==='string'&&v[k].trim());
-const cleanFrames=v=>{const f=(v?.frames||[]).filter(x=>x&&typeof x.cap==='string'&&Array.isArray(x.shapes)&&x.shapes.length>2).slice(0,4).map(x=>({cap:str(x.cap,90),shapes:x.shapes.slice(0,24).map(s=>str(s,160))}));return f.length===4?f:null};
+// Four first-person pictures, and the app has to be on the phone in at least one of them.
+const cleanFrames=v=>{const list=(a,W,H)=>neat(a.slice(0,24).map(x=>str(x,160)),false,true,W,H),f=(v?.frames||[]).filter(x=>x&&typeof x.cap==='string'&&Array.isArray(x.world)&&x.world.length>1).slice(0,4).map(x=>{const o={cap:str(x.cap,90),world:list(x.world,240,160)};
+ if(Array.isArray(x.screen)&&x.screen.length>1){o.screen=list(x.screen.filter(s=>!/^\s*(who|hand)\b/.test(s)),100,140);o.world=o.world.filter(s=>!s.startsWith('hand'));
+  o.tap=(Array.isArray(x.tap)?x.tap:[]).filter(t=>Array.isArray(t)&&t.length>2&&t.every(n=>Number.isFinite(Number(n)))).slice(0,3).map(t=>[Math.max(4,Math.min(96,+t[0])),Math.max(4,Math.min(136,+t[1])),Math.max(1.5,Math.min(5,+t[2]))]).sort((a,b)=>a[2]-b[2])}
+ return o});return f.length===4&&f.some(x=>x.screen)?f:null};
 
-const neat=(shapes,starts,moves)=>{const out=[],solid=[];let last=null;
+const neat=(shapes,starts,moves,W=240,H=160)=>{const out=[],solid=[];let last=null;
  const label=b=>[`rect ${(b.L-5).toFixed(1)} ${(b.T-3).toFixed(1)} ${(b.R-b.L+10).toFixed(1)} ${(b.B-b.T+6).toFixed(1)} 6 ink`,`rect ${(b.L-3.5).toFixed(1)} ${(b.T-1.5).toFixed(1)} ${(b.R-b.L+7).toFixed(1)} ${(b.B-b.T+3).toFixed(1)} 5 white`];
  for(const raw of shapes){const s=String(raw).split('@')[0].trim(),a=s.split(/\s+/),k=a[0],i=String(raw).indexOf('@'),mv=moves&&i>0?' '+String(raw).slice(i):'';
-  if(k==='rect'){const[x,y,w,h]=a.slice(1,5).map(num);if(w<200)solid.push({x,y,w,h,c:a[6]});out.push(s+mv)}
+  if(k==='rect'){const[x,y,w,h]=a.slice(1,5).map(num);if(w<W*.83)solid.push({x,y,w,h,c:a[6]});out.push(s+mv)}
   else if(k==='circle'){const[x,y,q]=a.slice(1,4).map(num);solid.push({x:x-q,y:y-q,w:2*q,h:2*q,c:a[4],round:true});out.push(s+mv)}
-  else if(k==='who'){const z=Math.max(24,Math.min(60,num(a[4])||36)),m=z*(a[1]==='breezy'?.74:.62),x=Math.max(m,Math.min(240-m,num(a[2]))),y=Math.max(z*.6,Math.min(158-z*.5,num(a[3])));out.push(`who ${a[1]} ${x} ${y} ${z}`+mv)}
-  else if(k==='text'){const words=a.slice(4).join(' ').slice(0,24);let z=Math.max(11,Math.min(24,num(a[3])||12));if(words.length*z*.58>228)z=Math.max(11,228/(words.length*.58));
-   const w=words.length*z*.58;let x=num(a[1])+(starts?w/2:0),y=Math.max(z,Math.min(154,num(a[2])));
+  else if(k==='who'){const z=Math.max(24,Math.min(60,num(a[4])||36)),m=z*(a[1]==='breezy'?.74:.62),x=Math.max(m,Math.min(W-m,num(a[2]))),y=Math.max(z*.6,Math.min(H-2-z*.5,num(a[3])));out.push(`who ${a[1]} ${x} ${y} ${z}`+mv)}
+  else if(k==='text'){const words=a.slice(4).join(' ').slice(0,24);let z=Math.max(11,Math.min(24,num(a[3])||12));if(words.length*z*.58>W-12)z=Math.max(W<240?8:11,(W-12)/(words.length*.58));
+   // Words on a phone button shrink to fit the button.
+   if(W<240){const tx=num(a[1]),ty=num(a[2])-z*.35,b=solid.filter(b=>!b.round&&tx>=b.x&&tx<=b.x+b.w&&ty>=b.y&&ty<=b.y+b.h).pop();if(b&&words.length*z*.58>b.w-4)z=Math.max(8,(b.w-4)/(words.length*.58))}
+   const w=words.length*z*.58;let x=num(a[1])+(starts?w/2:0),y=Math.max(z,Math.min(H-6,num(a[2])));
    const mid=y-z*.35,home=solid.filter(b=>x>=b.x-2&&x<=b.x+b.w+2&&mid>=b.y&&mid<=b.y+b.h).pop();
    if(home){x=home.x+home.w/2;if(home.round&&w<home.w)y=home.y+home.h/2+z*.35}
    // A second line right under the first one belongs to it: same middle, same label.
    const line=last&&last.raw===a[1]&&y>last.y&&y-last.y<z*1.7?last:null;if(line)x=line.x;
-   x=Math.max(w/2+5,Math.min(235-w/2,x));
+   x=Math.max(w/2+5,Math.min(W-5-w/2,x));
    const L=x-w/2,T=y-z*.85,B=y+z*.25,touch=solid.filter(b=>L<b.x+b.w&&L+w>b.x&&T<b.y+b.h&&B>b.y),top=touch[touch.length-1];
    const cross=!!top&&(top.c==='ink'||L<top.x||L+w>top.x+top.w||T<top.y||B>top.y+top.h),b=line?{L:Math.min(line.b.L,L),R:Math.max(line.b.R,L+w),T:line.b.T,B}:{L,R:L+w,T,B};
    const has=cross||!!line?.has,at=line?line.at:out.length;
