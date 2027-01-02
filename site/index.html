@@ -237,6 +237,7 @@ const chibi=(w,x,y,s)=>{const f=s/266,b=w==='breezy',left=!b&&(x>120&&s<45||x>24
 const shape=s=>{const[k,...a]=String(s).split('@')[0].trim().split(/\s+/),n=a.map(num);
  if(k==='rect')return `<rect x="${n[0]}" y="${n[1]}" width="${Math.max(0,n[2])}" height="${Math.max(0,n[3])}" rx="${Math.max(0,n[4])}" fill="${col(a[5])}"/>`;
  if(k==='circle')return `<circle cx="${n[0]}" cy="${n[1]}" r="${Math.max(0,n[2])}" fill="${col(a[3])}"/>`;
+ if(k==='sun'){const[x,y,r]=n,w=Math.max(1.2,r*.24);return `<g fill="${col(a[3]||'gold')}" stroke="${col(a[3]||'gold')}" stroke-width="${w}" stroke-linecap="round">${[...Array(8)].map((_,i)=>{const t=i*Math.PI/4,q=d=>`${(x+r*d*Math.cos(t)).toFixed(1)} ${(y+r*d*Math.sin(t)).toFixed(1)}`;return `<path d="M${q(1.4)}L${q(1.72)}"/>`}).join('')}<circle cx="${x}" cy="${y}" r="${Math.max(0,r)}" stroke="none"/></g>`}
  if(k==='line')return `<line x1="${n[0]}" y1="${n[1]}" x2="${n[2]}" y2="${n[3]}" stroke-width="${Math.max(1,n[4])}" stroke="${col(a[5])}" stroke-linecap="round"/>`;
  if(k==='arrow'){const t=Math.atan2(n[3]-n[1],n[2]-n[0]),q=d=>`${n[2]-13*Math.cos(t+d)},${n[3]-13*Math.sin(t+d)}`;return `<line x1="${n[0]}" y1="${n[1]}" x2="${n[2]-9*Math.cos(t)}" y2="${n[3]-9*Math.sin(t)}" stroke-width="5" stroke="${col(a[4])}" stroke-linecap="round"/><polygon points="${n[2]},${n[3]} ${q(.6)} ${q(-.6)}" fill="${col(a[4])}"/>`}
  if(k==='hand')return POV.hand(a[0],n[1],n[2],a[3]);
@@ -271,10 +272,12 @@ addEventListener('keydown',e=>{if(e.key==='Escape')unstage()});
 
 // Suns start out yellow. Ideas drawn before that rule had orange ones, so an orange ball up in a corner of the sky turns yellow.
 const sunny=d=>{if(!(d.born<1798755600000))return d;const g=S=>Array.isArray(S)?S.map(s=>{const m=/^circle (\d+) (\d+) (\d+) hot\b/.exec(s);return m&&m[2]<=45&&m[3]>=12&&m[3]<=22&&(m[1]>=165||m[1]<=75)?s.replace(' hot',' gold'):s}):S;return{...d,view:{...d.view,frames:d.view.frames.map(f=>({...f,shapes:g(f.shapes)}))},...(d.duel?{duel:{them:g(d.duel.them),ours:g(d.duel.ours)}}:{})}};
+// Ideas saved before suns had rays get them now.
+const sunrays=d=>{const g=S=>Array.isArray(S)?MAKER.shine(S):S;return{...d,view:{...d.view,frames:d.view.frames.map(f=>({...f,...(f.world?{world:g(f.world)}:{shapes:g(f.shapes)})}))},...(d.duel?{duel:{them:g(d.duel.them),ours:g(d.duel.ours)}}:{})}};
 // ---- Inventing: Spark's way to think, Plug's idea, Copy Cop's search, then the drawing ----
 const M=MAKER,any=a=>a[Math.floor(Math.random()*a.length)];let sample,job=null;
 const keep=()=>{try{localStorage.setItem('lumen-made',JSON.stringify(IDEAS.filter(d=>d.mine).slice(0,12)))}catch{}};
-try{const old=JSON.parse(localStorage.getItem('lumen-made')||'[]');if(Array.isArray(old))IDEAS.unshift(...old.filter(d=>d&&d.name&&d.view?.frames?.length===4).map(sunny))}catch{}
+try{const old=JSON.parse(localStorage.getItem('lumen-made')||'[]');if(Array.isArray(old))IDEAS.unshift(...old.filter(d=>d&&d.name&&d.view?.frames?.length===4).map(sunny).map(sunrays))}catch{}
 // Spark's own upgrades, kept in this browser. Each one remembers what it grew from and how its inventions did.
 let spark={made:[],runs:{},clue:'',count:0};
 try{const o=JSON.parse(localStorage.getItem('lumen-spark')||'null');if(o&&Array.isArray(o.made)&&o.runs)spark={made:o.made.filter(w=>w?.name&&w.idea),runs:o.runs,clue:M.str(o.clue,200),count:Number(o.count)||0}}catch{}
